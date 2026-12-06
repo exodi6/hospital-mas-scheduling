@@ -4,125 +4,114 @@
 \end{abstract}
 
 \begin{IEEEkeywords}
-Appointment scheduling, healthcare operations, multi-agent systems, large language models, tool use,
-constraint programming, evaluation.
+Appointment scheduling, multi-agent systems, large language models, tool use, constraint programming,
+evaluation.
 \end{IEEEkeywords}
 
 % =====================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Every working day, hospital call centres and front desks turn requests such as ``my son needs a paediatrician
-on Monday or Tuesday afternoon'' into concrete bookings, and must re-plan whole clinic sessions when a doctor
-calls in sick. Given a request (or an event) and the current schedule, the goal is a new schedule that respects
-the patient's stated constraints, the doctors' availability and capacity, and leaves unrelated appointments
-untouched. Poor scheduling lengthens waits, wastes clinic capacity and erodes patient satisfaction
-\cite{cayirli2003outpatient,gupta2008appointment}.
+In a hospital, the call centre or the front desk receives many booking requests every day, for example ``my
+son needs a paediatrician on Monday or Tuesday afternoon''. Sometimes a doctor calls in sick and all their
+patients must be moved to other slots. The staff has to find a slot that fits what the patient asked for, that
+is free, and that does not change other patients' appointments. Bad scheduling makes patients wait longer and
+wastes the doctors' time \cite{cayirli2003outpatient,gupta2008appointment}.
 
-Operations research treats appointment scheduling as a constrained optimisation problem and solves it with
-rules, heuristics and exact solvers \cite{cayirli2003outpatient,gupta2008appointment}; multi-agent and
-learning approaches add real-time orchestration, ontologies or deep reinforcement learning
-\cite{ajmi2024realtime,cincar2025integrating,zuo2024outpatient}. All of them, including our own rule-based
-scheduler from the earlier milestones, assume the request is already \emph{structured}: specialty, preferred
-doctor, date and time arrive as fields. Real requests arrive as free text with symptoms instead of specialties,
-negations (``any day except Friday''), relative dates (``the day after tomorrow'') and priorities between
-conflicting wishes, and disruptions arrive as staff notices. The limitation we target is therefore the
-\emph{language-to-constraints} step and the re-planning it triggers, not the optimisation itself.
+Most previous work treats appointment scheduling as an optimisation problem and solves it with rules,
+heuristics or exact solvers \cite{cayirli2003outpatient,gupta2008appointment}. Other work uses multi-agent
+systems or reinforcement learning \cite{ajmi2024realtime,cincar2025integrating,zuo2024outpatient}. Our own
+rule-based scheduler from the earlier milestones (M4 and M5) is also in this group. The problem is that all
+of these methods expect a structured input, where the specialty, doctor, date and time are given as fields.
+Real requests are free text. Patients write symptoms instead of a specialty, use negations (``any day except
+Friday''), relative dates (``the day after tomorrow'') and several wishes at the same time. Changes like a sick
+doctor come as staff notices. So in this project we focus on turning the text into constraints and on the
+re-planning, not on the optimisation itself.
 
-Large language model (LLM) agents can read such text, call a scheduler as a tool and check their own work
-\cite{yao2023react}. The task combines distinct sub-tasks---understanding the request and finding the
-right doctors, searching free slots, committing bookings, and verifying the result---so a single agent must
-hold all of them in one growing context and review its own decisions. Splitting the work across specialised
-agents with an independent reviewer, as in MedScrubCrew \cite{ruizmejia2025medscrubcrew}, could help, but it
-adds hand-offs and tokens, and recent controlled studies find that a single agent often matches or beats a
-team under an equal budget \cite{kim2025scaling,tran2026single}. It is not known whether a multi-agent system
-outperforms a single tool-using agent, or an exact solver behind a rule-based parser, on free-text appointment
-scheduling at an acceptable cost.
+Large language model (LLM) agents can read this kind of text, call a scheduler as a tool and check their work
+\cite{yao2023react}. The task has several parts: understanding the request, searching for free slots, making
+the booking and checking the result. One agent can do all of these parts alone, or we can split them between
+several specialised agents with a separate reviewer, like MedScrubCrew \cite{ruizmejia2025medscrubcrew}.
+Splitting may help, but it also adds more messages and more tokens. Some recent studies found that one agent
+is often as good as a team when both get the same budget \cite{kim2025scaling,tran2026single}. We did not find
+a study that tests this for free-text appointment scheduling.
 
-We ask three questions, each with a directional hypothesis that our measurements could refute:
+Our research questions and hypotheses are:
 \begin{itemize}
-\item \textbf{RQ1:} Does a four-agent pipeline achieve a higher success rate than (a) a single LLM agent with
-the same model, tools, token budget and review rounds, and (b) a non-agentic rules-plus-solver baseline, on
-the same free-text cases and seeds? \textbf{H1:} The pipeline improves success by at least 5 points over the
-single agent and by at least 10 points over the non-agentic baseline, with the largest gain on the hard and
-dynamic tiers.
-\item \textbf{RQ2:} What does it cost? \textbf{H2:} The pipeline uses at most 1.5$\times$ the single agent's
-tokens per case.
-\item \textbf{RQ3:} Which design element and which model drive the result? \textbf{H3:} Removing the reviewer
-lowers success by at least 5 points; the matching role is the most sensitive to a weaker model.
+\item \textbf{RQ1:} Does a four-agent pipeline get a higher success rate than (a) one LLM agent with the same
+model, tools, token budget and review rounds, and (b) a non-agentic baseline (rules + solver), on the same
+cases and seeds? \textbf{H1:} The pipeline is at least 5 points better than the single agent and at least 10
+points better than the baseline, mostly on the hard and dynamic cases.
+\item \textbf{RQ2:} What is the cost? \textbf{H2:} The pipeline uses at most 1.5 times the tokens of the single
+agent per case.
+\item \textbf{RQ3:} Which part of the design and which model affect the result most? \textbf{H3:} Removing the
+reviewer lowers success by at least 5 points, and the matching agent is the role that is most affected by a
+weaker model.
 \end{itemize}
 
 %%FINDINGS%%
 
-The contributions of this paper are:
+Our contributions are:
 \begin{itemize}
-\item A non-agentic baseline (keyword parser + OR-Tools CP-SAT \cite{ortools}), a single tool-using LLM agent
-and a four-agent pipeline for free-text appointment scheduling that share the same deterministic scheduler
-tools, model, token budget and number of review rounds, so that only the division of work differs.
-\item A golden set of 24 free-text requests and events in four tiers with hand-written hidden specifications,
-an independent checker and an exact oracle that proves a correct answer exists (or not) in every seed.
-\item A controlled comparison over three seeds with paired tests, cost and latency, two ablations, a second
-LLM and a model swap in one role.
-\item An error analysis with a seven-label codebook counted for every condition and traced to design decisions.
+\item Three systems for free-text scheduling that use the same scheduler tools: a non-agentic baseline
+(keyword parser + OR-Tools CP-SAT \cite{ortools}), a single LLM agent and a four-agent pipeline. The two LLM
+systems also share the model, token budget and number of review rounds.
+\item A golden set of 24 free-text cases in four groups, each with a hidden answer key, an automatic checker
+and an exact oracle.
+\item A comparison over three seeds with paired statistical tests, cost and latency, two ablations, a second
+LLM, and a test with the weaker model in one role only.
+\item An error analysis with seven error types counted for every condition.
 \end{itemize}
 
 % =====================================================================
 \section{Related Work}
 \label{sec:related}
 
-We searched Google Scholar, Semantic Scholar and arXiv (last search 6 December 2026) with the queries
+We searched Google Scholar, Semantic Scholar and arXiv (last search on 6 December 2026) using the queries
 ``LLM agent appointment scheduling'', ``multi-agent hospital scheduling'', ``single-agent vs multi-agent LLM
-controlled comparison'' and ``LLM constraint programming scheduling'', screened the first 30 results of each,
-and kept peer-reviewed work where it existed; preprints are labelled as such. Table~\ref{tab:rw} summarises
-the reviewed work.
+controlled comparison'' and ``LLM constraint programming scheduling''. We looked at the first 30 results of
+each query and chose the most relevant papers. Some of them are preprints and we mark them as preprints.
+Table~\ref{tab:rw} summarises them.
 
-\subsection{Multi-agent LLM systems and when they help}
-MetaGPT \cite{hong2024metagpt} assigns software-engineering roles to agents that exchange structured documents
-and reports gains on code benchmarks, but compares against single prompts rather than a single agent with the
-same tools; frameworks such as AutoGen \cite{wu2024autogen} make such role splits easy to build. Cemri et
-al.\ \cite{cemri2025mast} analysed traces of several multi-agent frameworks and built a failure taxonomy
-(MAST) in which specification and inter-agent misalignment failures are as frequent as task-level errors; it
-explains how teams fail but is not a controlled comparison. Kim et al.\ \cite{kim2025scaling} (preprint)
-compared single- and multi-agent architectures under standardised tools, prompts and token budgets across
-three LLM families: centralised coordination helped on parallelisable tasks, every multi-agent variant hurt
-on sequential reasoning, and returns shrank once the single agent was strong. Tran and Kiela
-\cite{tran2026single} (preprint) found that under equal thinking-token budgets single agents matched or beat
-multi-agent systems on multi-hop reasoning, attributing the loss to information dropped at each hand-off.
-Together these results make the benefit of splitting a sequential, tool-heavy task such as scheduling an open,
-testable question rather than a default.
+\subsection{Multi-agent LLM systems}
+MetaGPT \cite{hong2024metagpt} gives software-engineering roles to different agents and reports better results
+on code tasks, but it compares with single prompts and not with one agent that has the same tools. AutoGen
+\cite{wu2024autogen} is a framework that makes it easy to build such teams. Cemri et al.\ \cite{cemri2025mast}
+studied traces of several multi-agent frameworks and found that many failures come from bad specifications and
+misunderstanding between agents. Kim et al.\ \cite{kim2025scaling} (preprint) compared single-agent and
+multi-agent designs with the same tools and token budgets. Teams helped on tasks that can be done in parallel,
+but they were worse on step-by-step reasoning, and the benefit got smaller when the single agent used a strong
+model. Tran and Kiela \cite{tran2026single} (preprint) also found that a single agent was as good as or better
+than a team with the same budget, because information gets lost at each hand-off. Because of these papers we
+did not assume that a team is better for scheduling, and we decided to test it.
 
 \subsection{Appointment and hospital scheduling}
-Surveys of outpatient scheduling \cite{cayirli2003outpatient,gupta2008appointment} frame the problem as
-capacity allocation and sequencing under patient preferences and no-shows, solved with rules, simulation and
-mathematical programming. Ajmi et al.\ \cite{ajmi2024realtime} coupled a memetic algorithm with a multi-agent
-system to orchestrate emergency-department patients in real time and reduced waiting time and length of stay
-in simulation, with structured inputs and no language understanding. Zuo et al.\ \cite{zuo2024outpatient}
-trained two cooperating deep reinforcement learning agents (PPO for activity sequencing, DDQN for desk
-selection) that came within 13\% of a genetic algorithm's objective at a fraction of its run time. Cincar and
-Ivascu \cite{cincar2025integrating} combined predictive models with ontology- and rule-based agents to cut
-waiting times. None of these systems reads free text or is compared with a single-agent alternative.
-MedScrubCrew \cite{ruizmejia2025medscrubcrew} is the closest work: LLM agents schedule appointments, call a
-Gale--Shapley matching algorithm as a tool and use a knowledge graph, evaluated with six LLMs; it reports
-task completeness and relevance but has no single-agent or non-agentic baseline under the same tools.
-Lawless et al.\ \cite{lawless2023meetmate} (preprint) let an LLM translate natural-language meeting
-preferences into constraints for a solver, the pattern our agents follow, but study a single assistant.
-CalBench \cite{zou2026calbench} (preprint) evaluates multi-agent LLM calendar coordination against CP-SAT
-oracles, focusing on privacy rather than on single- versus multi-agent design.
+The surveys \cite{cayirli2003outpatient,gupta2008appointment} describe outpatient scheduling as a problem of
+giving limited capacity to patients with preferences and no-shows, and they solve it with rules, simulation
+and mathematical programming. Ajmi et al.\ \cite{ajmi2024realtime} used a memetic algorithm with a multi-agent
+system for emergency department patients and reduced waiting time in simulation. Zuo et al.\
+\cite{zuo2024outpatient} used two reinforcement learning agents and got results close to a genetic algorithm
+in much less time. Cincar and Ivascu \cite{cincar2025integrating} combined prediction models with rule-based
+agents. All of these use structured input and none of them reads free text. The closest work to ours is
+MedScrubCrew \cite{ruizmejia2025medscrubcrew}, where LLM agents book appointments and use a matching algorithm
+as a tool. It was tested with six LLMs, but it has no single-agent baseline. Lawless et al.\
+\cite{lawless2023meetmate} (preprint) used one LLM to turn meeting preferences into constraints for a solver,
+which is similar to how our agents use tools. CalBench \cite{zou2026calbench} (preprint) tests LLM agents on
+calendar coordination against a CP-SAT oracle, but its focus is privacy.
 
-\subsection{Evaluating agentic systems}
-TravelPlanner \cite{xie2024travelplanner} showed that language agents fail hard constraints in planning tasks
-and measures a strict final pass rate, which our success metric mirrors. $\tau$-bench \cite{yao2025taubench}
-evaluates tool-agent-user interaction with database-state checks and introduced pass$^k$ to measure
-reliability across repeated runs, while pass@$k$ \cite{chen2021codex} measures capability. We adopt
-state-based checking, both repeated-run metrics, and paired significance testing as recommended for NLP
-\cite{dror2018hitchhiker}.
+\subsection{Evaluating agents}
+TravelPlanner \cite{xie2024travelplanner} showed that language agents often break hard constraints in planning
+tasks and uses a strict pass rate, like our success metric. $\tau$-bench \cite{yao2025taubench} checks the final
+database state and introduced pass$^k$ to measure if an agent is reliable over repeated runs. pass@$k$
+\cite{chen2021codex} measures if the task is solved at least once. We use state-based checking, both metrics,
+and paired significance tests as recommended in \cite{dror2018hitchhiker}.
 
-\subsection{Positioning}
-Prior work shows multi-agent LLM pipelines for appointment scheduling \cite{ruizmejia2025medscrubcrew} and
-solver-backed language interfaces \cite{lawless2023meetmate}, and general evidence that splitting work can
-help or hurt \cite{kim2025scaling,tran2026single}, but no study found in our search compares a multi-agent
-LLM scheduler with a single agent that has the same model, tools, budget and self-check, and with a
-rules-plus-solver baseline, on the same free-text cases and seeds. This study addresses that gap.
+\subsection{Gap}
+From our search, there are LLM agent systems for appointment scheduling \cite{ruizmejia2025medscrubcrew} and
+LLM + solver systems \cite{lawless2023meetmate}, and some general results about single vs multi-agent
+\cite{kim2025scaling,tran2026single}. But we did not find a study that compares a multi-agent LLM scheduler
+with a single agent that has the same model, tools, budget and self-check, and with a rules + solver baseline,
+on the same free-text cases. This is what our project does.
 
 \begin{table*}[!t]
 \centering
@@ -131,31 +120,31 @@ repeated runs reported.}
 \label{tab:rw}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l l l l l c c p{3.6cm}@{}}
-\toprule
-\textbf{Work} & \textbf{Domain / task} & \textbf{Agents \& topology} & \textbf{Baseline} &
-\textbf{Main metric(s)} & \textbf{Var.} & \textbf{Cost} & \textbf{Gap relevant to this study}\\
-\midrule
+\begin{tabular}{|l|l|l|l|l|c|c|p{3.4cm}|}
+\hline
+\textbf{Work} & \textbf{Task} & \textbf{Agents} & \textbf{Baseline} &
+\textbf{Main metric} & \textbf{Var.} & \textbf{Cost} & \textbf{Difference from our study}\\
+\hline
 Ruiz Mejia \& Rawat \cite{ruizmejia2025medscrubcrew} & Clinic appointments & LLM crew + matching tool & 6 LLMs &
-Completeness, relevance & $\times$ & $\times$ & No single-agent / non-agentic baseline\\
-Ajmi et al.\ \cite{ajmi2024realtime} & ED patient flow & MAS + memetic algorithm & Current practice &
-Waiting time, LOS & -- & $\times$ & Structured input; no LLM\\
-Zuo et al.\ \cite{zuo2024outpatient} & Outpatient sequencing & 2 DRL agents & GA, rules & Gap to best, CPU
-time & -- & \checkmark & Structured input; no LLM\\
-Cincar \& Ivascu \cite{cincar2025integrating} & Hospital efficiency & Rule/ontology agents & Before/after &
-Waiting time & -- & $\times$ & Structured input; no LLM\\
-Lawless et al.\ \cite{lawless2023meetmate} & Meeting scheduling & 1 LLM + CP solver & User study & Task
+Completeness & $\times$ & $\times$ & No single-agent or non-agentic baseline\\
+Ajmi et al.\ \cite{ajmi2024realtime} & ED patient flow & MAS + memetic alg. & Current practice &
+Waiting time & -- & $\times$ & Structured input, no LLM\\
+Zuo et al.\ \cite{zuo2024outpatient} & Outpatient sequencing & 2 DRL agents & GA, rules & Gap to best
+& -- & \checkmark & Structured input, no LLM\\
+Cincar \& Ivascu \cite{cincar2025integrating} & Hospital efficiency & Rule agents & Before/after &
+Waiting time & -- & $\times$ & Structured input, no LLM\\
+Lawless et al.\ \cite{lawless2023meetmate} & Meeting scheduling & 1 LLM + solver & User study & Task
 success & $\times$ & $\times$ & Single assistant only\\
-Zou et al.\ \cite{zou2026calbench} & Calendar coordination & Negotiating LLM agents & CP-SAT oracle &
-Success, privacy & \checkmark & -- & Privacy focus; no single-agent condition\\
-Kim et al.\ \cite{kim2025scaling} & 4 agentic benchmarks & 5 architectures & Single agent & Task success &
-\checkmark & \checkmark & No scheduling; no solver baseline\\
-Cemri et al.\ \cite{cemri2025mast} & Multi-domain & Several MAS frameworks & -- & Failure rates & -- & -- &
-Taxonomy, not a controlled comparison\\
-\midrule
-\textbf{This work} & Free-text appointments & 4 agents, pipeline + reviewer & Single agent; rules + CP-SAT &
-Success, regret & \checkmark & \checkmark & Same tools, budget, seeds; ablations\\
-\bottomrule
+Zou et al.\ \cite{zou2026calbench} & Calendar coordination & LLM agents & CP-SAT oracle &
+Success, privacy & \checkmark & -- & Privacy focus, no single agent\\
+Kim et al.\ \cite{kim2025scaling} & 4 agent benchmarks & 5 designs & Single agent & Task success &
+\checkmark & \checkmark & No scheduling, no solver\\
+Cemri et al.\ \cite{cemri2025mast} & Many domains & Several MAS & -- & Failure rates & -- & -- &
+Failure types, not a comparison\\
+\hline
+\textbf{Our project} & Free-text appointments & 4 agents + reviewer & Single agent; rules + CP-SAT &
+Success, regret & \checkmark & \checkmark & Same tools, budget, seeds\\
+\hline
 \end{tabular}
 \end{table*}
 
@@ -164,54 +153,56 @@ Success, regret & \checkmark & \checkmark & Same tools, budget, seeds; ablations
 \label{sec:problem}
 
 \subsection{Task definition}
-A hospital state $S=(D,A,U)$ holds doctors $D$ (specialty, daily capacity $c_d$), booked appointments $A$ and
-unavailable doctor-slots $U$ over six days (Mon 14--Sat 19 Sep 2026; closed on Sunday) with hourly slots
-09:00--16:00. Given a free-text input $x$---a patient request or a staff notice---a system issues tool calls
-that transform $S$ into $S'$. The output is \emph{correct} if (i) every hard constraint stated in $x$ holds
-for each new or moved appointment (specialty, required or excluded doctor, allowed days, allowed start
-times); (ii) every structural constraint holds (slot free and not in $U$, at most $c_d$ appointments per
-doctor-day, no patient double-booking); (iii) every appointment affected by an event is moved, not lost;
-(iv) no unrelated appointment changes; and (v) if no assignment satisfies (i)--(ii), nothing is booked and
-the request is declined. Soft preferences (``I'd prefer'', ``if possible'') do not affect correctness; they
-are scored by the regret of the chosen slot's preference score against the exact optimum.
+The hospital state $S=(D,A,U)$ has doctors $D$ (each with a specialty and a daily capacity $c_d$), booked
+appointments $A$ and unavailable doctor slots $U$. The hospital works six days (Mon 14 to Sat 19 Sep 2026,
+closed on Sunday) with one-hour slots from 09:00 to 16:00. The input $x$ is a free-text patient request or
+staff notice. The system calls tools that change $S$ into $S'$. We say the output is \emph{correct} if:
+(i) every hard constraint in $x$ is satisfied for each new or moved appointment (specialty, required or
+excluded doctor, allowed days, allowed times);
+(ii) every structural rule is satisfied (the slot is free and not in $U$, at most $c_d$ appointments per doctor
+per day, no patient has two appointments at the same time);
+(iii) every appointment affected by an event is moved and not lost;
+(iv) no other appointment is changed; and
+(v) if no slot satisfies (i) and (ii), nothing is booked and the request is declined.
+Soft preferences (``I'd prefer'', ``if possible'') do not change correctness. We measure them with the regret
+of the chosen slot compared to the best possible slot.
 
-\subsection{Data source and scope}
-All data are synthetic. The generator (\texttt{hms/world.py}) is ported from our M4/M5 baseline: ten
-specialties assigned round-robin to 20 doctors with invented names, $c_d \sim U\{4,\dots,8\}$, and a seeded
-pre-booking load: for each doctor-day a share $\sim\mathcal{N}(0.55,0.2)$ of slots (capped at $c_d-1$) is
-booked for filler patients. Seeds 42, 7 and 99 therefore yield three different hospitals in which the same
-request has different feasible answers (on average %%FEASIBLE%% feasible slots per request). Events are
-injected by the case setup (doctor unavailability, existing appointments, guaranteed-free slots). Synthetic
-data let us control difficulty and compute exact ground truth, but they cannot show how real patients phrase
-requests, how often they change their minds, or real no-show and urgency patterns. The study excludes
-triage, clinical urgency, diagnosis, insurance and any real patient data.
+\subsection{Data}
+All data are synthetic. The generator (\texttt{hms/world.py}) comes from our M4/M5 notebook. It has 20 doctors
+with invented names in ten specialties, each doctor has a capacity $c_d$ between 4 and 8, and for each doctor
+and day about 55\% of the slots are already booked by other patients (the share is random, up to $c_d-1$).
+The seeds 42, 7 and 99 give three different hospitals, so the same request has different correct answers
+in each one (on average %%FEASIBLE%% valid slots per booking request). Each case can also add events, such as
+a doctor being unavailable or existing appointments. We used synthetic data because it lets us control the
+difficulty and know the exact correct answer. The limitation is that it does not show how real patients write
+their requests. We do not handle triage, urgency, diagnosis, insurance or real patient data.
 
-\subsection{Golden set and ground truth}
+\subsection{Golden set}
 \label{sec:golden}
-One team member wrote 24 cases (Table~\ref{tab:data}) before any prompt was run; prompts were developed on
-three separate development requests (\texttt{hms/dev\_cases.py}) and the golden set was never used for tuning.
-Each case has a hidden specification of its hard constraints, soft preferences and the expected outcome type
-(book, move, cancel, decline), written from the request text and never shown to any system. The checker
-evaluates the final state against it; an exact oracle enumerates all slots and confirms that every feasible
-case has at least one correct answer and every infeasible case has none, in all three seeds (unit tests in
-\texttt{tests/}). Ground truth is thus independent of the systems, not an LLM judgement.
+One team member wrote the 24 cases (Table~\ref{tab:data}) before running any prompt. We wrote the prompts
+using three other development requests (\texttt{hms/dev\_cases.py}) and never tuned on the golden set. Each
+case has a hidden answer key with the hard constraints, the soft preferences and the expected outcome (book,
+move, cancel or decline). The systems never see it. The checker compares the final schedule with the key. We
+also wrote an exact oracle that tries all slots and checks that every feasible case has at least one correct
+answer and every infeasible case has none, in all three seeds (tests in \texttt{tests/}). So the ground truth
+does not depend on an LLM.
 
 \begin{table}[!t]
 \centering
-\caption{Golden set composition (24 cases $\times$ 3 seeds = 72 runs per condition).}
+\caption{Golden set (24 cases $\times$ 3 seeds = 72 runs per condition).}
 \label{tab:data}
 \footnotesize
-\begin{tabular}{@{}p{3.6cm} r p{3.0cm}@{}}
-\toprule
-\textbf{Tier (what makes it hard)} & \textbf{Cases} & \textbf{Ground truth}\\
-\midrule
-Typical (specialty, day, time stated) & 6 & hidden spec + checker\\
-Hard (symptoms, negation, relative dates, conflicting preferences, excluded doctor) & 8 & hidden spec +
+\begin{tabular}{|p{3.7cm}|r|p{2.6cm}|}
+\hline
+\textbf{Group (what makes it hard)} & \textbf{Cases} & \textbf{Ground truth}\\
+\hline
+Typical (specialty, day and time are given) & 6 & answer key + checker\\
+Hard (symptoms, negation, relative dates, conflicting wishes, excluded doctor) & 8 & answer key +
 checker\\
-Dynamic (doctor sick, shift change, reschedule, cancel) & 6 & hidden spec + checker\\
-Infeasible (correct = decline, book nothing) & 4 & oracle: no valid slot\\
-\midrule
-\textbf{Total} & 24 & disjoint from 3 dev requests\\
-\bottomrule
+Dynamic (doctor sick, shift change, reschedule, cancel) & 6 & answer key + checker\\
+Infeasible (correct answer = decline) & 4 & oracle: no valid slot\\
+\hline
+\textbf{Total} & 24 & separate from 3 dev cases\\
+\hline
 \end{tabular}
 \end{table}

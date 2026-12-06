@@ -48,7 +48,7 @@ def delete(shape):
 
 NS = {"c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
       "a": "http://schemas.openxmlformats.org/drawingml/2006/main"}
-COLORS = ["3C5A80", "E07A5F", "2A9D8F", "F2CC8F", "8D99AE"]
+COLORS = ["4472C4", "ED7D31", "A5A5A5", "FFC000", "5B9BD5"]  # default Office colours
 
 
 def retitle(chart, text):
@@ -102,7 +102,7 @@ def main(tpl, out):
     ch = sh["results-chart"].chart
     ch.replace_data(cd)
     set_errbars(ch, [[C[c]["by_tier"][t]["sd"] for t in tiers] + [C[c]["success"]["sd"]] for c in ["NA", "SA-A", "MAS-A"]])
-    retitle(ch, "Success rate by tier (mean ± SD across 3 seeds, 24 cases)")
+    retitle(ch, "Success rate by case group (mean of 3 seeds, error bar = SD)")
     recolor(ch)
     t = sh["Table 0"].table
     rows = [["", "Single agent", "Multi-agent"],
@@ -129,7 +129,7 @@ def main(tpl, out):
         cd.add_series(name, [errs[c][l[0]] for l in labels])
     ch = sh["Chart 0"].chart
     ch.replace_data(cd)
-    retitle(ch, "Failed runs by error code (of 72 runs per system; report §VII)")
+    retitle(ch, "Number of failed runs by error type (out of 72 runs)")
     recolor(ch)
     set_text(sh["Text 3"], TEXT["s2_box"])
     box, txt = sh["Shape 1"], sh["Text 3"]

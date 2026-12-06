@@ -1,72 +1,76 @@
 % =====================================================================
-\section{Methodology: Baselines and Multi-Agent System}
+\section{Methodology}
 \label{sec:method}
 
-All conditions act on the hospital only through the same nine deterministic tools (\texttt{hms/tools.py}):
-\texttt{list\_doctors}, \texttt{search\_slots} (free, structurally valid slots filtered by specialty,
-doctors, dates and times and ranked by our M4 preference score), \texttt{check\_assignment} (structural
-validator), \texttt{book\_appointment}, \texttt{reschedule\_appointment}, \texttt{cancel\_appointment},
-\texttt{get\_patient\_appointments}, \texttt{get\_doctor\_appointments} and \texttt{decline\_request}.
-Booking tools refuse structurally invalid slots, so structural errors are prevented by design and every
-failure that remains comes from \emph{understanding and planning}: wrong specialty, day, time or doctor,
-wrong appointment moved, lost appointments, collateral changes, or a wrong decision to book or decline. LLMs
-never do date arithmetic or slot search themselves; the tools do.
+All systems can change the hospital only through the same nine tools in \texttt{hms/tools.py}:
+\texttt{list\_doctors}, \texttt{search\_slots} (returns free valid slots for a specialty, doctors, dates and
+times, sorted by our M4 preference score), \texttt{check\_assignment}, \texttt{book\_appointment},
+\texttt{reschedule\_appointment}, \texttt{cancel\_appointment}, \texttt{get\_patient\_appointments},
+\texttt{get\_doctor\_appointments} and \texttt{decline\_request}. The booking tools refuse any slot that breaks
+a structural rule. This means the systems cannot make structural mistakes, so the errors that are left come
+from understanding and planning, for example the wrong specialty, day, time or doctor, moving the wrong
+appointment, losing an appointment, changing other appointments, or declining when they should book. The
+LLMs do not calculate dates or search slots themselves. The tools do this.
 
 \subsection{Baselines}
-\textbf{Non-agentic baseline (NA).} Our earlier milestones used greedy hand-written rules; following the
-feedback that a constraint solver is the standard tool for scheduling, we replaced them with the strongest
-non-agentic method we could justify: a keyword/regular-expression parser that maps the text to hard
-constraints and soft preferences (specialty lexicon with symptom words, weekday names, negations such as
-``except''/``busy on'', ``morning''/``after 1 pm''/``between 10 and 12'', relative dates, doctor names,
-intent words such as ``cancel'', ``move'', ``called in sick''), followed by an exact CP-SAT model (OR-Tools
-\cite{ortools}) that chooses one slot per task maximising the M4 preference score subject to all parsed and
-structural constraints, jointly for multi-appointment events (all-different slots, capacity per doctor-day).
-It declines when the service is not offered, the day is closed, or the model is infeasible. It uses no LLM and
-runs in milliseconds.
+\textbf{Non-agentic baseline (NA).} In M4 and M5 our baseline used simple greedy rules. The instructor's
+feedback said that a constraint solver is the standard tool for scheduling, so we replaced it with a stronger
+baseline. First, a parser based on keywords and regular expressions reads the text and finds the hard
+constraints and the preferences. It knows specialty names and some symptom words, weekday names, negations
+like ``except'' and ``busy on'', times like ``morning'', ``after 1 pm'' and ``between 10 and 12'', relative
+dates, doctor names, and intent words like ``cancel'', ``move'' and ``called in sick''. Then an exact CP-SAT
+model (OR-Tools \cite{ortools}) chooses one slot for each task. It maximises the M4 preference score and
+respects all parsed and structural constraints. When there are several appointments to move, it solves them
+together. It declines if the service is not offered, the day is closed or the model has no solution. It does
+not use any LLM and it runs in milliseconds.
 
-\textbf{Single-agent baseline (SA).} One LLM agent receives all nine tools and runs a ReAct loop
-\cite{yao2023react} (think $\rightarrow$ call tools $\rightarrow$ observe) for at most 16 model turns. Its
-system prompt (Appendix~\ref{app:prompts}) gives the hospital context (today's date, opening days, slot
-times) and the same five rules the multi-agent system receives. After its first attempt it performs up to
-$T_{\max}=2$ \emph{self-check} rounds in the same conversation: it re-reads the request, inspects the
-schedule with the tools and either answers ``APPROVED'' or repairs the schedule. This gives the single agent
-the same review step as the team, so a difference between the two cannot be explained by having a checker.
+\textbf{Single-agent baseline (SA).} One LLM agent gets all nine tools and works in a ReAct loop
+\cite{yao2023react} (think, call tools, read the result) for at most 16 model turns. Its system prompt
+(Appendix~\ref{app:prompts}) has the hospital information (today's date, working days, slot times) and the
+same five rules that the multi-agent system gets. After the first attempt it does up to $T_{\max}=2$
+self-check rounds in the same conversation. In each round it reads the request again, checks the schedule
+with the tools, and either answers ``APPROVED'' or fixes the schedule. We added the self-check so that the
+single agent also has a review step like the team. Otherwise any difference could just come from having a
+checker.
 
 \subsection{Multi-agent system (MAS)}
-\textbf{Agents.} Following our proposal, four agents share the model and differ in role, prompt and tools
-(Fig.~\ref{fig:arch}c). The \emph{Patient Matching Agent} (tools: \texttt{list\_doctors},
-\texttt{get\_patient/doctor\_appointments}) converts the text into a JSON specification: intent, patient,
-specialty, candidate and excluded doctors, allowed dates and start times, preferences and affected
-appointments. The \emph{Time-Slot Agent} (tool: \texttt{search\_slots}) returns up to five ranked candidate
-slots per task. The \emph{Scheduling Agent} (tools: book, reschedule, cancel, check, decline) chooses and
-executes. The \emph{Reviewer Agent} (read-only tools) compares the executed actions with the \emph{original}
-text and returns \texttt{approve} or \texttt{reject} with problems and fix instructions.
-\textbf{Topology and protocol.} A sequential pipeline with one feedback edge: Matching $\rightarrow$
-Time-Slot $\rightarrow$ Scheduling $\rightarrow$ Reviewer, and on rejection back to Time-Slot and Scheduling
-with the reviewer's feedback. Messages are JSON documents passed by a fixed orchestrator; each agent sees only
-its own inputs (the scheduler does not see the raw request), which is what separates the roles.
-\textbf{Termination.} A run ends when the reviewer approves, or after $T_{\max}=2$ re-plan rounds, or when the
-token budget is exhausted. Each agent invocation is capped at 8 model turns.
-\textbf{Why this design.} A pipeline mirrors the dependency structure of the task (the slot search needs the
-specification, the booking needs candidates) and was fixed in our proposal; we considered a star topology with
-a coordinator LLM but it adds an extra model call per hand-off and a second place where the plan can be
-misread. An independent reviewer is the element most often credited for multi-agent gains, so we test it
-explicitly by ablation.
+\textbf{Agents.} As in our proposal, we have four agents that use the same model but have different roles,
+prompts and tools (Fig.~\ref{fig:arch}c).
+\begin{itemize}
+\item \emph{Patient Matching Agent} (tools: \texttt{list\_doctors}, \texttt{get\_patient/doctor\_appointments}):
+turns the text into a JSON specification with the intent, patient, specialty, allowed and excluded doctors,
+allowed dates and times, preferences and the affected appointments.
+\item \emph{Time-Slot Agent} (tool: \texttt{search\_slots}): returns up to five candidate slots for each task.
+\item \emph{Scheduling Agent} (tools: book, reschedule, cancel, check, decline): chooses a slot and makes the
+booking.
+\item \emph{Reviewer Agent} (read-only tools): compares what was done with the \emph{original} text and returns
+\texttt{approve} or \texttt{reject} with the problems and how to fix them.
+\end{itemize}
+\textbf{Topology.} The agents work in a pipeline: Matching, then Time-Slot, then Scheduling, then Reviewer. If
+the reviewer rejects, the work goes back to the Time-Slot and Scheduling agents together with the reviewer's
+feedback. The messages are JSON and a fixed orchestrator passes them. Each agent sees only its own input (for
+example the scheduling agent does not see the original request).
+\textbf{Termination.} A run stops when the reviewer approves, after $T_{\max}=2$ re-plan rounds, or when the
+token budget is used up. Each agent can use at most 8 model turns each time it is called.
+\textbf{Why this design.} The pipeline follows the order of the task: we need the specification before
+searching, and we need candidate slots before booking. This design was fixed in our proposal. We thought about
+a star design with a coordinator agent, but it adds one more model call for every hand-off. Many papers say
+that an independent reviewer is the main reason teams do better, so we test the reviewer with an ablation.
 
 \begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[font=\scriptsize,
-  ag/.style={draw,rounded corners=2pt,fill=#1!15,minimum width=1.55cm,minimum height=0.6cm,align=center},
-  tl/.style={draw,dashed,rounded corners=2pt,minimum width=1.2cm,minimum height=0.5cm,align=center,fill=gray!8},
-  ar/.style={-{Stealth[length=2mm]},thick}]
+  ag/.style={draw,fill=#1!15,minimum width=1.55cm,minimum height=0.6cm,align=center},
+  tl/.style={draw,dashed,minimum width=1.2cm,minimum height=0.5cm,align=center},
+  ar/.style={-{Stealth[length=2mm]}}]
 \node[font=\scriptsize\bfseries] at (0,2.5) {(a) Non-agentic baseline};
 \node[ag=cREF,minimum width=1.5cm] (p) at (-0.85,1.5) {Regex\\parser};
-\node[ag=cREF,minimum width=1.5cm] (s) at (0.85,1.5) {CP-SAT\\optimiser};
+\node[ag=cREF,minimum width=1.5cm] (s) at (0.85,1.5) {CP-SAT\\solver};
 \draw[ar] (p)--(s);
 \node (in0) at (-2.2,1.5) {$x$};
 \node (out0) at (2.2,1.5) {$S'$};
 \draw[ar] (in0)--(p); \draw[ar] (s)--(out0);
-\node[align=center,text=gray] at (0,0.2) {no LLM; same data,\\golden set, seeds, scorer};
+\node[align=center] at (0,0.2) {no LLM};
 \node[font=\scriptsize\bfseries] at (5.4,2.5) {(b) Single agent (SA)};
 \node[ag=cSA] (sa) at (5.4,1.5) {LLM agent\\(all roles)\\+ self-check $\le$2};
 \node[tl] (t1) at (5.4,0.1) {9 tools};
@@ -86,37 +90,37 @@ explicitly by ablation.
 \draw[ar] (in2) to[bend left=20] (rv.north);
 \node[tl] (t2) at (12.0,0.0) {same 9 tools, split by role};
 \end{tikzpicture}
-\caption{Systems under comparison. SA and MAS share the model, the tools, the 60k-token budget per case and
-$T_{\max}=2$ review rounds; only the division of work differs. All conditions share the data, golden set,
-seeds and scorer. The reviewer also reads the original request $x$.}
+\caption{The three systems. SA and MAS use the same model, tools, 60k-token budget per case and up to 2 review
+rounds. Only the way the work is divided is different. The reviewer also reads the original request $x$.}
 \label{fig:arch}
 \end{figure*}
 
 \subsection{What is controlled}
-Table~\ref{tab:control} lists what differs between conditions and what is held constant.
+Table~\ref{tab:control} shows what is different between the conditions and what is the same.
 
 \begin{table}[!t]
 \centering
-\caption{Controlled comparison: the manipulated factor and what is held constant.}
+\caption{What changes and what stays the same.}
 \label{tab:control}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.6cm}@{}}
-\toprule
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
+\hline
 \textbf{Element} & \textbf{Baselines} & \textbf{Multi-agent}\\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Manipulated factor}}\\
-Agentic design & NA: parser + CP-SAT; SA: 1 agent, all roles & 4 agents, pipeline + reviewer\\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Held constant}}\\
-Golden set, seeds & \multicolumn{2}{c}{24 cases; seeds 42, 7, 99}\\
-Scorer & \multicolumn{2}{c}{\texttt{hms/harness.py}, same commit}\\
-LLM and settings$^{*}$ & \multicolumn{2}{c}{model A or B, temperature 0}\\
-Tools available$^{*}$ & \multicolumn{2}{c}{the same 9 scheduler tools}\\
-Budget$^{*}$ & \multicolumn{2}{c}{60k tokens per case}\\
-Review / repair$^{*}$ & \multicolumn{2}{c}{$\le$2 rounds (self-check vs reviewer)}\\
-\bottomrule
-\multicolumn{3}{@{}p{7.6cm}@{}}{$^{*}$LLM-based conditions only; NA shares data, golden set, seeds,
-tools and scorer.}\\
+\hline
+\multicolumn{3}{|l|}{\emph{What we change}}\\
+\hline
+Design & NA: parser + CP-SAT; SA: 1 agent does everything & 4 agents in a pipeline + reviewer\\
+\hline
+\multicolumn{3}{|l|}{\emph{What stays the same}}\\
+\hline
+Cases, seeds & \multicolumn{2}{c|}{24 cases; seeds 42, 7, 99}\\
+Checker & \multicolumn{2}{c|}{\texttt{hms/harness.py}}\\
+Model$^{*}$ & \multicolumn{2}{c|}{model A or B, temperature 0}\\
+Tools$^{*}$ & \multicolumn{2}{c|}{the same 9 tools}\\
+Budget$^{*}$ & \multicolumn{2}{c|}{60k tokens per case}\\
+Review$^{*}$ & \multicolumn{2}{c|}{up to 2 rounds (self-check / reviewer)}\\
+\hline
+\multicolumn{3}{l}{$^{*}$Only for the LLM conditions. NA uses the same data, tools and checker.}\\
 \end{tabular}
 \end{table}
 
@@ -124,44 +128,44 @@ tools and scorer.}\\
 \section{Experimental Setup}
 \label{sec:setup}
 
-Table~\ref{tab:metrics} defines each metric. The unit is one run (one case in one seed); per-condition values
-are averaged over the 24 cases of a seed, then reported as mean $\pm$ sample SD across the three seeds.
+Table~\ref{tab:metrics} defines the metrics. One run is one case in one seed. For each condition we take the
+mean over the 24 cases in each seed, and then report the mean $\pm$ standard deviation over the three seeds.
 
 \begin{table}[!t]
 \centering
-\caption{Metrics and operational definitions (unit: one run).}
+\caption{Metrics (unit: one run).}
 \label{tab:metrics}
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{4.3cm}@{}}
-\toprule
-\textbf{Metric} & \textbf{Level} & \textbf{Definition}\\
-\midrule
-Success (primary) & Outcome & 1 if conditions (i)--(v) of Sec.~\ref{sec:problem} hold, else 0\\
-pass@3 / pass$^3$ & Outcome / reliability & case solved in $\ge$1 / in all 3 seeds\\
-Violations & Outcome & number of broken hard, structural or collateral constraints\\
-Regret & Outcome & $(s^*-s)/s^*$ of the M4 preference score $s$ vs.\ the oracle best $s^*$, valid answers only\\
-LLM calls & Trajectory & model calls per run, all agents\\
-Tool calls & Trajectory & tool invocations per run (rejected ones counted separately)\\
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{1.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
+\hline
+\textbf{Metric} & \textbf{Type} & \textbf{Definition}\\
+\hline
+Success (main) & Outcome & 1 if conditions (i)--(v) in Sec.~\ref{sec:problem} hold, else 0\\
+pass@3 / pass$^3$ & Outcome & case solved in at least 1 / in all 3 seeds\\
+Violations & Outcome & number of broken constraints\\
+Regret & Outcome & $(s^*-s)/s^*$, where $s$ is the M4 score of the chosen slot and $s^*$ the best possible
+(valid answers only)\\
+LLM calls & Trajectory & model calls per run (all agents)\\
+Tool calls & Trajectory & tool calls per run\\
 Re-plans & Trajectory & review rounds that changed the schedule\\
-Rejections & Trajectory & reviewer (MAS) or self-check (SA) rounds not approved\\
-Tokens & Cost & input + output (incl.\ reasoning) tokens\\
-Latency & Cost & wall-clock s per run, excluding rate-limit waits\\
-\bottomrule
+Rejections & Trajectory & reviewer (MAS) or self-check (SA) rounds that did not approve\\
+Tokens & Cost & input + output tokens\\
+Latency & Cost & seconds per run, without rate-limit waiting\\
+\hline
 \end{tabular}
 \end{table}
 
-The trajectory metrics matter for RQ2 and RQ3: they show whether the team reaches its answer efficiently or
-goes in circles, and whether the reviewer actually changes outcomes or only adds calls.
-pass@$k$ and pass$^k$ follow the unbiased estimators of \cite{chen2021codex,yao2025taubench} with $n=3$, $k=3$;
-note that our seeds change the hospital, not only the sampling, so pass$^3$ measures robustness to a different
-schedule as well as run-to-run consistency.
+We use the trajectory metrics for RQ2 and RQ3. They show if the team reaches the answer directly or goes in
+circles, and if the reviewer really changes the result or only adds calls. For pass@$k$ and pass$^k$ we use
+the formulas of \cite{chen2021codex,yao2025taubench} with $n=3$ and $k=3$. Note that in our study a different
+seed means a different hospital, so pass$^3$ also measures if the system works in different schedules.
 
-\textbf{Implementation.} Model A is \texttt{gpt-4.1-mini-2025-04-14} and model B
-\texttt{gpt-4o-mini-2024-07-18} (OpenAI API, runs on 6 December 2026), temperature 0, the run seed passed as
-the API \texttt{seed}, 1{,}500 output tokens per call. A pilot on the Gemini free tier was stopped when its
-daily request quota (500 per model) ran out; its runs are kept in the repository but not reported. Every
-response is saved, and re-running from the saved responses reproduces every number exactly
-(\texttt{HMS\_OFFLINE=1}). Runs: 24 cases $\times$ 3 seeds $\times$ 8 conditions = 576. Cost uses OpenAI list
-prices on the run date (A: \$0.40 / \$1.60, B: \$0.15 / \$0.60 per million input / output tokens). Latency is
-wall-clock per run with up to ten runs in parallel. One command rebuilds every table and figure:
-\texttt{python analyze.py}.
+\textbf{Implementation.} Model A is \texttt{gpt-4.1-mini-2025-04-14} and model B is
+\texttt{gpt-4o-mini-2024-07-18} (OpenAI API, runs done on 6 December 2026). We used temperature 0, passed the
+run seed as the API \texttt{seed}, and allowed 1{,}500 output tokens per call. We first tried the free Gemini
+API, but its daily limit (500 requests per model) ran out, so we stopped and switched to OpenAI. The Gemini
+runs are in the repository but we do not report them. We saved every model response, so running again from the
+saved responses gives exactly the same numbers (\texttt{HMS\_OFFLINE=1}). In total we have 24 cases $\times$ 3
+seeds $\times$ 8 conditions = 576 runs. The cost is calculated with OpenAI prices on the run date (A: \$0.40 /
+\$1.60, B: \$0.15 / \$0.60 per million input / output tokens). We ran up to ten runs in parallel. All tables
+and figures are made by one command: \texttt{python analyze.py}.

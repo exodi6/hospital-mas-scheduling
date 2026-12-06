@@ -1,37 +1,37 @@
-# Multi-Agent LLM Hospital Appointment Scheduling — a controlled comparison
+# Multi-Agent LLM Hospital Appointment Scheduling - a controlled comparison
 
-CPCS683 Multi-Agent Systems · Team 4 · Final project (M6–M8)
+CPCS683 Multi-Agent Systems | Team 4 | Final project (M6–M8)
 
-**Research question.** Does a four-agent LLM pipeline (Patient Matching → Time-Slot → Scheduling → Reviewer)
+**Research question.** Does a four-agent LLM pipeline (Patient Matching -> Time-Slot -> Scheduling -> Reviewer)
 handle free-text hospital appointment requests and disruption events better than **(a)** a single LLM agent
 with the same model, tools, token budget and review rounds, and **(b)** a non-agentic baseline
 (rule-based request parser + exact OR-Tools CP-SAT optimiser)? What does it cost, and which agent drives the result?
 
-All three systems run on the **same 24 golden cases × the same 3 seeds** and are scored by the **same automated
+All three systems run on the **same 24 golden cases x the same 3 seeds** and are scored by the **same automated
 checker**. The LLM agents call the deterministic scheduler as a tool (they never invent slots).
 
-## Results at a glance (24 cases × 3 seeds = 72 runs per condition, 576 runs in total)
+## Results at a glance (24 cases x 3 seeds = 72 runs per condition, 576 runs in total)
 
 | Condition | Success (mean ± SD over seeds) | pass^3 | Tokens / case | Cost / case | Latency / case |
 |---|---|---|---|---|---|
-| NA — rules + CP-SAT | 0.833 ± 0.000 | 0.83 | 0 | $0 | < 0.01 s |
-| SA-A — single agent | 0.931 ± 0.024 | 0.88 | 9,967 | $0.0043 | 6.8 s |
-| **MAS-A — four agents** | **0.958 ± 0.000** | **0.96** | 10,624 | $0.0052 | 15.2 s |
+| NA - rules + CP-SAT | 0.833 ± 0.000 | 0.83 | 0 | $0 | < 0.01 s |
+| SA-A - single agent | 0.931 ± 0.024 | 0.88 | 9,967 | $0.0043 | 6.8 s |
+| **MAS-A - four agents** | **0.958 ± 0.000** | **0.96** | 10,624 | $0.0052 | 15.2 s |
 | MAS-A without reviewer | 0.972 ± 0.024 | 0.96 | 7,211 | $0.0036 | 11.1 s |
 | MAS-A without matching agent | 0.986 ± 0.024 | 0.96 | 9,130 | $0.0044 | 12.5 s |
 | MAS, model B in matching only | 0.681 ± 0.087 | 0.50 | 17,731 | $0.0059 | 18.8 s |
-| SA-B — single agent, model B | 0.750 ± 0.042 | 0.67 | 16,933 | $0.0028 | 10.1 s |
-| MAS-B — four agents, model B | 0.264 ± 0.024 | 0.12 | 31,903 | $0.0057 | 34.9 s |
+| SA-B - single agent, model B | 0.750 ± 0.042 | 0.67 | 16,933 | $0.0028 | 10.1 s |
+| MAS-B - four agents, model B | 0.264 ± 0.024 | 0.12 | 31,903 | $0.0057 | 34.9 s |
 
-* **MAS-A vs SA-A:** +2.8 points, 95% CI [−9.7, +15.3], McNemar p = 1.0 → no reliable difference; the team is
-  more consistent across seeds but 2.2× slower at similar tokens.
+* **MAS-A vs SA-A:** +2.8 points, 95% CI [-9.7, +15.3], McNemar p = 1.0 -> the difference is not significant; the team is
+  more consistent across seeds but 2.2x slower at similar tokens.
 * **vs NA:** both LLM systems win mainly on disruption events (dynamic tier: 1.00 / 0.94 vs 0.50).
 * **Ablations:** removing the reviewer costs no accuracy and saves 32% of tokens; a weaker model in the
   matching role alone costs 28 points.
-* **Weaker model:** the ranking inverts — single agent 75.0% vs team 26.4% (p < .001), mostly reviewer↔scheduler loops.
+* **Weaker model:** the result is reversed - single agent 75.0% vs team 26.4% (p < .001), mostly reviewer and scheduler loops.
 
-Report: [`paper/Team4_Final_Report.pdf`](paper/Team4_Final_Report.pdf) ·
-Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx) ·
+Report: [`paper/Team4_Final_Report.pdf`](paper/Team4_Final_Report.pdf) |
+Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx) |
 Presenter guide: [`paper/PRESENTATION_GUIDE.md`](paper/PRESENTATION_GUIDE.md)
 
 ---
@@ -75,7 +75,7 @@ Never commit `.env` (it is in `.gitignore`).
 
 | Path | Content |
 |---|---|
-| `hms/world.py` | Synthetic hospital: 20 doctors × 10 specialties, Mon 14 – Sat 19 Sep 2026, hourly slots, seeded pre-booking load (generator ported from our M4/M5 notebook) |
+| `hms/world.py` | Synthetic hospital: 20 doctors x 10 specialties, Mon 14 – Sat 19 Sep 2026, hourly slots, seeded pre-booking load (generator ported from our M4/M5 notebook) |
 | `hms/tools.py` | Deterministic scheduler tools shared by all systems: `list_doctors`, `search_slots`, `check_assignment`, `book_appointment`, `reschedule_appointment`, `cancel_appointment`, `get_patient_appointments`, `get_doctor_appointments`, `decline_request` |
 | `hms/cases.py` | **Golden set**: 24 hand-written free-text requests/events with hidden ground-truth specifications (6 typical, 8 hard, 6 dynamic, 4 infeasible) |
 | `hms/dev_cases.py` | 3 development requests used to write the prompts (never reported) |
@@ -84,7 +84,7 @@ Never commit `.env` (it is in `.gitignore`).
 | `hms/agents.py` | Single LLM agent (ReAct tool loop + self-check) and the four-agent pipeline (+ ablation variants); all prompts |
 | `hms/llm.py` | OpenAI-compatible client, token/latency/cost meter, response cache |
 | `hms/runner.py` | Conditions table and one-run executor |
-| `run_experiments.py` | Runs conditions × cases × seeds (resumable) |
+| `run_experiments.py` | Runs conditions x cases x seeds (resumable) |
 | `analyze.py` | Tables, paired statistics (bootstrap CI, McNemar, Wilcoxon, Holm), error codebook counts, figures |
 | `demo.py` | Live demo with trace |
 | `runs/logs/<condition>/<seed>/<case>.json` | Full trace of every run (agent messages, tool calls, score) |
@@ -99,8 +99,8 @@ Never commit `.env` (it is in `.gitignore`).
 | Name | System | Model(s) |
 |---|---|---|
 | `NA` | Non-agentic: rule parser + CP-SAT | none |
-| `SA-A` | Single agent, all tools, 1 agent does everything + self-check (≤2 rounds) | A |
-| `MAS-A` | Matching → Time-Slot → Scheduling → Reviewer (≤2 re-plan rounds) | A in every role |
+| `SA-A` | Single agent, all tools, 1 agent does everything + self-check (<= 2 rounds) | A |
+| `MAS-A` | Matching -> Time-Slot -> Scheduling -> Reviewer (<= 2 re-plan rounds) | A in every role |
 | `MAS-A-noReviewer` | ablation: reviewer removed | A |
 | `MAS-A-noMatching` | ablation: matching agent removed (time-slot agent reads the raw text) | A |
 | `MAS-matchB` | model B in the matching role only | B (matching) + A |
@@ -114,7 +114,7 @@ review rounds (T_max = 2), scorer.
 
 * **Success** (primary): the final schedule satisfies every hard constraint of the request (specialty, doctor,
   day, time), every structural rule (free slot, capacity, availability, no double-booking), changes nothing
-  unrelated — or, for infeasible requests, nothing is booked and the request is declined.
+  unrelated - or, for infeasible requests, nothing is booked and the request is declined.
 * pass@3 / pass^3 over the three seeds, constraint violations per case, preference regret vs. the exact optimum.
 * **Trajectory**: LLM calls, tool calls, rejected tool calls, re-plans, reviewer/self-check rejections per case.
 * **Cost**: tokens per case, list-price USD estimate, latency per case (rate-limit waits excluded and reported separately).
