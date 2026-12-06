@@ -50,6 +50,15 @@ python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activ
 pip install -r requirements.txt
 ```
 
+### Easy way (from the ZIP file, no API key)
+
+1. Install Python 3.10 or newer (on Windows tick "Add python.exe to PATH").
+2. Extract the whole ZIP.
+3. Windows: double-click `run_windows.bat` and choose from the menu. Mac/Linux: `bash run_mac_linux.sh`.
+
+The first run installs the packages (needs internet, a few minutes). After that it works without internet.
+The demo, the tests and the results use the saved LLM responses.
+
 ### Reproduce every number **without any API key** (replay the saved runs)
 
 All LLM responses of the reported runs are stored in `runs/cache/`, and every run's full trace in `runs/logs/`.

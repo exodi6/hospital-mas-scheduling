@@ -8,6 +8,7 @@ import argparse
 import json
 import os
 import random
+import sys
 
 
 def show(res, run, verbose):
@@ -31,11 +32,15 @@ def main():
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--systems", nargs="*", default=["NA", "SA-A", "MAS-A"])
     a = ap.parse_args()
+    sys.stdout.reconfigure(errors="replace")   # old Windows consoles cannot print every character
     if a.offline:
         os.environ["HMS_OFFLINE"] = "1"
     from hms.cases import CASES, CASE_BY_ID
     from hms.runner import run_case
     cid = random.choice([c["id"] for c in CASES]) if a.random or not a.case else a.case
+    cid = cid.strip().upper()
+    if cid not in CASE_BY_ID:
+        sys.exit(f"Unknown case {cid}. Choose one of: " + ", ".join(c["id"] for c in CASES))
     c = CASE_BY_ID[cid]
     print(f"Case {cid} ({c['tier']}), seed {a.seed}\nRequest: {c['text']}\n")
     for cond in a.systems:

@@ -12,6 +12,7 @@ the mean $\pm$ SD over the three seeds. Regret is only for valid answers. Cost i
 best value of the three main systems (model A) is in bold.}
 \label{tab:main}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{|l|c|c|c|c|c|c|r|r|r|r|}
 \hline
 \textbf{Condition} & \textbf{Success} & \textbf{pass@3} & \textbf{pass$^3$} & \textbf{Viol./case} &
@@ -79,7 +80,7 @@ per-case test as our main result.
 samples). Success: exact McNemar test (a case counts as solved if it was solved in at least 2 of 3 seeds).
 Other metrics: Wilcoxon test. $p_H$: p-value after Holm correction.}
 \label{tab:stats}
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{|l|l|r|c|r|}
 \hline
@@ -126,7 +127,7 @@ more loops.
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{cost_vs_success.pdf}
-\caption{Success vs tokens per case for all conditions (error bars: SD over seeds).}
+\caption{Success vs tokens per case for all conditions (one point for each seed).}
 \label{fig:cost}
 \end{figure}
 
@@ -186,7 +187,7 @@ of 23 failures, because the wrong specification looked consistent with the booki
 \caption{Component-level results. Top: specification correct (specialty + dates + hours) on booking cases.
 Bottom: last verdict of the checker compared with the final checker result.}
 \label{tab:component}
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{|l|c|c|c|}
 \hline

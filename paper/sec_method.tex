@@ -63,7 +63,7 @@ that an independent reviewer is the main reason teams do better, so we test the 
   ag/.style={draw,fill=#1!15,minimum width=1.55cm,minimum height=0.6cm,align=center},
   tl/.style={draw,dashed,minimum width=1.2cm,minimum height=0.5cm,align=center},
   ar/.style={-{Stealth[length=2mm]}}]
-\node[font=\scriptsize\bfseries] at (0,2.5) {(a) Non-agentic baseline};
+\node[font=\scriptsize\bfseries] at (0,3.0) {(a) Non-agentic baseline};
 \node[ag=cREF,minimum width=1.5cm] (p) at (-0.85,1.5) {Regex\\parser};
 \node[ag=cREF,minimum width=1.5cm] (s) at (0.85,1.5) {CP-SAT\\solver};
 \draw[ar] (p)--(s);
@@ -71,21 +71,21 @@ that an independent reviewer is the main reason teams do better, so we test the 
 \node (out0) at (2.2,1.5) {$S'$};
 \draw[ar] (in0)--(p); \draw[ar] (s)--(out0);
 \node[align=center] at (0,0.2) {no LLM};
-\node[font=\scriptsize\bfseries] at (5.4,2.5) {(b) Single agent (SA)};
+\node[font=\scriptsize\bfseries] at (5.4,3.0) {(b) Single agent (SA)};
 \node[ag=cSA] (sa) at (5.4,1.5) {LLM agent\\(all roles)\\+ self-check $\le$2};
 \node[tl] (t1) at (5.4,0.1) {9 tools};
 \node (in1) at (3.9,1.5) {$x$};
 \node (out1) at (6.9,1.5) {$S'$};
 \draw[ar] (in1)--(sa); \draw[ar] (sa)--(out1);
 \draw[ar,<->] (sa)--(t1);
-\node[font=\scriptsize\bfseries] at (12.0,2.5) {(c) Multi-agent pipeline (MAS)};
+\node[font=\scriptsize\bfseries] at (12.0,3.0) {(c) Multi-agent pipeline (MAS)};
 \node[ag=cMA] (m) at (9.3,1.5) {Patient\\Matching};
 \node[ag=cMA] (ts) at (11.1,1.5) {Time-Slot};
 \node[ag=cMA] (sc) at (12.9,1.5) {Scheduling};
 \node[ag=cMA] (rv) at (14.7,1.5) {Reviewer};
 \node (in2) at (8.2,2.1) {$x$};
-\draw[ar] (in2)--(m); \draw[ar] (m)--node[above]{spec}(ts); \draw[ar] (ts)--node[above]{slots}(sc);
-\draw[ar] (sc)--node[above]{log}(rv);
+\draw[ar] (in2)--(m); \draw[ar] (m)--node[above=0.32cm]{spec}(ts); \draw[ar] (ts)--node[above=0.32cm]{slots}(sc);
+\draw[ar] (sc)--node[above=0.32cm]{log}(rv);
 \draw[ar,dashed] (rv.south) to[bend left=25] node[below]{reject ($\le$2)} (ts.south);
 \draw[ar] (in2) to[bend left=20] (rv.north);
 \node[tl] (t2) at (12.0,0.0) {same 9 tools, split by role};
@@ -103,6 +103,7 @@ Table~\ref{tab:control} shows what is different between the conditions and what 
 \caption{What changes and what stays the same.}
 \label{tab:control}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
 \hline
 \textbf{Element} & \textbf{Baselines} & \textbf{Multi-agent}\\
@@ -136,7 +137,8 @@ mean over the 24 cases in each seed, and then report the mean $\pm$ standard dev
 \caption{Metrics (unit: one run).}
 \label{tab:metrics}
 \footnotesize
-\begin{tabular}{|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}p{1.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
 \hline
 \textbf{Metric} & \textbf{Type} & \textbf{Definition}\\
 \hline

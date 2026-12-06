@@ -301,7 +301,7 @@ def figs(df, summ):
         means = [summ[c]["by_tier"].get(t, {}).get("mean", 0) for t in TIERS] + [summ[c]["success"]["mean"]]
         sds = [summ[c]["by_tier"].get(t, {}).get("sd", 0) for t in TIERS] + [summ[c]["success"]["sd"]]
         ax.bar(np.arange(len(tiers)) + (i - 1) * w, means, w, yerr=sds, capsize=2, color=COL[c], label=LABEL[c])
-    ax.set_xticks(range(len(tiers)), [t.capitalize() for t in tiers])
+    ax.set_xticks(range(len(tiers)), [t.capitalize() for t in tiers], fontsize=6)
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("Success rate")
     ax.legend(fontsize=6.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=3)
@@ -320,7 +320,7 @@ def figs(df, summ):
                    color=COL.get(c, None))
     if "NA" in summ:
         ax.axhline(summ["NA"]["success"]["mean"], ls="--", color="#8C8C8C", lw=0.8)
-        ax.text(0.2, summ["NA"]["success"]["mean"] + 0.01, "non-agentic (0 tokens)", fontsize=6, color="#555")
+        ax.text(35, summ["NA"]["success"]["mean"] + 0.01, "non-agentic (0 tokens)", fontsize=6, color="#555", ha="right")
     ax.set_xlabel("Tokens per case (thousands)")
     ax.set_ylabel("Success rate")
     ax.legend(fontsize=5.5, frameon=False, ncol=2)
