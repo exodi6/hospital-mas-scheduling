@@ -18,9 +18,9 @@ if not defined PY (
   exit /b 1
 )
 if not exist ".venv\installed.txt" (
-  echo First run: installing the packages. This needs internet and takes a few minutes...
+  echo First run: installing the packages. This needs internet and can take 5-20 minutes on slow internet...
   %PY% -m venv .venv || goto fail
-  ".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r requirements.txt || goto fail
+  ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto fail
   echo ok> ".venv\installed.txt"
 )
 set "VPY=.venv\Scripts\python.exe"

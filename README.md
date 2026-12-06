@@ -56,7 +56,7 @@ pip install -r requirements.txt
 2. Extract the whole ZIP.
 3. Windows: double-click `run_windows.bat` and choose from the menu. Mac/Linux: `bash run_mac_linux.sh`.
 
-The first run installs the packages (needs internet, a few minutes). After that it works without internet.
+The first run installs the packages (needs internet, 5 to 20 minutes on a slow connection). After that it works without internet.
 The demo, the tests and the results use the saved LLM responses.
 
 ### Reproduce every number **without any API key** (replay the saved runs)
