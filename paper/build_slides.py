@@ -51,6 +51,13 @@ NS = {"c": "http://schemas.openxmlformats.org/drawingml/2006/chart",
 COLORS = ["4472C4", "ED7D31", "A5A5A5", "FFC000", "5B9BD5"]  # default Office colours
 
 
+def plain_text(shape):
+    """Body text in plain black, like a default PowerPoint text box."""
+    for p in shape.text_frame.paragraphs:
+        for r in p.runs:
+            r.font.color.rgb = RGBColor(0, 0, 0)
+
+
 def retitle(chart, text):
     for t in chart._chartSpace.iterfind(".//c:title//a:t", NS):
         t.text = text
@@ -113,6 +120,10 @@ def main(tpl, out):
         for k, val in enumerate(row):
             cell = t.cell(r, k)
             set_text(cell, [val])
+            if r == 0:   # plain header row instead of the dark styled one
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = RGBColor(0xD9, 0xD9, 0xD9)
+                plain_text(cell)
     set_text(sh["Text 1"], [TEXT["s1_spread"]])
     delete(sh["Shape 2"])
     delete(sh["Text 3"])
@@ -132,9 +143,13 @@ def main(tpl, out):
     retitle(ch, "Number of failed runs by error type (out of 72 runs)")
     recolor(ch)
     set_text(sh["Text 3"], TEXT["s2_box"])
-    box, txt = sh["Shape 1"], sh["Text 3"]
-    box.height = 5900000 - box.top          # text overflows the template frame; grow box and frame
+    # plain look: no icon, no rounded panel, black text
+    txt = sh["Text 3"]
+    txt.top = sh["Shape 1"].top
     txt.height = 5800000 - txt.top
+    plain_text(txt)
+    for name in ("Shape 1", "Shape 2", "Image 0"):
+        delete(sh[name])
     delete(sh["Shape 4"])
     delete(sh["Text 5"])
     s2.notes_slide.notes_text_frame.text = TEXT["s2_notes"]
@@ -143,6 +158,12 @@ def main(tpl, out):
     set_text(sh["Text 2"], TEXT["s3_l1"])
     set_text(sh["Text 4"], TEXT["s3_l2"])
     set_text(sh["Text 6"], TEXT["s3_l3"])
+    for name in ("Shape 1", "Image 0", "Shape 3", "Image 1", "Shape 5", "Image 2"):
+        delete(sh[name])
+    for name in ("Text 2", "Text 4", "Text 6"):
+        sh[name].left = 731520
+        sh[name].width = 10500000
+        plain_text(sh[name])
     set_text(sh["Team and links"], TEXT["s3_team"])
     delete(sh["Template note box"])
     delete(sh["Template note text"])
