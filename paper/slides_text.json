@@ -1,0 +1,116 @@
+{
+  "s1_title": "Result: 4 agents 95.8% vs 1 agent 93.1%",
+  "s1_question": "Research question: Is a team of 4 LLM agents better at booking hospital appointments from free text than 1 LLM agent (same tools and budget) or a rules + solver system?",
+  "s1_spread": "The team is only 2.8 points better than one agent and the 95% CI is [-9.7, +15.3], so the difference is not significant. The team was more consistent (pass³ 0.96 vs 0.88) and used almost the same tokens, but it was 2.2 times slower (15.2 s vs 6.8 s). The rules system failed half of the dynamic cases (0.50).",
+  "s2_title": "Challenges: with a weaker model the agents kept sending the work back",
+  "s2_series": [
+    [
+      "SA-B",
+      "Single agent (model B)"
+    ],
+    [
+      "MAS-B",
+      "Multi-agent (model B)"
+    ],
+    [
+      "SA-A",
+      "Single agent (model A)"
+    ],
+    [
+      "MAS-A",
+      "Multi-agent (model A)"
+    ]
+  ],
+  "s2_labels": [
+    [
+      "Misread request",
+      "Misread"
+    ],
+    [
+      "Missed re-plan",
+      "Missed re-plan"
+    ],
+    [
+      "Collateral change",
+      "Changed other appt."
+    ],
+    [
+      "False decline / no action",
+      "False decline"
+    ],
+    [
+      "Infeasible request accepted",
+      "Infeasible booked"
+    ]
+  ],
+  "s2_box": [
+    "Biggest challenge and its cause",
+    "With gpt-4o-mini in all roles the team solved only 26.4% and one agent 75.0%. 63 of 72 team runs stopped at the review limit or the step limit. The reviewer can only send the work back to the time-slot agent, not to the matching agent that made the mistake.",
+    "Our response",
+    "We tested it with ablations: without the reviewer the accuracy was the same and tokens were 32% less. A weak model only in the matching role lost 28 points. We did not change the system after the results, this is our next step."
+  ],
+  "s3_l1": [
+    "Main finding",
+    "With a good model, one agent with good tools is enough: 93.1% vs 95.8% for 4 agents (not significant), and it is 2.2 times faster."
+  ],
+  "s3_l2": [
+    "Value of agents for this task",
+    "The LLM helps with dynamic cases and different wording (dynamic: 1.00 vs 0.50 for rules). Splitting into 4 agents did not help, and with a weaker model it was much worse (26.4% vs 75.0%)."
+  ],
+  "s3_l3": [
+    "Next step",
+    "Let the reviewer send mistakes back to the matching agent and cancel wrong bookings, accept different spellings of specialties in the tools, and test on real requests."
+  ],
+  "s3_team": [
+    "Team 4 · [Name 1 · Name 2 · Name 3]",
+    "Code: github.com/exodi6/hospital-mas-scheduling   Report: in the repo (paper folder)"
+  ],
+  "backup": [
+    {
+      "title": "Extra: how the three systems work",
+      "bullets": [
+        "All three systems use the same 9 scheduler tools (search, book, move, cancel, check, ...). The tools refuse any invalid slot.",
+        "Rules + solver (NA): keyword parser turns the text into constraints, then OR-Tools CP-SAT picks the best slot. No LLM.",
+        "Single agent (SA): one LLM agent with all 9 tools (ReAct loop, max 16 turns) + up to 2 self-check rounds.",
+        "Four agents (MAS): Matching -> Time-Slot -> Scheduling -> Reviewer. If the reviewer rejects, the work goes back to Time-Slot (max 2 rounds).",
+        "Same model, same 60k-token budget per case, temperature 0, same seeds (42, 7, 99) for SA and MAS. Only the way the work is split is different."
+      ]
+    },
+    {
+      "title": "Extra: golden set and metrics",
+      "bullets": [
+        "24 free-text cases: 6 typical, 8 hard (symptoms, negations, relative dates), 6 dynamic (sick doctor, move, cancel), 4 infeasible.",
+        "Written before running any prompt. The prompts were written on 3 other development cases.",
+        "Each case has a hidden answer key, an automatic checker and an exact oracle that proves a correct answer exists (or not).",
+        "Success = all constraints met, nothing else changed, and decline if it is impossible.",
+        "We also measure pass@3 / pass³, regret, LLM calls, tool calls, re-plans, rejections, tokens, cost and latency.",
+        "8 conditions x 24 cases x 3 seeds = 576 runs, about 2.3 US dollars in total."
+      ]
+    },
+    {
+      "title": "Extra: ablations and the second model",
+      "table": "ablation",
+      "bullets": [
+        "Removing the reviewer or the matching agent did not lower success, and saved tokens.",
+        "Model B only in the matching role lost 28 points. Model B in all roles: one agent 75.0% vs team 26.4%."
+      ]
+    },
+    {
+      "title": "Extra: component-level results",
+      "table": "component",
+      "bullets": [
+        "We also scored the understanding step and the checking step on their own, from the saved traces."
+      ]
+    },
+    {
+      "title": "Extra: limitations and responsible use",
+      "bullets": [
+        "Only 24 cases, so small differences cannot be shown. Model A is almost perfect (ceiling).",
+        "Synthetic data in English, one provider (OpenAI). Real requests are longer and noisier.",
+        "The rules parser was written when we already knew the cases, so we froze it before the LLM runs.",
+        "The system only books. It does not do triage, so a human must confirm every action.",
+        "Cost: under 1 cent per request, but the team is 2.2x slower and the cheap model used more tokens."
+      ]
+    }
+  ]
+}
