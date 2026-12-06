@@ -15,6 +15,10 @@
   "tool_errors": 0,
   "replans": 1,
   "rejections": 1,
+  "verdicts": [
+   "reject",
+   "approve"
+  ],
   "terminated": "step limit (matching)",
   "error": null,
   "llm_calls": 24,
@@ -43,7 +47,7 @@
     "tokens": 4075
    }
   },
-  "latency_s": 17.854
+  "latency_s": 0.266
  },
  "request": "P9303: I need neurology on Tuesday morning. It really has to be Tuesday morning, no other time works.",
  "trace": [

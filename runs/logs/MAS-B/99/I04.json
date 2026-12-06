@@ -17,6 +17,11 @@
   "tool_errors": 0,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 26,
@@ -45,7 +50,7 @@
     "tokens": 10157
    }
   },
-  "latency_s": 32.575
+  "latency_s": 0.0
  },
  "request": "P9304. Dermatology with Dr. Lina Farouk only, and only on Saturday.",
  "trace": [

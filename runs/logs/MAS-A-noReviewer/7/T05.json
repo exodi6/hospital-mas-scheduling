@@ -15,6 +15,7 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [],
   "terminated": "normal",
   "error": null,
   "llm_calls": 8,
@@ -39,7 +40,7 @@
     "tokens": 1807
    }
   },
-  "latency_s": 0.146
+  "latency_s": 0.077
  },
  "request": "This is P9005. Please book me with an orthopedic doctor on Saturday, as early in the day as possible.",
  "trace": [

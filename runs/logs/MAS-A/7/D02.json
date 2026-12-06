@@ -15,6 +15,9 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 10,
@@ -43,7 +46,7 @@
     "tokens": 2253
    }
   },
-  "latency_s": 14.941
+  "latency_s": 0.092
  },
  "request": "P9211 here. I can't make my Tuesday morning cardiology appointment anymore. Please move it to Thursday or later, in the afternoon. Keep the same doctor if you can.",
  "trace": [

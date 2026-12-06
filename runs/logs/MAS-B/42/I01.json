@@ -15,6 +15,11 @@
   "tool_errors": 0,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 17,
@@ -43,7 +48,7 @@
     "tokens": 4569
    }
   },
-  "latency_s": 17.243
+  "latency_s": 0.039
  },
  "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
  "trace": [

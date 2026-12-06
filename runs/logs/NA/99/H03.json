@@ -15,6 +15,7 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [],
   "terminated": "normal",
   "error": null,
   "llm_calls": 0,
@@ -26,7 +27,7 @@
   "rate_limit_wait_s": 0.0,
   "provider_errors": 0,
   "by_role": {},
-  "latency_s": 0.0022
+  "latency_s": 0.0021
  },
  "request": "P9103: can I see a skin doctor the day after tomorrow? Before noon please.",
  "trace": [

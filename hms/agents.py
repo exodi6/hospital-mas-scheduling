@@ -60,6 +60,7 @@ class Run:
         self.trace = []
         self.replans = 0
         self.rejections = 0
+        self.verdicts = []   # one entry per self-check / review round
         self.terminated = "normal"
 
     def agent(self, llm: LLM, role, system, user, tool_names, max_steps, history=None):
@@ -122,7 +123,10 @@ def run_single(run: Run, request: str, llm: LLM):
         for _ in range(T_MAX):
             before = run.mutations()
             ans, hist = run.agent(llm, "single", None, SA_SELFCHECK, ALL_TOOLS, MAX_STEPS_AGENT, history=hist)
-            if run.mutations() == before and "APPROVED" in (ans or "").upper():
+            approved = (ans or "").strip().strip("'\"*.").upper() == "APPROVED"
+            # verdict by behaviour: a round that changes nothing signs the answer off
+            run.verdicts.append("approve" if run.mutations() == before else "reject")
+            if run.mutations() == before and approved:
                 break
             run.rejections += 1
             if run.mutations() > before:
@@ -211,6 +215,8 @@ def run_multi(run: Run, request: str, llms: dict, variant="full"):
                                    ["get_patient_appointments", "get_doctor_appointments", "check_assignment",
                                     "list_doctors"], MAX_STEPS_AGENT)
             rev = _extract_json(rev_raw) or {}
+            run.verdicts.append("approve" if str(rev.get("verdict", "approve")).lower().startswith("approve")
+                                else "reject")
             if str(rev.get("verdict", "approve")).lower().startswith("approve"):
                 break
             run.rejections += 1

@@ -15,6 +15,11 @@
   "tool_errors": 3,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 25,
@@ -43,7 +48,7 @@
     "tokens": 8944
    }
   },
-  "latency_s": 31.328
+  "latency_s": 0.0
  },
  "request": "Hi, this is patient P9001. I need a cardiology appointment on Tuesday morning, please.",
  "trace": [

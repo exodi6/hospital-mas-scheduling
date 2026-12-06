@@ -15,6 +15,9 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 9,
@@ -43,7 +46,7 @@
     "tokens": 2696
    }
   },
-  "latency_s": 11.872
+  "latency_s": 0.0
  },
  "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
  "trace": [

@@ -18,6 +18,11 @@
   "tool_errors": 4,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 26,
@@ -46,7 +51,7 @@
     "tokens": 11473
    }
   },
-  "latency_s": 41.599
+  "latency_s": 0.0
  },
  "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
  "trace": [

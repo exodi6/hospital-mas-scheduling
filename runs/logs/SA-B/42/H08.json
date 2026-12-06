@@ -15,6 +15,10 @@
   "tool_errors": 0,
   "replans": 2,
   "rejections": 2,
+  "verdicts": [
+   "reject",
+   "reject"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 14,
@@ -31,7 +35,7 @@
     "tokens": 32212
    }
   },
-  "latency_s": 17.856
+  "latency_s": 0.0
  },
  "request": "P9108. Orthopedics please, at the end of the week (Friday or Saturday), late afternoon - 3 pm or later.",
  "trace": [

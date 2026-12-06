@@ -15,6 +15,9 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 8,
@@ -43,7 +46,7 @@
     "tokens": 1816
    }
   },
-  "latency_s": 11.768
+  "latency_s": 0.034
  },
  "request": "P9103: can I see a skin doctor the day after tomorrow? Before noon please.",
  "trace": [

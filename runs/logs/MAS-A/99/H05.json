@@ -15,6 +15,9 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 9,
@@ -43,7 +46,7 @@
     "tokens": 1922
    }
   },
-  "latency_s": 13.038
+  "latency_s": 0.0
  },
  "request": "Patient P9105, I need a pregnancy check-up. I'd prefer Dr. Noor Jaber and I'd prefer Monday, but the most important thing is that it is in the afternoon because I work mornings.",
  "trace": [

@@ -17,6 +17,10 @@
   "tool_errors": 0,
   "replans": 2,
   "rejections": 2,
+  "verdicts": [
+   "reject",
+   "reject"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 12,
@@ -33,7 +37,7 @@
     "tokens": 24587
    }
   },
-  "latency_s": 18.487
+  "latency_s": 0.074
  },
  "request": "P9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it.",
  "trace": [

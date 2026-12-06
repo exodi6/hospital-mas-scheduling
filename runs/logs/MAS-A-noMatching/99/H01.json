@@ -15,6 +15,9 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 8,
@@ -39,7 +42,7 @@
     "tokens": 1665
    }
   },
-  "latency_s": 10.577
+  "latency_s": 0.087
  },
  "request": "P9101 here. I've been having heart palpitations and some chest tightness. I can only come on Wednesday after 1 pm.",
  "trace": [

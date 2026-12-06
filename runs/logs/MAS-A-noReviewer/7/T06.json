@@ -15,6 +15,7 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [],
   "terminated": "normal",
   "error": null,
   "llm_calls": 7,
@@ -39,7 +40,7 @@
     "tokens": 3088
    }
   },
-  "latency_s": 0.121
+  "latency_s": 0.017
  },
  "request": "P9006 - ENT appointment please, Friday at 11 am if possible, otherwise any time on Friday.",
  "trace": [

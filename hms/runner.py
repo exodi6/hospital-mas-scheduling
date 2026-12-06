@@ -51,7 +51,7 @@ def run_case(condition, case_id, seed, cases=CASE_BY_ID, save=True):
     res = {
         "condition": condition, "case": case_id, "tier": case["tier"], "seed": seed, **score,
         "tool_calls": len(run.tb.calls), "tool_errors": sum(1 for c in run.tb.calls if not c["ok"]),
-        "replans": run.replans, "rejections": run.rejections, "terminated": run.terminated, "error": err,
+        "replans": run.replans, "rejections": run.rejections, "verdicts": run.verdicts, "terminated": run.terminated, "error": err,
         **{k: v for k, v in m.items() if k != "by_role"}, "by_role": m["by_role"],
         "latency_s": round(m["llm_latency_s"] + (wall - m["llm_latency_s"] - m["rate_limit_wait_s"]
                                                  if system != "nonagentic" else wall), 3)

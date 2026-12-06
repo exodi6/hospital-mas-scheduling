@@ -15,6 +15,11 @@
   "tool_errors": 0,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 20,
@@ -43,7 +48,7 @@
     "tokens": 4733
    }
   },
-  "latency_s": 24.799
+  "latency_s": 0.073
  },
  "request": "P9302 - book me with a cardiologist this coming Sunday, it can only be Sunday.",
  "trace": [

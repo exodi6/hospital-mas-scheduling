@@ -2,7 +2,9 @@
 
     python analyze.py            # writes results/*.csv, results/summary.json, results/figs/*.pdf|png
 """
+import ast
 import json
+import re
 import math
 from collections import Counter, defaultdict
 from math import comb
@@ -39,7 +41,7 @@ def load():
         r = d["result"]
         if r["case"] not in GOLD:
             continue
-        r = {k: v for k, v in r.items() if k != "by_role"}
+        r = {k: v for k, v in r.items() if k not in ("by_role", "verdicts")}
         if r["condition"] != "NA":
             # model calls within a run are sequential: latency = sum of recorded call latencies
             # (identical across live runs and cache replays; tool time is < 10 ms)
@@ -148,6 +150,135 @@ def labels_for(r):
     return L
 
 
+PRIMARY_ORDER = ["Infeasible request accepted", "Misread request", "Missed re-plan", "Collateral change",
+                 "False decline / no action", "Run aborted", "Wrong tool arguments"]
+
+
+def primary_label(r):
+    """One cause per failed run (instructor feedback): the most specific label wins."""
+    L = labels_for(r)
+    for k in PRIMARY_ORDER:
+        if k in L:
+            return k
+    return "Run aborted"
+
+
+def primary_table(df, conds):
+    fails = df[(df.success == 0) & df.condition.isin(conds)]
+    tab = {c: Counter() for c in conds}
+    examples = {}
+    for _, r in fails.sort_values(["condition", "case", "seed"]).iterrows():
+        k = primary_label(r)
+        tab[r["condition"]][k] += 1
+        examples.setdefault(r["condition"], {}).setdefault(k, f"{r['case']} seed {r['seed']}: {r['violations'] or r['outcome']}")
+    return {c: {k: tab[c].get(k, 0) for k in PRIMARY_ORDER} for c in conds}, examples
+
+
+# --------------------------------------------------------------------- component-level evaluation
+INTENT = {"book": {"book"}, "move": {"reschedule", "rebook_unavailable_doctor"}, "cancel": {"cancel"}}
+
+
+def _hours(times):
+    out = set()
+    for t in times or []:
+        try:
+            out.add(int(str(t).split(":")[0]))
+        except ValueError:
+            pass
+    return out
+
+
+def _json_obj(text):
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except json.JSONDecodeError:
+        return None
+
+
+def component_eval(traces):
+    """Score the understanding step (NA parser, MAS matching agent) against the hidden specification,
+    and the checking step (MAS reviewer, SA self-check) against the checker's final verdict."""
+    case_by_id = {c["id"]: c for c in CASES}
+    spec = {}
+    for (cond, seed, cid), d in traces.items():
+        case = case_by_id[cid]
+        g = case["goal"]
+        first = None
+        if cond == "NA":
+            msgs = [t for t in d["trace"] if t["type"] == "message" and t["agent"] == "parser"]
+            if msgs:
+                try:
+                    p = ast.literal_eval(msgs[0]["content"])
+                    first = {"specialty": p.get("specialty"), "dates": set(p.get("dates") or []),
+                             "hours": set(p.get("hours") or []), "intent": None}
+                except (ValueError, SyntaxError):
+                    first = None
+        elif cond in ("MAS-A", "MAS-B", "MAS-matchB", "MAS-A-noReviewer"):
+            msgs = [t for t in d["trace"] if t["type"] == "message" and t["agent"] == "matching"]
+            p = _json_obj(msgs[0]["content"]) if msgs else None
+            if p:
+                first = {"specialty": p.get("specialty"), "dates": set(p.get("allowed_dates") or []),
+                         "hours": _hours(p.get("allowed_start_times")), "intent": p.get("intent")}
+        else:
+            continue
+        s = spec.setdefault(cond, Counter())
+        s["runs"] += 1
+        if first is None:
+            s["no_spec"] += 1
+            continue
+        if g["type"] in INTENT and first["intent"] is not None:
+            s["intent_n"] += 1
+            s["intent_ok"] += first["intent"] in INTENT[g["type"]]
+        if g["type"] == "book":
+            h = g["hard"]
+            s["book_n"] += 1
+            sp = (first["specialty"] or "").lower().rstrip("s")
+            ok_sp = sp == h["specialty"].lower().rstrip("s")
+            ok_d = first["dates"] == set(h["dates"])
+            ok_h = first["hours"] == set(h["hours"])
+            s["spec_ok"] += ok_sp
+            s["dates_ok"] += ok_d
+            s["hours_ok"] += ok_h
+            s["all_ok"] += ok_sp and ok_d and ok_h
+    review = {}
+    for (cond, seed, cid), d in traces.items():
+        if cond not in ("SA-A", "SA-B", "MAS-A", "MAS-B", "MAS-matchB", "MAS-A-noMatching"):
+            continue
+        vs = d["result"].get("verdicts") or []
+        if not vs:
+            continue
+        last = vs[-1]
+        ok = bool(d["result"]["success"])
+        r = review.setdefault(cond, Counter())
+        r[("ok" if ok else "fail") + "_" + ("approve" if last == "approve" else "reject")] += 1
+    out_r = {}
+    for c, r in review.items():
+        fails = r["fail_approve"] + r["fail_reject"]
+        oks = r["ok_approve"] + r["ok_reject"]
+        out_r[c] = dict(r, errors_caught=(r["fail_reject"] / fails) if fails else None,
+                        false_alarms=(r["ok_reject"] / oks) if oks else None)
+    out_s = {}
+    for c, s in spec.items():
+        out_s[c] = dict(s, **{f"{k}_rate": (s[k] / s["book_n"]) if s["book_n"] else None
+                              for k in ("spec_ok", "dates_ok", "hours_ok", "all_ok")},
+                        intent_rate=(s["intent_ok"] / s["intent_n"]) if s["intent_n"] else None)
+    return {"understanding": out_s, "checking": out_r}
+
+
+def run_level_mcnemar(df, a, b):
+    """Sensitivity check: McNemar over all 72 (case, seed) pairs instead of per-case majority."""
+    pa = df[df.condition == a].set_index(["case", "seed"]).success
+    pb = df[df.condition == b].set_index(["case", "seed"]).success
+    idx = pa.index.intersection(pb.index)
+    sa, sb = pa[idx].values == 1, pb[idx].values == 1
+    n01, n10 = int((~sa & sb).sum()), int((sa & ~sb).sum())
+    p = float(mcnemar([[0, n10], [n01, 0]], exact=True).pvalue) if n01 + n10 else 1.0
+    return {"a": a, "b": b, "n_pairs": len(idx), "b_only": n01, "a_only": n10, "p": p}
+
+
 def error_table(df, conds):
     fails = df[(df.success == 0) & df.condition.isin(conds)]
     tab = {c: Counter() for c in conds}
@@ -236,10 +367,16 @@ def main():
     conds = [c for c in ["NA", "SA-A", "MAS-A", "MAS-A-noReviewer", "MAS-A-noMatching", "SA-B", "MAS-B",
                          "MAS-matchB"] if c in summ]
     err, nfail = error_table(df, conds)
+    prim, examples = primary_table(df, conds)
+    comp = component_eval(traces)
+    runlevel = [run_level_mcnemar(df, a, b) for a, b in [("SA-A", "MAS-A"), ("NA", "MAS-A"), ("NA", "SA-A"),
+                                                        ("SA-B", "MAS-B"), ("MAS-A", "MAS-matchB")]
+                if a in summ and b in summ]
     per_case = df.pivot_table(index="case", columns="condition", values="success", aggfunc="mean")
     per_case.to_csv(OUT / "success_per_case.csv")
-    json.dump({"conditions": summ, "tests": tests, "errors": err, "n_failed_runs": nfail,
-               "codebook": CODEBOOK}, open(OUT / "summary.json", "w"), indent=1, default=str)
+    json.dump({"conditions": summ, "tests": tests, "run_level_mcnemar": runlevel, "errors": err,
+               "errors_primary": prim, "error_examples": examples, "n_failed_runs": nfail,
+               "component": comp, "codebook": CODEBOOK}, open(OUT / "summary.json", "w"), indent=1, default=str)
     figs(df, summ)
     # console report
     print(f"{'condition':20s} {'succ':>12s} {'p@3':>5s} {'p^3':>5s} {'viol':>5s} {'tools':>6s} {'llm':>5s} "
@@ -255,6 +392,10 @@ def main():
         print(f"{t['b']} - {t['a']} [{t['metric']}] d={t['delta']:+.3f} CI={t['ci'][0]:+.3f},{t['ci'][1]:+.3f} "
               f"{t['test']} p={t['p']:.4f} pH={t['p_holm']:.4f} {t['effect']}")
     print(json.dumps(err, indent=0))
+    print("PRIMARY", json.dumps(prim, indent=0))
+    print("EXAMPLES", json.dumps(examples, indent=0))
+    print("RUN-LEVEL", json.dumps(runlevel, indent=0))
+    print("COMPONENT", json.dumps(comp, indent=0, default=str))
 
 
 if __name__ == "__main__":

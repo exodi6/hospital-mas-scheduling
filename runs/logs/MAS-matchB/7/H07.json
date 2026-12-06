@@ -17,6 +17,11 @@
   "tool_errors": 1,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 26,
@@ -45,7 +50,7 @@
     "tokens": 7529
    }
   },
-  "latency_s": 38.047
+  "latency_s": 0.541
  },
  "request": "P9107: ophthalmology follow-up. Not with Dr. Rania Samir this time, I want a different doctor. Tuesday or Thursday, mornings only.",
  "trace": [

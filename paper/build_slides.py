@@ -131,7 +131,7 @@ def main(tpl, out):
 
     sh = {x.name: x for x in s2.shapes}
     set_text(sh["Text 0"], [TEXT["s2_title"]])
-    errs = S["errors"]
+    errs = S["errors_primary"]   # one main cause per failed run, as in Table VIII
     labels = TEXT["s2_labels"]
     cd = CategoryChartData()
     cd.categories = [l[1] for l in labels]
@@ -140,7 +140,7 @@ def main(tpl, out):
         cd.add_series(name, [errs[c][l[0]] for l in labels])
     ch = sh["Chart 0"].chart
     ch.replace_data(cd)
-    retitle(ch, "Number of failed runs by error type (out of 72 runs)")
+    retitle(ch, "Main cause of each failed run (out of 72 runs)")
     recolor(ch)
     set_text(sh["Text 3"], TEXT["s2_box"])
     # plain look: no icon, no rounded panel, black text

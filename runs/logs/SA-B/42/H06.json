@@ -14,7 +14,11 @@
   "tool_calls": 10,
   "tool_errors": 0,
   "replans": 1,
-  "rejections": 1,
+  "rejections": 2,
+  "verdicts": [
+   "reject",
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 13,
@@ -31,7 +35,7 @@
     "tokens": 36424
    }
   },
-  "latency_s": 13.977
+  "latency_s": 0.06
  },
  "request": "P9106 - general medicine appointment, any day except Friday, between 10 and 12.",
  "trace": [

@@ -86,7 +86,14 @@ class LLM:
                 send.pop("seed")   # Gemini's OpenAI endpoint rejects `seed`; it stays in the cache key
             data = self._call(send)
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            # First writer wins: two parallel runs can send the identical request at the same time
+            # (e.g. the model-B matching agent in MAS-B and MAS-matchB). Both must then continue with
+            # the response that is stored, otherwise one of them cannot be replayed exactly.
+            try:
+                with open(path, "x", encoding="utf-8") as f:
+                    f.write(json.dumps(data, ensure_ascii=False))
+            except FileExistsError:
+                data = json.loads(path.read_text(encoding="utf-8"))
         if meter is not None:
             meter.add(self, data)
         return data["message"]

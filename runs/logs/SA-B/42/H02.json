@@ -14,7 +14,11 @@
   "tool_calls": 10,
   "tool_errors": 0,
   "replans": 1,
-  "rejections": 1,
+  "rejections": 2,
+  "verdicts": [
+   "reject",
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 13,
@@ -31,7 +35,7 @@
     "tokens": 40261
    }
   },
-  "latency_s": 15.448
+  "latency_s": 0.0
  },
  "request": "I need a neurologist (patient P9102). I'm busy on Monday and Tuesday, and I can't do mornings at all.",
  "trace": [

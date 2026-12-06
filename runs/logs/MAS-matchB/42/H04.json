@@ -15,6 +15,9 @@
   "tool_errors": 1,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 13,
@@ -43,7 +46,7 @@
     "tokens": 1860
    }
   },
-  "latency_s": 5.863
+  "latency_s": 0.0
  },
  "request": "P9104. I want Dr. Mona Khalil from internal medicine on Thursday morning. If she is not available, another internal medicine doctor is fine, but it must be Thursday morning.",
  "trace": [

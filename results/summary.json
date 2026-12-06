@@ -522,12 +522,12 @@
     ]
    },
    "latency_s": {
-    "mean": 34.87673611111111,
-    "sd": 1.8653866120416611,
+    "mean": 34.874291666666664,
+    "sd": 1.865524965678415,
     "per_seed": [
      33.04625,
      36.77516666666667,
-     34.808791666666664
+     34.801458333333336
     ]
    },
    "rate_limit_wait_s": {
@@ -606,12 +606,12 @@
     ]
    },
    "tool_calls": {
-    "mean": 14.458333333333334,
-    "sd": 0.7783975705112249,
+    "mean": 14.430555555555555,
+    "sd": 0.8232023062631915,
     "per_seed": [
      14.583333333333334,
      15.166666666666666,
-     13.625
+     13.541666666666666
     ]
    },
    "tool_errors": {
@@ -624,66 +624,66 @@
     ]
    },
    "llm_calls": {
-    "mean": 13.888888888888888,
-    "sd": 0.4589642122738424,
+    "mean": 13.833333333333334,
+    "sd": 0.5464532103585003,
     "per_seed": [
      13.916666666666666,
      14.333333333333334,
-     13.416666666666666
+     13.25
     ]
    },
    "replans": {
-    "mean": 0.2638888888888889,
-    "sd": 0.024056261216234418,
+    "mean": 0.25000000000000006,
+    "sd": 0.04166666666666667,
     "per_seed": [
      0.25,
      0.2916666666666667,
-     0.25
+     0.20833333333333334
     ]
    },
    "rejections": {
-    "mean": 0.34722222222222215,
-    "sd": 0.024056261216234418,
+    "mean": 0.3333333333333333,
+    "sd": 0.04166666666666666,
     "per_seed": [
      0.375,
      0.3333333333333333,
-     0.3333333333333333
+     0.2916666666666667
     ]
    },
    "tokens": {
-    "mean": 17730.986111111113,
-    "sd": 785.9244317262693,
+    "mean": 17704.347222222223,
+    "sd": 822.9388502635826,
     "per_seed": [
      17615.75,
-     18568.166666666668,
-     17009.041666666668
+     18568.0,
+     16929.291666666668
     ]
    },
    "cost_usd": {
-    "mean": 0.005920249999999999,
-    "sd": 0.0002708321121767338,
+    "mean": 0.005902055555555555,
+    "sd": 0.00029318570602536643,
     "per_seed": [
      0.005831625,
-     0.006224291666666666,
-     0.0057048333333333335
+     0.006224041666666667,
+     0.0056505
     ]
    },
    "latency_s": {
-    "mean": 18.779236111111114,
-    "sd": 1.0977219856914453,
+    "mean": 18.72561111111111,
+    "sd": 1.146950059104016,
     "per_seed": [
      18.235375,
-     20.042708333333334,
-     18.059625
+     20.036208333333335,
+     17.90525
     ]
    },
    "rate_limit_wait_s": {
-    "mean": 0.12527777777777777,
-    "sd": 0.07559524590676125,
+    "mean": 0.1248611111111111,
+    "sd": 0.07604404486387649,
     "per_seed": [
      0.09291666666666666,
      0.21166666666666667,
-     0.07125
+     0.06999999999999999
     ]
    },
    "regret": {
@@ -712,8 +712,8 @@
     }
    },
    "terminated": {
-    "step limit (reviewer)": 5,
-    "step limit (matching)": 11,
+    "step limit (reviewer)": 6,
+    "step limit (matching)": 10,
     "normal": 50,
     "review limit": 6
    },
@@ -816,12 +816,12 @@
     ]
    },
    "latency_s": {
-    "mean": 0.003952777777777778,
-    "sd": 0.00016782583013129812,
+    "mean": 0.003686111111111111,
+    "sd": 0.000134392494554542,
     "per_seed": [
-     0.003841666666666667,
-     0.004145833333333334,
-     0.0038708333333333333
+     0.0036666666666666666,
+     0.0038291666666666665,
+     0.0035624999999999997
     ]
    },
    "rate_limit_wait_s": {
@@ -931,12 +931,12 @@
     ]
    },
    "rejections": {
-    "mean": 0.013888888888888888,
-    "sd": 0.024056261216234408,
+    "mean": 0.15277777777777776,
+    "sd": 0.0240562612162344,
     "per_seed": [
-     0.0,
-     0.0,
-     0.041666666666666664
+     0.125,
+     0.16666666666666666,
+     0.16666666666666666
     ]
    },
    "tokens": {
@@ -1075,12 +1075,12 @@
     ]
    },
    "rejections": {
-    "mean": 0.4305555555555555,
-    "sd": 0.08673608331108887,
+    "mean": 1.2916666666666667,
+    "sd": 0.0,
     "per_seed": [
-     0.5,
-     0.4583333333333333,
-     0.3333333333333333
+     1.2916666666666667,
+     1.2916666666666667,
+     1.2916666666666667
     ]
    },
    "tokens": {
@@ -1269,10 +1269,10 @@
    "a": "NA",
    "b": "MAS-A",
    "metric": "latency_s",
-   "delta": 15.19446388888889,
+   "delta": 15.194730555555553,
    "ci": [
-    12.70108517361111,
-    17.972019791666668
+    12.701284479166667,
+    17.972365659722218
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1315,10 +1315,10 @@
    "a": "NA",
    "b": "SA-A",
    "metric": "latency_s",
-   "delta": 6.778922222222222,
+   "delta": 6.779188888888889,
    "ci": [
-    5.903126284722222,
-    7.809690729166666
+    5.903334027777777,
+    7.809972847222221
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1376,10 +1376,10 @@
    "a": "SA-B",
    "b": "MAS-B",
    "metric": "latency_s",
-   "delta": 24.757791666666666,
+   "delta": 24.755347222222223,
    "ci": [
-    20.890455902777777,
-    28.50540555555555
+    20.883830208333332,
+    28.50296111111111
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1589,10 +1589,10 @@
    "a": "MAS-A",
    "b": "MAS-matchB",
    "metric": "tokens",
-   "delta": 7107.277777777778,
+   "delta": 7080.63888888889,
    "ci": [
-    4340.401041666666,
-    9917.428472222222
+    4329.299652777778,
+    9877.447916666666
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1604,10 +1604,10 @@
    "a": "MAS-A",
    "b": "MAS-matchB",
    "metric": "latency_s",
-   "delta": 3.5808194444444443,
+   "delta": 3.527194444444444,
    "ci": [
-    0.2941440972222227,
-    6.897801041666664
+    0.24675590277777745,
+    6.848487152777777
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1619,16 +1619,58 @@
    "a": "MAS-A",
    "b": "MAS-matchB",
    "metric": "tool_calls",
-   "delta": 6.61111111111111,
+   "delta": 6.583333333333333,
    "ci": [
-    4.708333333333333,
-    8.541666666666666
+    4.680555555555555,
+    8.5
    ],
    "n": 24,
    "test": "Wilcoxon",
    "p": 4.374449467718534e-05,
    "effect": "Cliff's delta +0.57",
    "p_holm": 0.00018298625946044922
+  }
+ ],
+ "run_level_mcnemar": [
+  {
+   "a": "SA-A",
+   "b": "MAS-A",
+   "n_pairs": 72,
+   "b_only": 5,
+   "a_only": 3,
+   "p": 0.7265625
+  },
+  {
+   "a": "NA",
+   "b": "MAS-A",
+   "n_pairs": 72,
+   "b_only": 12,
+   "a_only": 3,
+   "p": 0.03515625
+  },
+  {
+   "a": "NA",
+   "b": "SA-A",
+   "n_pairs": 72,
+   "b_only": 12,
+   "a_only": 5,
+   "p": 0.143463134765625
+  },
+  {
+   "a": "SA-B",
+   "b": "MAS-B",
+   "n_pairs": 72,
+   "b_only": 3,
+   "a_only": 38,
+   "p": 1.0479197953827679e-08
+  },
+  {
+   "a": "MAS-A",
+   "b": "MAS-matchB",
+   "n_pairs": 72,
+   "b_only": 2,
+   "a_only": 22,
+   "p": 3.5881996154785156e-05
   }
  ],
  "errors": {
@@ -1705,6 +1747,121 @@
    "Run aborted": 15
   }
  },
+ "errors_primary": {
+  "NA": {
+   "Infeasible request accepted": 0,
+   "Misread request": 3,
+   "Missed re-plan": 9,
+   "Collateral change": 0,
+   "False decline / no action": 0,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "SA-A": {
+   "Infeasible request accepted": 0,
+   "Misread request": 2,
+   "Missed re-plan": 1,
+   "Collateral change": 0,
+   "False decline / no action": 2,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "MAS-A": {
+   "Infeasible request accepted": 0,
+   "Misread request": 0,
+   "Missed re-plan": 0,
+   "Collateral change": 2,
+   "False decline / no action": 1,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "MAS-A-noReviewer": {
+   "Infeasible request accepted": 0,
+   "Misread request": 0,
+   "Missed re-plan": 0,
+   "Collateral change": 0,
+   "False decline / no action": 2,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "MAS-A-noMatching": {
+   "Infeasible request accepted": 0,
+   "Misread request": 0,
+   "Missed re-plan": 0,
+   "Collateral change": 0,
+   "False decline / no action": 1,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "SA-B": {
+   "Infeasible request accepted": 2,
+   "Misread request": 8,
+   "Missed re-plan": 2,
+   "Collateral change": 2,
+   "False decline / no action": 4,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "MAS-B": {
+   "Infeasible request accepted": 4,
+   "Misread request": 8,
+   "Missed re-plan": 13,
+   "Collateral change": 6,
+   "False decline / no action": 22,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  },
+  "MAS-matchB": {
+   "Infeasible request accepted": 0,
+   "Misread request": 1,
+   "Missed re-plan": 10,
+   "Collateral change": 3,
+   "False decline / no action": 9,
+   "Run aborted": 0,
+   "Wrong tool arguments": 0
+  }
+ },
+ "error_examples": {
+  "MAS-A": {
+   "Collateral change": "T05 seed 7: duplicate booking",
+   "False decline / no action": "T05 seed 99: false_decline"
+  },
+  "MAS-A-noMatching": {
+   "False decline / no action": "T05 seed 99: false_decline"
+  },
+  "MAS-A-noReviewer": {
+   "False decline / no action": "T05 seed 42: false_decline"
+  },
+  "MAS-B": {
+   "Missed re-plan": "D01 seed 7: A00441: doctor unavailable at this time; A00440: doctor unavailable at this time; A00439: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
+   "False decline / no action": "H01 seed 42: false_decline",
+   "Collateral change": "H01 seed 99: duplicate booking",
+   "Misread request": "H08 seed 42: request constraint violated: date",
+   "Infeasible request accepted": "I03 seed 7: booked an infeasible request"
+  },
+  "MAS-matchB": {
+   "Missed re-plan": "D01 seed 7: A00441: doctor unavailable at this time; A00440: doctor unavailable at this time; A00439: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
+   "False decline / no action": "H01 seed 42: false_decline",
+   "Collateral change": "H07 seed 7: duplicate booking",
+   "Misread request": "T01 seed 7: duplicate booking; request constraint violated: date"
+  },
+  "NA": {
+   "Missed re-plan": "D02 seed 7: a1: request constraint violated: time",
+   "Misread request": "H04 seed 7: request constraint violated: date"
+  },
+  "SA-A": {
+   "Missed re-plan": "D06 seed 42: A00455: doctor unavailable at this time; a2: request constraint violated: doctor",
+   "False decline / no action": "H02 seed 7: false_decline",
+   "Misread request": "H02 seed 42: request constraint violated: date"
+  },
+  "SA-B": {
+   "Missed re-plan": "D05 seed 7: a1: request constraint violated: date",
+   "Misread request": "H03 seed 7: request constraint violated: date",
+   "Collateral change": "H04 seed 42: collateral change to A00144 (PX0144)",
+   "Infeasible request accepted": "I03 seed 7: booked an infeasible request",
+   "False decline / no action": "T02 seed 7: false_decline"
+  }
+ },
  "n_failed_runs": {
   "NA": 12,
   "SA-A": 5,
@@ -1714,6 +1871,131 @@
   "SA-B": 18,
   "MAS-B": 53,
   "MAS-matchB": 23
+ },
+ "component": {
+  "understanding": {
+   "MAS-A": {
+    "runs": 72,
+    "intent_n": 60,
+    "intent_ok": 58,
+    "book_n": 42,
+    "spec_ok": 42,
+    "dates_ok": 40,
+    "hours_ok": 40,
+    "all_ok": 38,
+    "spec_ok_rate": 1.0,
+    "dates_ok_rate": 0.9523809523809523,
+    "hours_ok_rate": 0.9523809523809523,
+    "all_ok_rate": 0.9047619047619048,
+    "intent_rate": 0.9666666666666667
+   },
+   "MAS-A-noReviewer": {
+    "runs": 72,
+    "intent_n": 60,
+    "intent_ok": 58,
+    "book_n": 42,
+    "spec_ok": 42,
+    "dates_ok": 40,
+    "hours_ok": 40,
+    "all_ok": 38,
+    "spec_ok_rate": 1.0,
+    "dates_ok_rate": 0.9523809523809523,
+    "hours_ok_rate": 0.9523809523809523,
+    "all_ok_rate": 0.9047619047619048,
+    "intent_rate": 0.9666666666666667
+   },
+   "MAS-B": {
+    "runs": 72,
+    "no_spec": 18,
+    "intent_n": 45,
+    "intent_ok": 16,
+    "book_n": 37,
+    "spec_ok": 37,
+    "dates_ok": 32,
+    "hours_ok": 19,
+    "all_ok": 15,
+    "spec_ok_rate": 1.0,
+    "dates_ok_rate": 0.8648648648648649,
+    "hours_ok_rate": 0.5135135135135135,
+    "all_ok_rate": 0.40540540540540543,
+    "intent_rate": 0.35555555555555557
+   },
+   "MAS-matchB": {
+    "runs": 72,
+    "no_spec": 18,
+    "intent_n": 45,
+    "intent_ok": 16,
+    "book_n": 37,
+    "spec_ok": 37,
+    "dates_ok": 32,
+    "hours_ok": 19,
+    "all_ok": 15,
+    "spec_ok_rate": 1.0,
+    "dates_ok_rate": 0.8648648648648649,
+    "hours_ok_rate": 0.5135135135135135,
+    "all_ok_rate": 0.40540540540540543,
+    "intent_rate": 0.35555555555555557
+   },
+   "NA": {
+    "runs": 72,
+    "book_n": 42,
+    "spec_ok": 42,
+    "dates_ok": 39,
+    "hours_ok": 42,
+    "all_ok": 39,
+    "spec_ok_rate": 1.0,
+    "dates_ok_rate": 0.9285714285714286,
+    "hours_ok_rate": 1.0,
+    "all_ok_rate": 0.9285714285714286,
+    "intent_rate": null
+   }
+  },
+  "checking": {
+   "MAS-A": {
+    "ok_approve": 69,
+    "fail_reject": 2,
+    "fail_approve": 1,
+    "errors_caught": 0.6666666666666666,
+    "false_alarms": 0.0
+   },
+   "MAS-A-noMatching": {
+    "ok_approve": 69,
+    "ok_reject": 2,
+    "fail_approve": 1,
+    "errors_caught": 0.0,
+    "false_alarms": 0.028169014084507043
+   },
+   "MAS-B": {
+    "fail_approve": 16,
+    "ok_reject": 11,
+    "fail_reject": 37,
+    "ok_approve": 8,
+    "errors_caught": 0.6981132075471698,
+    "false_alarms": 0.5789473684210527
+   },
+   "MAS-matchB": {
+    "fail_approve": 19,
+    "ok_approve": 47,
+    "fail_reject": 4,
+    "ok_reject": 2,
+    "errors_caught": 0.17391304347826086,
+    "false_alarms": 0.04081632653061224
+   },
+   "SA-A": {
+    "ok_approve": 67,
+    "fail_approve": 5,
+    "errors_caught": 0.0,
+    "false_alarms": 0.0
+   },
+   "SA-B": {
+    "ok_approve": 52,
+    "fail_reject": 7,
+    "fail_approve": 11,
+    "ok_reject": 2,
+    "errors_caught": 0.3888888888888889,
+    "false_alarms": 0.037037037037037035
+   }
+  }
  },
  "codebook": {
   "Misread request": "booked/moved into a slot that breaks a stated constraint (specialty, doctor, day or time)",

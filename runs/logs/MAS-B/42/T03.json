@@ -15,6 +15,11 @@
   "tool_errors": 1,
   "replans": 2,
   "rejections": 3,
+  "verdicts": [
+   "reject",
+   "reject",
+   "reject"
+  ],
   "terminated": "review limit",
   "error": null,
   "llm_calls": 22,
@@ -43,7 +48,7 @@
     "tokens": 7389
    }
   },
-  "latency_s": 33.221
+  "latency_s": 0.0
  },
  "request": "P9003: I'd like to see an eye doctor on Thursday afternoon.",
  "trace": [

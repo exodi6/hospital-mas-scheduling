@@ -15,6 +15,7 @@
   "tool_errors": 0,
   "replans": 0,
   "rejections": 0,
+  "verdicts": [],
   "terminated": "normal",
   "error": null,
   "llm_calls": 7,
@@ -39,7 +40,7 @@
     "tokens": 1878
    }
   },
-  "latency_s": 0.133
+  "latency_s": 0.074
  },
  "request": "P9212: please cancel my dermatology appointment on Friday, I don't need it anymore.",
  "trace": [

@@ -19,7 +19,7 @@ checker**. The LLM agents call the deterministic scheduler as a tool (they never
 | **MAS-A - four agents** | **0.958 ± 0.000** | **0.96** | 10,624 | $0.0052 | 15.2 s |
 | MAS-A without reviewer | 0.972 ± 0.024 | 0.96 | 7,211 | $0.0036 | 11.1 s |
 | MAS-A without matching agent | 0.986 ± 0.024 | 0.96 | 9,130 | $0.0044 | 12.5 s |
-| MAS, model B in matching only | 0.681 ± 0.087 | 0.50 | 17,731 | $0.0059 | 18.8 s |
+| MAS, model B in matching only | 0.681 ± 0.087 | 0.50 | 17,704 | $0.0059 | 18.7 s |
 | SA-B - single agent, model B | 0.750 ± 0.042 | 0.67 | 16,933 | $0.0028 | 10.1 s |
 | MAS-B - four agents, model B | 0.264 ± 0.024 | 0.12 | 31,903 | $0.0057 | 34.9 s |
 
@@ -29,6 +29,8 @@ checker**. The LLM agents call the deterministic scheduler as a tool (they never
 * **Ablations:** removing the reviewer costs no accuracy and saves 32% of tokens; a weaker model in the
   matching role alone costs 28 points.
 * **Weaker model:** the result is reversed - single agent 75.0% vs team 26.4% (p < .001), mostly reviewer and scheduler loops.
+* **Component level:** the matching agent (model A) gets the specification fully right in 90.5% of booking runs
+  (NA parser 92.9%, model B 40.5%); the single agent's self-check flagged 0 of its 5 failures, the reviewer 2 of 3.
 
 Report: [`paper/Team4_Final_Report.pdf`](paper/Team4_Final_Report.pdf) |
 Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx) |
@@ -39,6 +41,7 @@ Presenter guide: [`paper/PRESENTATION_GUIDE.md`](paper/PRESENTATION_GUIDE.md)
 ## 1. Quick start (third-party reproduction)
 
 Requirements: Python 3.10+ (tested on 3.13), Windows/macOS/Linux.
+Tested with openai 3.65, ortools 9.15, numpy 2.5, pandas 3.1, scipy 1.18, statsmodels 0.15, matplotlib 3.11, pytest 9.2.
 
 ```bash
 git clone https://github.com/exodi6/hospital-mas-scheduling.git
@@ -52,7 +55,7 @@ pip install -r requirements.txt
 All LLM responses of the reported runs are stored in `runs/cache/`, and every run's full trace in `runs/logs/`.
 
 ```bash
-python -m pytest -q                 # harness sanity tests (golden set, checker, seeds)
+python -m pytest -q                 # 15 tests: golden set, checker, tools, baseline, offline replay, paper numbers
 python analyze.py                   # rebuilds results/summary.json, results/*.csv, results/figs/*
 HMS_OFFLINE=1 python run_experiments.py --all --force   # re-executes every run from the cache (no network)
 ```

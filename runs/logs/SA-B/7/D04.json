@@ -16,7 +16,11 @@
   "tool_calls": 13,
   "tool_errors": 2,
   "replans": 1,
-  "rejections": 1,
+  "rejections": 2,
+  "verdicts": [
+   "reject",
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 14,
@@ -33,7 +37,7 @@
     "tokens": 38221
    }
   },
-  "latency_s": 16.618
+  "latency_s": 0.0
  },
  "request": "Staff notice: from now on Dr. Tariq Saleh (orthopedics) only works afternoons on Thursday. Move any of his Thursday morning appointments to the afternoon of the same day if possible, otherwise to the other orthopedic doctor on Thursday.",
  "trace": [

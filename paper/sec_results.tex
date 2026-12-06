@@ -29,8 +29,8 @@ MAS-A (four agents) & \textbf{.958 $\pm$ .000} & \textbf{.96} & \textbf{.96} & \
 MAS-A, no reviewer & .972 $\pm$ .024 & 1.00 & .96 & .00 & .036 & 7.0 & 4.9 & 7{,}211 & .0036 & 11.1\\
 MAS-A, no matching agent & .986 $\pm$ .024 & 1.00 & .96 & .00 & .019 & 8.8 & 7.8 & 9{,}130 & .0044 &
 12.5\\
-MAS, model B in matching only & .681 $\pm$ .087 & .88 & .50 & .49 & .060 & 13.9 & 14.5 & 17{,}731 & .0059 &
-18.8\\
+MAS, model B in matching only & .681 $\pm$ .087 & .88 & .50 & .49 & .060 & 13.8 & 14.4 & 17{,}704 & .0059 &
+18.7\\
 \hline
 \multicolumn{11}{|l|}{\emph{Second LLM (model B in all roles)}}\\
 \hline
@@ -57,7 +57,14 @@ The results by group explain this. On typical and infeasible cases all three sys
 only a few cases make the difference. NA is perfect on typical and infeasible requests, but it solves only
 half of the dynamic cases (0.50, while MAS-A gets 1.00). In these cases the event is written as free text, for
 example ``Dr.\ Karim Nasser called in sick for Wednesday, please rebook his patients'', and the keyword parser
-cannot always understand it.
+cannot always understand it. The second part of H1 said the gain would be largest on the hard and dynamic cases.
+This is true against NA (dynamic: +0.50) and against the single agent (hard: +0.125, dynamic: +0.056), but on
+typical cases the multi-agent system was worse than both (0.83, because of T05).
+
+As a sensitivity check we also ran the McNemar test on all 72 (case, seed) pairs instead of one result per case.
+The conclusions are the same for MAS-A vs SA-A (5 runs won, 3 lost, $p=.73$). For MAS-A vs NA it becomes
+significant (12 won, 3 lost, $p=.035$), but the three runs of a case are not independent, so we keep the
+per-case test as our main result.
 
 \begin{figure}[!t]
 \centering
@@ -90,7 +97,7 @@ MAS-A $\rightarrow$ no reviewer & success & $+.014$ & $[.000, +.042]$ & 1.00\\
 MAS-A $\rightarrow$ no matching & success & $+.028$ & $[.000, +.083]$ & 1.00\\
  & tokens & $-1494$ & $[-3244, -203]$ & .085\\
 MAS-A $\rightarrow$ matching = B & success & $-.278$ & $[-.444, -.111]$ & .078\\
- & tokens & $+7107$ & $[+4340, +9917]$ & $<.001$\\
+ & tokens & $+7081$ & $[+4329, +9877]$ & $<.001$\\
 \hline
 SA-B $\rightarrow$ MAS-B & success & $-.486$ & $[-.653, -.319]$ & $<.001$\\
  & tokens & $+14970$ & $[+12438, +17511]$ & $<.001$\\
@@ -108,8 +115,8 @@ a few milliseconds.
 
 The trajectory metrics (Fig.~\ref{fig:traj} and Table~\ref{tab:main}) show that with model A the team did not
 go in circles much. The reviewer rejected 12.5\% of the first attempts and only 9.7\% of the runs were
-re-planned. The self-check of the single agent approved its own answer in 98.6\% of the runs, even in the two
-H02 runs where the answer was wrong. So the self-check almost never changed anything.
+re-planned. The self-check of the single agent changed the schedule in only 1 of the 72 runs, and it signed off
+all 5 failed runs (Section~\ref{sec:component}). So the self-check almost never changed anything.
 
 With model B the result is the opposite. The MAS-B reviewer rejected two attempts per case on average. 46 of
 the 72 runs stopped at the review limit and 17 more stopped because the reviewer used all its steps. MAS-B
@@ -143,7 +150,7 @@ So with model A we did not need a separate agent for understanding the request.
 
 \textbf{Model in one role.} When we used the weaker model B only in the matching role and model A in the
 other roles, success went down by 27.8 points (CI $[-44.4, -11.1]$, 8 cases lost and 1 gained; $p=.039$,
-$p_H=.078$) and tokens went up by 67\%. In 11 of the 72 runs, the B matching agent used all its 8 steps
+$p_H=.078$) and tokens went up by 67\%. In 10 of the 72 runs, the B matching agent used all its 8 steps
 checking doctor schedules again and again, and never returned a specification, so the pipeline stopped. This
 supports the second part of H3 (the matching role is the most sensitive), although after the Holm correction
 it is not significant at 0.05. A mistake in the first agent goes to all the next agents, and the reviewer can
@@ -153,33 +160,84 @@ only send the work back to the time-slot agent, not to the matching agent.
 48.6 points better than the team (26.4\%, $p_H<.001$). This agrees with recent papers that found the benefit
 of a team becomes smaller or negative when the model changes \cite{kim2025scaling,tran2026single}.
 
-\section{Error Analysis}
-\label{sec:errors}
+\subsection{Component-level evaluation}
+\label{sec:component}
+The success rate only tells us if the final schedule is right. To see which part of each system works, we also
+scored two components on their own, using the saved traces (Table~\ref{tab:component}).
 
-We gave every failed run an error code from a list of seven codes that we wrote before labelling
-(Table~\ref{tab:errors}). The codes are given by rules that look at the checker output and the trace
-(\texttt{analyze.py}), so anyone can repeat the labelling. We also read all the failed traces of model A by
-hand.
+\textbf{Understanding.} For the 14 booking cases (42 runs) we compared the first specification of the NA parser
+and of the matching agent with the hidden answer key: specialty, allowed dates and allowed hours. The matching
+agent with model A got all three right in 90.5\% of the runs and the right intent in 96.7\%. The NA parser got
+92.9\%, so on booking requests the parser is as good as the LLM; its problems are in the dynamic cases. With
+model B the matching agent returned no specification at all in 18 of the 72 runs, and only 40.5\% of its booking
+specifications were fully correct (mostly wrong hours). This explains why model B in the matching role hurts
+so much.
+
+\textbf{Checking.} For the reviewer and the self-check we compared their last verdict with the checker.
+``Errors flagged'' is the share of failed runs where the last verdict was not approve, and ``false alarms'' is
+the share of correct runs where it was not approve. The single agent's self-check (model A) flagged none of its
+5 failures. The reviewer (model A) flagged 2 of the 3 MAS-A failures with no false alarms, but it could not get
+them fixed. The model-B reviewer flagged 70\% of the errors but also rejected 58\% of the correct answers, which
+is where the loops come from. When only the matching agent used model B, the model-A reviewer flagged only 4
+of 23 failures, because the wrong specification looked consistent with the booking that followed it.
 
 \begin{table}[!t]
 \centering
-\caption{Error codes and the number of failed runs for each code (out of 72 runs; one run can have more than
-one code). m.B = model B in the matching role only.}
+\caption{Component-level results. Top: specification correct (specialty + dates + hours) on booking cases.
+Bottom: last verdict of the checker compared with the final checker result.}
+\label{tab:component}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Understanding} & \textbf{Spec. correct} & \textbf{Intent correct} & \textbf{No spec}\\
+\hline
+NA parser & 39/42 (92.9\%) & -- & 0/72\\
+Matching agent, model A & 38/42 (90.5\%) & 58/60 (96.7\%) & 0/72\\
+Matching agent, model B & 15/37 (40.5\%) & 16/45 (35.6\%) & 18/72\\
+\hline
+\textbf{Checking} & \textbf{Errors flagged} & \textbf{False alarms} & \\
+\hline
+SA-A self-check & 0/5 & 0/67 & \\
+MAS-A reviewer & 2/3 & 0/69 & \\
+SA-B self-check & 7/18 & 2/54 & \\
+MAS-B reviewer & 37/53 & 11/19 & \\
+Reviewer (A) after matching on B & 4/23 & 2/49 & \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Error Analysis}
+\label{sec:errors}
+
+Following the instructor's feedback, we gave every failed run one main cause (Table~\ref{tab:errors}). The
+codes have a one-line definition each (in \texttt{analyze.py}) and are given by rules that look at the checker
+output and the trace, so anyone can repeat the labelling. When a run fits more than one code, the most specific
+one is used, in this order: infeasible request booked, misread request, missed re-plan, changed another
+appointment, false decline. We also read all the failed traces of model A by hand. Two other things often
+happen together with these causes and we count them separately: rejected tool calls (MAS-B: 31 of 53 failed
+runs) and runs stopped by a step or token limit (MAS-B: 17, model B in matching: 15).
+
+\begin{table}[!t]
+\centering
+\caption{Main cause of each failed run (out of 72 runs per condition). m.B = model B in the matching role only.
+One real example per code: misread = H02 seed 42 (SA-A, Tuesday booked although the patient is busy on
+Tuesday); missed re-plan = D02 seed 7 (NA, moved to a time the patient did not allow); changed another
+appointment = T05 seed 7 (MAS-A, duplicate booking); false decline = T05 seed 99 (MAS-A); infeasible booked =
+I03 seed 7 (SA-B).}
 \label{tab:errors}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{2.9cm}|r|r|r|r|r|r|}
 \hline
-\textbf{Code} & \textbf{NA} & \textbf{SA-A} & \textbf{MAS-A} & \textbf{SA-B} & \textbf{MAS-B} &
+\textbf{Main cause} & \textbf{NA} & \textbf{SA-A} & \textbf{MAS-A} & \textbf{SA-B} & \textbf{MAS-B} &
 \textbf{m.B}\\
 \hline
-Misread request (breaks a constraint) & 3 & 2 & 0 & 8 & 8 & 1\\
 Infeasible request booked & 0 & 0 & 0 & 2 & 4 & 0\\
-False decline / no action & 0 & 2 & 1 & 4 & 22 & 9\\
+Misread request (breaks a constraint) & 3 & 2 & 0 & 8 & 8 & 1\\
 Missed re-plan (appointment left in invalid slot) & 9 & 1 & 0 & 2 & 13 & 10\\
-Changed another appointment & 0 & 0 & 2 & 3 & 9 & 4\\
-Wrong tool arguments & 0 & 1 & 1 & 1 & 31 & 5\\
-Run stopped (step/token limit) & 0 & 0 & 0 & 0 & 17 & 15\\
+Changed another appointment & 0 & 0 & 2 & 2 & 6 & 3\\
+False decline / no action & 0 & 2 & 1 & 4 & 22 & 9\\
 \hline
 Failed runs & 12 & 5 & 3 & 18 & 53 & 23\\
 \hline
@@ -245,7 +303,11 @@ worst place for it.
 cases, but we knew the task when we wrote both. The NA parser was written when we already knew the words used
 in the golden set, which helps NA. To be fair, we froze the parser before running the LLM conditions and did
 not fix its two known bugs after seeing the results. The error codes are given by rules and we checked all
-model-A failures by hand, but we did not have a second person label them independently.
+model-A failures by hand, but we did not have a second person label them independently. In our orchestrator,
+a reviewer answer without a valid JSON verdict counts as approve. This did not decide any model-A run, but it
+is a weak point of the design. Finally, during the review of our code we found that two parallel runs could
+send the same request at the same time and overwrite each other's saved response. We fixed the cache (the first
+saved answer is used by both) and ran the two affected MAS-matchB runs again; their success did not change.
 
 \textbf{Statistics.} 24 cases is a small number. To find a 5-point difference we would need a few hundred cases.
 Model A is almost perfect, so even if H1 is true we could not show it. The seeds change the hospital and the
@@ -273,6 +335,17 @@ system would also send patient information to an external API, which needs a dat
 health data rules. We only used synthetic data and invented names. Patients' text can also contain prompt
 injection. The tools check every action, but a human check is still needed. We share all the code, cases,
 prompts and traces so that others can check these risks.
+
+\textbf{Cost.} All 576 runs cost about 2.3 US dollars at list prices, and one request costs less than one cent
+with any LLM condition. But the cost is not only money: the four-agent system is 2.2 times slower than the
+single agent, and with the cheaper model it used 1.9 times more tokens and still failed most cases. So a cheaper
+model does not always mean a cheaper system. The non-agentic baseline costs nothing and is perfect on clear
+requests, so it should be used whenever the request is already structured.
+
+\textbf{Data and code.} All patients, doctors and appointments are synthetic and generated by our own code (the
+generator comes from our M4/M5 notebook). The golden set was written by our team. We release both under the MIT
+licence. We use OR-Tools (Apache 2.0) and the OpenAI API under its terms of use; no API keys or personal data
+are stored in the repository.
 
 \section{Conclusion}
 \label{sec:conclusion}

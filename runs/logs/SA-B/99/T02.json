@@ -17,7 +17,11 @@
   "tool_calls": 8,
   "tool_errors": 0,
   "replans": 1,
-  "rejections": 1,
+  "rejections": 2,
+  "verdicts": [
+   "reject",
+   "approve"
+  ],
   "terminated": "normal",
   "error": null,
   "llm_calls": 11,
@@ -34,7 +38,7 @@
     "tokens": 20766
    }
   },
-  "latency_s": 11.732
+  "latency_s": 0.0
  },
  "request": "Patient P9002 here. Could I see Dr. Lina Farouk on Wednesday? Any time is fine.",
  "trace": [
