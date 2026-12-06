@@ -89,6 +89,56 @@ def set_errbars(chart, sds):
         ser.find("c:cat", NS).addprevious(eb)
 
 
+def add_backup(prs, title, bullets=None, rows=None, note=""):
+    """Plain extra slide for Q&A / the 10-minute version: title, black bullets, simple grey-header table."""
+    from pptx.util import Emu, Pt
+    layout = next(l for l in prs.slide_layouts if l.name == "CONTENT")
+    sl = prs.slides.add_slide(layout)
+    for ph in sl.placeholders:
+        if ph.placeholder_format.idx == 100:
+            ph.text_frame.text = title
+    top = Emu(1400000)
+    if bullets:
+        h = Emu(4600000 if not rows else 1500000)
+        tb = sl.shapes.add_textbox(Emu(731520), top, Emu(10700000), h)
+        tf = tb.text_frame
+        tf.word_wrap = True
+        for i, line in enumerate(bullets):
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            p.text = "\u2022 " + line
+            p.space_after = Pt(6)
+            for r in p.runs:
+                r.font.size = Pt(18)
+                r.font.color.rgb = RGBColor(0, 0, 0)
+        top = Emu(top + h + 100000)
+    if rows:
+        nr, nc = len(rows), len(rows[0])
+        gt = sl.shapes.add_table(nr, nc, Emu(731520), top, Emu(10700000), Emu(370000 * nr))
+        t = gt.table
+        tblPr = gt._element.graphic.graphicData.tbl.tblPr
+        tblPr.set("bandRow", "0")
+        if nc == 3:   # long labels in the first column
+            t.columns[0].width, t.columns[1].width, t.columns[2].width = Emu(5700000), Emu(2500000), Emu(2500000)
+        for r_i, row in enumerate(rows):
+            for c_i, val in enumerate(row):
+                cell = t.cell(r_i, c_i)
+                cell.text = str(val)
+                cell.fill.solid()
+                cell.fill.fore_color.rgb = RGBColor(0xD9, 0xD9, 0xD9) if r_i == 0 else RGBColor(0xFF, 0xFF, 0xFF)
+                for p in cell.text_frame.paragraphs:
+                    for r in p.runs:
+                        r.font.size = Pt(15)
+                        r.font.bold = r_i == 0
+                        r.font.color.rgb = RGBColor(0, 0, 0)
+    if note:
+        ns = sl.notes_slide
+        if ns.notes_text_frame is None:   # template notes master has no body placeholder: copy one
+            src = prs.slides[0].notes_slide.notes_placeholder
+            ns.shapes._spTree.append(deepcopy(src._element))
+        ns.notes_text_frame.text = note
+    return sl
+
+
 def main(tpl, out):
     prs = Presentation(tpl)
     for layout in prs.slide_layouts:
@@ -168,6 +218,34 @@ def main(tpl, out):
     delete(sh["Template note box"])
     delete(sh["Template note text"])
     s3.notes_slide.notes_text_frame.text = TEXT["s3_notes"]
+
+    # ---- backup slides (Q&A, or the 10-minute version of the talk)
+    comp = S["component"]
+    pct = lambda a, b: f"{a}/{b} ({100 * a / b:.1f}%)" if b else "-"
+    for bk in TEXT["backup"]:
+        rows = None
+        if bk.get("table") == "ablation":
+            rows = [["Condition", "Success", "pass\u00b3", "Tokens / case", "Latency (s)"]]
+            for c, name in [("MAS-A", "Four agents (A)"), ("MAS-A-noReviewer", "  without reviewer"),
+                            ("MAS-A-noMatching", "  without matching agent"), ("MAS-matchB", "  matching agent on B"),
+                            ("SA-B", "Single agent (B)"), ("MAS-B", "Four agents (B)")]:
+                rows.append([name, ms(c, "success", 3), f"{C[c]['pass^3']:.2f}", f"{C[c]['tokens']['mean']:,.0f}",
+                             f"{C[c]['latency_s']['mean']:.1f}"])
+        elif bk.get("table") == "component":
+            u, k = comp["understanding"], comp["checking"]
+            rows = [["Component", "Result", "Second number"],
+                    ["NA parser: spec correct (booking cases)", pct(u["NA"]["all_ok"], u["NA"]["book_n"]), "-"],
+                    ["Matching agent A: spec / intent correct", pct(u["MAS-A"]["all_ok"], u["MAS-A"]["book_n"]),
+                     pct(u["MAS-A"]["intent_ok"], u["MAS-A"]["intent_n"])],
+                    ["Matching agent B: spec / intent correct", pct(u["MAS-B"]["all_ok"], u["MAS-B"]["book_n"]),
+                     pct(u["MAS-B"]["intent_ok"], u["MAS-B"]["intent_n"])]]
+            for c, name in [("SA-A", "SA-A self-check"), ("MAS-A", "MAS-A reviewer"), ("MAS-B", "MAS-B reviewer")]:
+                r = k[c]
+                fails = r.get("fail_reject", 0) + r.get("fail_approve", 0)
+                oks = r.get("ok_reject", 0) + r.get("ok_approve", 0)
+                rows.append([name + ": errors flagged / false alarms", f"{r.get('fail_reject', 0)}/{fails}",
+                             f"{r.get('ok_reject', 0)}/{oks}"])
+        add_backup(prs, bk["title"], bk.get("bullets"), rows, bk.get("notes", ""))
     prs.save(out)
     print("saved", out)
 

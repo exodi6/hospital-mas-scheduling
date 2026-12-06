@@ -82,7 +82,9 @@ misunderstanding between agents. Kim et al.\ \cite{kim2025scaling} (preprint) co
 multi-agent designs with the same tools and token budgets. Teams helped on tasks that can be done in parallel,
 but they were worse on step-by-step reasoning, and the benefit got smaller when the single agent used a strong
 model. Tran and Kiela \cite{tran2026single} (preprint) also found that a single agent was as good as or better
-than a team with the same budget, because information gets lost at each hand-off. Because of these papers we
+than a team with the same budget, because information gets lost at each hand-off. Fu et al.\ \cite{fu2026moreagents}
+(preprint) ran six multi-agent workflows and a single agent under the same execution and logging protocol, and
+at most one of the six beat the single agent. Because of these papers we
 did not assume that a team is better for scheduling, and we decided to test it.
 
 \subsection{Appointment and hospital scheduling}
@@ -97,7 +99,10 @@ MedScrubCrew \cite{ruizmejia2025medscrubcrew}, where LLM agents book appointment
 as a tool. It was tested with six LLMs, but it has no single-agent baseline. Lawless et al.\
 \cite{lawless2023meetmate} (preprint) used one LLM to turn meeting preferences into constraints for a solver,
 which is similar to how our agents use tools. CalBench \cite{zou2026calbench} (preprint) tests LLM agents on
-calendar coordination against a CP-SAT oracle, but its focus is privacy.
+calendar coordination against a CP-SAT oracle, but its focus is privacy. H-AdminSim \cite{lee2026hadminsim}
+simulates hospital front-desk work with LLM agents and found that booking through tools was reliable while
+understanding the patient was the main weak point, which is why we also evaluate the understanding step
+separately.
 
 \subsection{Evaluating agents}
 TravelPlanner \cite{xie2024travelplanner} showed that language agents often break hard constraints in planning
@@ -141,6 +146,10 @@ Kim et al.\ \cite{kim2025scaling} & 4 agent benchmarks & 5 designs & Single agen
 \checkmark & \checkmark & No scheduling, no solver\\
 Cemri et al.\ \cite{cemri2025mast} & Many domains & Several MAS & -- & Failure rates & -- & -- &
 Failure types, not a comparison\\
+Lee et al.\ \cite{lee2026hadminsim} & Hospital admin. & LLM staff + patient agents & -- & Task accuracy &
+-- & -- & Simulator, no single vs multi comparison\\
+Fu et al.\ \cite{fu2026moreagents} & General benchmarks & 6 MAS workflows & Single agent & Accuracy, cost &
+-- & \checkmark & No scheduling, no solver\\
 \hline
 \textbf{Our project} & Free-text appointments & 4 agents + reviewer & Single agent; rules + CP-SAT &
 Success, regret & \checkmark & \checkmark & Same tools, budget, seeds\\

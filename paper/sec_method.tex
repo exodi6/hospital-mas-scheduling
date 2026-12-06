@@ -160,6 +160,14 @@ circles, and if the reviewer really changes the result or only adds calls. For p
 the formulas of \cite{chen2021codex,yao2025taubench} with $n=3$ and $k=3$. Note that in our study a different
 seed means a different hospital, so pass$^3$ also measures if the system works in different schedules.
 
+\textbf{Changes from our proposal.} The research question and the four agents are the same as in our M2
+proposal. Following the instructor's feedback we made these changes: the rule-based system became the
+non-agentic baseline (now with a CP-SAT solver), we added a single LLM agent as the second baseline, we
+replaced the 24 rule fixtures with 24 free-text cases, we added numbers to the hypotheses, and we added
+trajectory metrics and ablations. The proposal's ``simple'' and ``complex/dynamic'' environments are now the
+typical and the dynamic groups of the golden set, ``dynamic event success'' and ``recovery rate'' are the
+success on the dynamic group, and ``preference satisfaction'' and ``date deviation'' are measured by the regret.
+
 \textbf{Implementation.} Model A is \texttt{gpt-4.1-mini-2025-04-14} and model B is
 \texttt{gpt-4o-mini-2024-07-18} (OpenAI API, runs done on 6 December 2026). We used temperature 0, passed the
 run seed as the API \texttt{seed}, and allowed 1{,}500 output tokens per call. We first tried the free Gemini
