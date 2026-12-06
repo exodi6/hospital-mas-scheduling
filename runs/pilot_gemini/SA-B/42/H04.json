@@ -1,0 +1,169 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "H04",
+  "tier": "hard",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 12944,
+  "tokens_out": 252,
+  "tokens": 13196,
+  "cost_usd": 0.001395,
+  "llm_latency_s": 13.653,
+  "rate_limit_wait_s": 101.01,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 13196
+   }
+  },
+  "latency_s": 13.669
+ },
+ "request": "P9104. I want Dr. Mona Khalil from internal medicine on Thursday morning. If she is not available, another internal medicine doctor is fine, but it must be Thursday morning.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9104. I want Dr. Mona Khalil from internal medicine on Thursday morning. If she is not available, another internal medicine doctor is fine, but it must be Thursday morning."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "internal medicine"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D07\", \"name\": \"Dr. Mona Khalil\", \"specialty\": \"Internal Medicine\"}, {\"doctor_id\": \"D17\", \"name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "preferred_doctor_id": "D07",
+    "doctor_ids": [
+     "D07"
+    ],
+    "dates": [
+     "2026-09-17"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "dates": [
+     "2026-09-17"
+    ],
+    "time_of_day": "morning",
+    "specialty": "Internal Medicine"
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D17\", \"doctor_name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 7}, {\"doctor_id\": \"D17\", \"doctor_name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 7}, {\"doctor_id\": \"D17\", \"doctor_name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D17",
+    "patient_id": "P9104",
+    "date": "2026-09-17",
+    "start_time": "09:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00454\", \"patient_id\": \"P9104\", \"doctor_id\": \"D17\", \"doctor_name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "Dr. Mona Khalil was unavailable on Thursday morning, so I have booked an appointment with Dr. Salma Yasin (Internal Medicine) for Thursday, 2026-09-17, at 09:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9104"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9104\", \"doctor_id\": \"D17\", \"doctor_name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"09:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "internal medicine"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "preferred_doctor_id": "D07",
+    "doctor_ids": [
+     "D07"
+    ],
+    "dates": [
+     "2026-09-17"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "dates": [
+     "2026-09-17"
+    ],
+    "time_of_day": "morning",
+    "specialty": "Internal Medicine"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D17",
+    "patient_id": "P9104",
+    "date": "2026-09-17",
+    "start_time": "09:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9104"
+   },
+   "ok": true
+  }
+ ]
+}

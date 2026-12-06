@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "{\"tasks\":[{\"for\":\"new\",\"patient_id\":\"P9301\",\"candidates\":[]},{\"notes\":\"Requested specialty (dentist) is not available.\"}]}"}, "latency_s": 0.9118292999992264, "rate_limit_wait_s": 0.0, "usage": {"in": 657, "out": 34}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_2adeed37f0"}

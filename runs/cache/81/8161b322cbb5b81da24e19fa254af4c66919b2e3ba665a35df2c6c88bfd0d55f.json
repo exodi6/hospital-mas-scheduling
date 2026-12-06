@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "There are no available slots with Dr. Lina Farouk on Saturday 2026-09-19. I could not book an appointment for you."}, "latency_s": 0.8634778999985429, "rate_limit_wait_s": 0.0, "usage": {"in": 1105, "out": 31}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_f8d7b07459"}

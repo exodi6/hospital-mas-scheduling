@@ -1,0 +1,161 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "T05",
+  "tier": "typical",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 14868,
+  "tokens_out": 224,
+  "tokens": 15092,
+  "cost_usd": 0.001576,
+  "llm_latency_s": 4.597,
+  "rate_limit_wait_s": 107.5,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 15092
+   }
+  },
+  "latency_s": 4.612
+ },
+ "request": "This is P9005. Please book me with an orthopedic doctor on Saturday, as early in the day as possible.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nThis is P9005. Please book me with an orthopedic doctor on Saturday, as early in the day as possible."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "orthopedic"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Orthopedics"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D05\", \"name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\"}, {\"doctor_id\": \"D15\", \"name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9005",
+    "doctor_ids": [
+     "D05",
+     "D15"
+    ],
+    "dates": [
+     "2026-09-19"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 9, \"slots\": [{\"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 5}, {\"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 5}, {\"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 5}, {\"doctor_id\": \"D15\", \"doctor_name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 5}, {\"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 5}, {\"doctor_id\": \"D15\", \"doctor_name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 5}, {\"doctor_id\": \"D15\", \"doctor_name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 5}, {\"doctor_id\": \"D15\", \"doctor_name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\", \"date\""
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "start_time": "09:00",
+    "doctor_id": "D05",
+    "date": "2026-09-19",
+    "patient_id": "P9005"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9005\", \"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked your appointment with Dr. Tariq Saleh (Orthopedics) for Saturday, September 19, 2026, at 09:00. Your appointment ID is A00439."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9005"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9005\", \"doctor_id\": \"D05\", \"doctor_name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "orthopedic"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Orthopedics"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9005",
+    "doctor_ids": [
+     "D05",
+     "D15"
+    ],
+    "dates": [
+     "2026-09-19"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "start_time": "09:00",
+    "doctor_id": "D05",
+    "date": "2026-09-19",
+    "patient_id": "P9005"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9005"
+   },
+   "ok": true
+  }
+ ]
+}

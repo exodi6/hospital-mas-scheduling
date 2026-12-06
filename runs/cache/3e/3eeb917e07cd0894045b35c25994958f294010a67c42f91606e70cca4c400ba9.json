@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "APPROVED"}, "latency_s": 0.617010100002517, "rate_limit_wait_s": 0.006278000000747852, "usage": {"in": 2472, "out": 4}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_f8d7b07459"}

@@ -1,0 +1,159 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "T02",
+  "tier": "typical",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 17639,
+  "tokens_out": 252,
+  "tokens": 17891,
+  "cost_usd": 0.001865,
+  "llm_latency_s": 3.936,
+  "rate_limit_wait_s": 108.07,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 17891
+   }
+  },
+  "latency_s": 3.953
+ },
+ "request": "Patient P9002 here. Could I see Dr. Lina Farouk on Wednesday? Any time is fine.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nPatient P9002 here. Could I see Dr. Lina Farouk on Wednesday? Any time is fine."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {},
+   "result": "{\"doctors\": [{\"doctor_id\": \"D01\", \"name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D02\", \"name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D03\", \"name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D04\", \"name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\"}, {\"doctor_id\": \"D05\", \"name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\"}, {\"doctor_id\": \"D06\", \"name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\"}, {\"doctor_id\": \"D07\", \"name\": \"Dr. Mona Khalil\", \"specialty\": \"Internal Medicine\"}, {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D10\", \"name\": \"Dr. Nadia Fawzi\", \"specialty\": \"Obstetrics and Gynecology\"}, {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D12\", \"name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D13\", \"name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D14\", \"name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\"}, {\"doctor_id\": \"D15\", \"name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\"}, {\"doctor_id\": \"D16\", \"name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\"}, {\"doctor_id\": \"D17\", \"name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\"}, {\"doctor_id\": \"D18\", \"name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D02"
+    ],
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 6, \"slots\": [{\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 8}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 8}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 8}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 8}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 8}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D02",
+    "date": "2026-09-16",
+    "patient_id": "P9002",
+    "start_time": "10:00"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "date": "2026-09-16",
+    "doctor_id": "D02",
+    "start_time": "10:00",
+    "patient_id": "P9002"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9002\", \"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked an appointment for patient P9002 with Dr. Lina Farouk (Dermatology) on Wednesday, 2026-09-16, from 10:00 to 11:00 (Appointment ID: A00439)."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9002"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9002\", \"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {},
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D02"
+    ],
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D02",
+    "date": "2026-09-16",
+    "patient_id": "P9002",
+    "start_time": "10:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "date": "2026-09-16",
+    "doctor_id": "D02",
+    "start_time": "10:00",
+    "patient_id": "P9002"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9002"
+   },
+   "ok": true
+  }
+ ]
+}

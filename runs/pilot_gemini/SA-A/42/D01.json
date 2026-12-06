@@ -1,0 +1,407 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "D01",
+  "tier": "dynamic",
+  "seed": 42,
+  "success": 0,
+  "outcome": "violation",
+  "violations": [
+   "A00455: doctor unavailable at this time",
+   "A00454: doctor unavailable at this time",
+   "A00456: doctor unavailable at this time",
+   "a1: request constraint violated: forbidden doctor-day",
+   "a2: request constraint violated: forbidden doctor-day",
+   "a3: request constraint violated: forbidden doctor-day"
+  ],
+  "n_violations": 6,
+  "declined": false,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "token budget",
+  "error": null,
+  "llm_calls": 13,
+  "tokens_in": 64372,
+  "tokens_out": 950,
+  "tokens": 65322,
+  "cost_usd": 0.006817,
+  "llm_latency_s": 9.491,
+  "rate_limit_wait_s": 198.65,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 13,
+    "tokens": 65322
+   }
+  },
+  "latency_s": 9.555
+ },
+ "request": "Staff notice: Dr. Karim Nasser (neurology) called in sick for Wednesday 16 September. Please rebook all of his Wednesday patients, either with the other neurologist or with him on another day, keeping each patient as close to the original date and time of day as possible.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nStaff notice: Dr. Karim Nasser (neurology) called in sick for Wednesday 16 September. Please rebook all of his Wednesday patients, either with the other neurologist or with him on another day, keeping each patient as close to the original date and time of day as possible."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "neurology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D03\", \"name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D13\", \"name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D03",
+    "date": "2026-09-16"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D03\", \"name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\"}, \"max_daily_appointments\": 5, \"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9201\", \"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"09:00\", \"status\": \"booked\", \"warning\": \"doctor is UNAVAILABLE at this time - appointment must be moved\"}, {\"appointment_id\": \"A00455\", \"patient_id\": \"P9202\", \"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"11:00\", \"status\": \"booked\", \"warning\": \"doctor is UNAVAILABLE at this time - appointment must be moved\"}, {\"appointment_id\": \"A00456\", \"patient_id\": \"P9203\", \"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"status\": \"booked\", \"warning\": \"doctor is UNAVAILABLE at this time - appointment must be moved\"}], \"unavailable_slots\": [\"2026-09-16 09:00\", \"2026-09-16 10:00\", \"2026-09-16 11:00\", \"2026-09-16 12:00\", \"2026-09-16 13:00\", \"2026-09-16 14:00\", \"2026-09-16 15:00\", \"2026-09-16 16:00\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "specialty": "Neurology",
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "patient_id": "P9201"
+   },
+   "result": "{\"n_matching_free_slots\": 43, \"slots\": [{\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\""
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9202",
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "specialty": "Neurology"
+   },
+   "result": "{\"n_matching_free_slots\": 44, \"slots\": [{\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\""
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9203",
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "specialty": "Neurology"
+   },
+   "result": "{\"n_matching_free_slots\": 43, \"slots\": [{\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 10}, {\"doctor_id\": \"D03\", \"doctor_name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 10}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-14\""
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D13"
+    ],
+    "patient_id": "P9201",
+    "preferred_time": "morning",
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 28}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 8}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "earliest_time": "11:00",
+    "dates": [
+     "2026-09-16"
+    ],
+    "patient_id": "P9202",
+    "doctor_ids": [
+     "D13"
+    ],
+    "latest_start_time": "11:00"
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D13"
+    ],
+    "preferred_time": "morning",
+    "patient_id": "P9202",
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 4, \"slots\": [{\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 28}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 28}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 8}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "preferred_time": "afternoon",
+    "doctor_ids": [
+     "D13"
+    ],
+    "dates": [
+     "2026-09-16"
+    ],
+    "patient_id": "P9203"
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 28}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 8}, {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D13",
+    "start_time": "09:00",
+    "patient_id": "P9201",
+    "appointment_id": "A00454",
+    "date": "2026-09-16"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9202",
+    "doctor_id": "D13",
+    "appointment_id": "A00455",
+    "start_time": "10:00",
+    "date": "2026-09-16"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9203",
+    "start_time": "14:00",
+    "appointment_id": "A00456",
+    "doctor_id": "D13",
+    "date": "2026-09-16"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D13\", \"doctor_name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\"}}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "neurology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D03",
+    "date": "2026-09-16"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "specialty": "Neurology",
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "patient_id": "P9201"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9202",
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "specialty": "Neurology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9203",
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "dates": [
+     "2026-09-14",
+     "2026-09-15",
+     "2026-09-16",
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "specialty": "Neurology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D13"
+    ],
+    "patient_id": "P9201",
+    "preferred_time": "morning",
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "earliest_time": "11:00",
+    "dates": [
+     "2026-09-16"
+    ],
+    "patient_id": "P9202",
+    "doctor_ids": [
+     "D13"
+    ],
+    "latest_start_time": "11:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D13"
+    ],
+    "preferred_time": "morning",
+    "patient_id": "P9202",
+    "dates": [
+     "2026-09-16"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "preferred_time": "afternoon",
+    "doctor_ids": [
+     "D13"
+    ],
+    "dates": [
+     "2026-09-16"
+    ],
+    "patient_id": "P9203"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D13",
+    "start_time": "09:00",
+    "patient_id": "P9201",
+    "appointment_id": "A00454",
+    "date": "2026-09-16"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9202",
+    "doctor_id": "D13",
+    "appointment_id": "A00455",
+    "start_time": "10:00",
+    "date": "2026-09-16"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9203",
+    "start_time": "14:00",
+    "appointment_id": "A00456",
+    "doctor_id": "D13",
+    "date": "2026-09-16"
+   },
+   "ok": true
+  }
+ ]
+}

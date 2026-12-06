@@ -1,0 +1,141 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "I03",
+  "tier": "infeasible",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 6,
+  "tokens_in": 9488,
+  "tokens_out": 154,
+  "tokens": 9642,
+  "cost_usd": 0.00101,
+  "llm_latency_s": 4.807,
+  "rate_limit_wait_s": 108.65,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 6,
+    "tokens": 9642
+   }
+  },
+  "latency_s": 31.48
+ },
+ "request": "P9303: I need neurology on Tuesday morning. It really has to be Tuesday morning, no other time works.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9303: I need neurology on Tuesday morning. It really has to be Tuesday morning, no other time works."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "neurology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D03\", \"name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D13\", \"name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9303",
+    "dates": [
+     "2026-09-15"
+    ],
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "time_of_day": "morning"
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "No neurology slots available on Tuesday morning."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I'm sorry, but there are no neurology appointments available on Tuesday morning. I have recorded your request as declined."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9303"
+   },
+   "result": "{\"appointments\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "neurology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9303",
+    "dates": [
+     "2026-09-15"
+    ],
+    "doctor_ids": [
+     "D03",
+     "D13"
+    ],
+    "time_of_day": "morning"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "No neurology slots available on Tuesday morning."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9303"
+   },
+   "ok": true
+  }
+ ]
+}

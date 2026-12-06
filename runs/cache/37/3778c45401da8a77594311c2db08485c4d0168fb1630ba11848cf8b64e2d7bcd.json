@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "{\"tasks\":[],\"notes\":\"No specification provided from the Patient Matching Agent.\"}"}, "latency_s": 0.6420008999994025, "rate_limit_wait_s": 0.03457460000208812, "usage": {"in": 471, "out": 17}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_28268b17a7"}

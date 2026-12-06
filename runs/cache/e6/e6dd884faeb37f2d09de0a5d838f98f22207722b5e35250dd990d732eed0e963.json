@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "The request for a dental appointment for patient P9301 was declined because the requested specialty is not available at the hospital."}, "latency_s": 0.9542481999960728, "rate_limit_wait_s": 0.0, "usage": {"in": 675, "out": 25}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_b4300b0f11"}

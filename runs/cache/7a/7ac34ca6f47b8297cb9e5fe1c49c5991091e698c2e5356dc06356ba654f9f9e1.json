@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have booked an appointment for you with Dr. Rania Samir, an eye doctor, on Thursday afternoon (2026-09-17) at 12:00."}, "latency_s": 1.170423399998981, "rate_limit_wait_s": 0.014839700001175515, "usage": {"in": 1764, "out": 37}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_69b31074fc"}

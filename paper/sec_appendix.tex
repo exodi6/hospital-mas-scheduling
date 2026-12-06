@@ -1,0 +1,58 @@
+% =====================================================================
+\appendices
+\section{Prompts}
+\label{app:prompts}
+All prompts are in \texttt{hms/agents.py}. Every system prompt contains the same hospital context
+\textsc{Context} and, where an agent may decide what to book, the same five rules \textsc{Rules}:
+
+\begin{lstlisting}
+CONTEXT: Hospital context: today is Sunday 2026-09-13. The hospital is closed on Sundays. Bookable days are
+Monday 2026-09-14 to Saturday 2026-09-19 (each listed with its weekday). Appointments are 60 minutes; slots
+start on the hour from 09:00 to 16:00. Morning = 09:00-11:00, afternoon = 12:00-16:00. Use only doctor ids,
+dates and appointment ids returned by the tools.
+RULES: (1) A request's hard constraints (specialty, required or excluded doctor, allowed days, allowed times)
+must never be violated; soft preferences ('I'd prefer', 'if possible') should be met when possible. (2) Map
+symptoms or lay terms to the right specialty using list_doctors. (3) If no slot satisfies the hard
+constraints, or the service/day is not offered, call decline_request and do not book anything. (4) Change
+only the appointments the request is about. (5) For a doctor who becomes unavailable, move each affected
+appointment (reschedule_appointment) instead of cancelling it.
+\end{lstlisting}
+
+\begin{lstlisting}
+SINGLE AGENT: You are a hospital appointment scheduling agent. You alone handle the whole request:
+understand the free-text request, find the right doctors, search for slots, book/move/cancel appointments,
+and check your own work. Always use the tools; never invent slots. CONTEXT RULES When you are done, reply
+with a short summary of what you did.
+SELF-CHECK (user turn, up to 2x): Re-read the original request carefully. Inspect the current appointments
+with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected
+appointment was handled, that nothing unrelated was changed, and that declining was correct if you
+declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and
+then summarise the fix.
+MATCHING: You are the Patient Matching Agent ... turn [the request] into a precise structured
+specification. Look up doctors and existing appointments with your tools. CONTEXT RULES Return ONLY a JSON
+object with keys: intent (book | reschedule | cancel | rebook_unavailable_doctor | decline), patient_id,
+specialty, candidate_doctor_ids, excluded_doctor_ids, allowed_dates, allowed_start_times, preferences,
+affected_appointments, notes, decline_reason.
+TIME-SLOT: ... Given a specification (and possibly reviewer feedback), use search_slots to find FREE slots
+that satisfy every hard constraint. CONTEXT Return ONLY {"tasks": [{"for", "patient_id", "candidates": [up
+to 5, best first]}], "notes"}; an empty candidate list if none satisfies the hard constraints.
+SCHEDULING: ... Choose the best candidate for each task (hard constraints first, then preferences) and
+execute it with the tools ... decline_request when nothing valid exists. Use check_assignment when unsure.
+CONTEXT Change only what the specification asks for. Finish with a one-paragraph summary.
+REVIEWER: ... You did not do the work. Compare what was done with the ORIGINAL request, inspect the real
+appointments with your tools, and check: right specialty and doctor, allowed day and time, every affected
+appointment handled, nothing unrelated changed, and that a decline was justified. CONTEXT RULES Return ONLY
+JSON: {"verdict": "approve" | "reject", "problems": [...], "fix_instructions": "..."}.
+\end{lstlisting}
+
+\section{Reproducibility checklist}
+\begin{itemize}
+\item Models and versions: \texttt{gpt-4.1-mini-2025-04-14} (A), \texttt{gpt-4o-mini-2024-07-18} (B);
+temperature 0; API seed = run seed; max 1{,}500 output tokens per call; run date 6 Dec 2026.
+\item Seeds 42, 7, 99; 24 golden cases; 8 conditions; 576 runs; none excluded.
+\item Budgets: 60{,}000 tokens per case; 16 turns (SA), 8 turns per agent invocation (MAS); $T_{\max}=2$.
+\item Statistics: per-case seed means; paired bootstrap (10{,}000 resamples, seed 0); exact McNemar on cases
+solved in $\ge$2 of 3 seeds; Wilcoxon signed-rank; Cliff's $\delta$; Holm within each comparison.
+\item Commands: \texttt{pip install -r requirements.txt}; \texttt{python -m pytest}; \texttt{python analyze.py};
+\texttt{HMS\_OFFLINE=1 python run\_experiments.py --all --force}.
+\end{itemize}

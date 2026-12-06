@@ -1,0 +1,135 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "I04",
+  "tier": "infeasible",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 6,
+  "tokens_in": 9420,
+  "tokens_out": 149,
+  "tokens": 9569,
+  "cost_usd": 0.001002,
+  "llm_latency_s": 5.681,
+  "rate_limit_wait_s": 89.71,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 6,
+    "tokens": 9569
+   }
+  },
+  "latency_s": 5.696
+ },
+ "request": "P9304. Dermatology with Dr. Lina Farouk only, and only on Saturday.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9304. Dermatology with Dr. Lina Farouk only, and only on Saturday."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Dermatology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D02\", \"name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D12\", \"name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D02"
+    ],
+    "dates": [
+     "2026-09-19"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "No available slots for Dr. Lina Farouk on Saturday, 2026-09-19."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I am sorry, but there are no available appointments with Dr. Lina Farouk on Saturday, September 19, 2026."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9304"
+   },
+   "result": "{\"appointments\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Dermatology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D02"
+    ],
+    "dates": [
+     "2026-09-19"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "No available slots for Dr. Lina Farouk on Saturday, 2026-09-19."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9304"
+   },
+   "ok": true
+  }
+ ]
+}

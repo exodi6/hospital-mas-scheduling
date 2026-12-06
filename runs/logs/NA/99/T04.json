@@ -1,0 +1,51 @@
+{
+ "result": {
+  "condition": "NA",
+  "case": "T04",
+  "tier": "typical",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "llm_latency_s": 0.0,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {},
+  "latency_s": 0.0043
+ },
+ "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
+ "trace": [
+  {
+   "agent": "parser",
+   "type": "message",
+   "content": "{'patient': 'P9004', 'specialty': 'Pediatrics', 'doctors': None, 'not_doctors': [], 'dates': ['2026-09-14', '2026-09-15'], 'hours': [12, 13, 14, 15, 16], 'pref_doctor': None, 'pref_date': None, 'pref_time': 'afternoon', 'decline': None, 'intent': 'book'}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9004",
+    "doctor_id": "D04",
+    "date": "2026-09-14",
+    "start_time": "16:00"
+   },
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have canceled your dermatology appointment on Friday, 2026-09-18 at 10:00. If you need any further assistance, please let me know."}, "latency_s": 0.9705467000021599, "rate_limit_wait_s": 0.0, "usage": {"in": 1157, "out": 36}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_f8d7b07459"}

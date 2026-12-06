@@ -1,0 +1,51 @@
+{
+ "result": {
+  "condition": "NA",
+  "case": "H07",
+  "tier": "hard",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "llm_latency_s": 0.0,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {},
+  "latency_s": 0.0023
+ },
+ "request": "P9107: ophthalmology follow-up. Not with Dr. Rania Samir this time, I want a different doctor. Tuesday or Thursday, mornings only.",
+ "trace": [
+  {
+   "agent": "parser",
+   "type": "message",
+   "content": "{'patient': 'P9107', 'specialty': 'Ophthalmology', 'doctors': None, 'not_doctors': ['D09'], 'dates': ['2026-09-15', '2026-09-17'], 'hours': [9, 10, 11], 'pref_doctor': None, 'pref_date': None, 'pref_time': 'morning', 'decline': None, 'intent': 'book'}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9107",
+    "doctor_id": "D19",
+    "date": "2026-09-15",
+    "start_time": "11:00"
+   },
+   "ok": true
+  }
+ ]
+}

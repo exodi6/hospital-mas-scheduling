@@ -1,0 +1,109 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "I01",
+  "tier": "infeasible",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 5,
+  "tokens_in": 5048,
+  "tokens_out": 110,
+  "tokens": 5158,
+  "cost_usd": 0.002195,
+  "llm_latency_s": 4.51,
+  "rate_limit_wait_s": 0.03,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 5,
+    "tokens": 5158
+   }
+  },
+  "latency_s": 4.515
+ },
+ "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9301: I need a dentist appointment on Monday to fix a broken tooth."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "Dentistry specialty is not offered at the hospital, so no dentist appointment can be booked."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "The hospital does not offer dentistry specialty, so I could not book a dentist appointment for your broken tooth. If you need help with another specialty or different request, please let me know."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9301"
+   },
+   "result": "{\"appointments\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "Dentistry specialty is not offered at the hospital, so no dentist appointment can be booked."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9301"
+   },
+   "ok": true
+  }
+ ]
+}

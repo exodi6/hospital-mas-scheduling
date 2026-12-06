@@ -1,0 +1,125 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "I01",
+  "tier": "infeasible",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 6,
+  "tokens_in": 6180,
+  "tokens_out": 134,
+  "tokens": 6314,
+  "cost_usd": 0.001007,
+  "llm_latency_s": 4.538,
+  "rate_limit_wait_s": 0.05,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 6,
+    "tokens": 6314
+   }
+  },
+  "latency_s": 4.547
+ },
+ "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9301: I need a dentist appointment on Monday to fix a broken tooth."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "Dentistry is not offered at the hospital."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I declined the request because dentistry services are not offered at the hospital."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9301"
+   },
+   "result": "{\"appointments\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have verified the original request and confirmed that there are no active appointments for the patient. The hospital does not offer dentistry services, which means the decline was correct. \n\nEverything is in order.\n\nAPPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "Dentistry is not offered at the hospital."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9301"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "ok": true
+  }
+ ]
+}

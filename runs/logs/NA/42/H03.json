@@ -1,0 +1,51 @@
+{
+ "result": {
+  "condition": "NA",
+  "case": "H03",
+  "tier": "hard",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 1,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "llm_latency_s": 0.0,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {},
+  "latency_s": 0.0021
+ },
+ "request": "P9103: can I see a skin doctor the day after tomorrow? Before noon please.",
+ "trace": [
+  {
+   "agent": "parser",
+   "type": "message",
+   "content": "{'patient': 'P9103', 'specialty': 'Dermatology', 'doctors': None, 'not_doctors': [], 'dates': ['2026-09-15'], 'hours': [9, 10, 11], 'pref_doctor': None, 'pref_date': None, 'pref_time': 'morning', 'decline': None, 'intent': 'book'}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9103",
+    "doctor_id": "D02",
+    "date": "2026-09-15",
+    "start_time": "09:00"
+   },
+   "ok": true
+  }
+ ]
+}

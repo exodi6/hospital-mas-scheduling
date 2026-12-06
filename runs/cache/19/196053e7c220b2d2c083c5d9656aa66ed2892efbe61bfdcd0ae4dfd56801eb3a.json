@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have successfully booked an ophthalmology follow-up appointment for you with Dr. Amal Ibrahim on Tuesday, September 15, 2026, at 09:00."}, "latency_s": 0.8696198999969056, "rate_limit_wait_s": 0.0, "usage": {"in": 1334, "out": 35}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_0dde35acda"}

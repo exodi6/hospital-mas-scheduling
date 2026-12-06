@@ -1,0 +1,577 @@
+condition,case,tier,seed,success,outcome,violations,n_violations,declined,regret,notes,tool_calls,tool_errors,replans,rejections,terminated,error,llm_calls,tokens_in,tokens_out,tokens,cost_usd,llm_latency_s,rate_limit_wait_s,provider_errors,latency_s
+MAS-A,D01,dynamic,7,1,correct,,0,False,0.30434782608695654,[],17,0,0,0,normal,,10,13803,1775,15578,0.008361,25.345,0.0,0,25.345
+MAS-A,D02,dynamic,7,1,correct,,0,False,0.0,[],8,0,0,0,normal,,10,9225,802,10027,0.004973,14.929,0.0,0,14.929
+MAS-A,D03,dynamic,7,1,correct,,0,False,,[],5,0,0,0,normal,,9,7284,590,7874,0.003858,11.0,0.03,0,11.0
+MAS-A,D04,dynamic,7,1,correct,,0,False,0.0,[],15,2,0,0,normal,,14,18040,1501,19541,0.009618,25.61,0.02,0,25.61
+MAS-A,D05,dynamic,7,1,correct,,0,False,0.0,[],9,0,0,0,normal,,11,10513,877,11390,0.005608,16.547,0.02,0,16.547
+MAS-A,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],15,2,0,0,normal,,13,16091,1361,17452,0.008614,21.552,0.09,0,21.552
+MAS-A,H01,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7563,652,8215,0.004068,11.766,0.02,0,11.766
+MAS-A,H02,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6639,685,7324,0.003752,12.473,0.07,0,12.473
+MAS-A,H03,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6358,619,6977,0.003534,11.762,0.02,0,11.762
+MAS-A,H04,hard,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7828,751,8579,0.004333,14.483,0.0,0,14.483
+MAS-A,H05,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7739,786,8525,0.004353,16.252,0.03,0,16.252
+MAS-A,H06,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6593,663,7256,0.003698,11.524,0.09,0,11.524
+MAS-A,H07,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6145,583,6728,0.003391,11.312,0.03,0,11.312
+MAS-A,H08,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6549,646,7195,0.003653,11.162,0.04,0,11.162
+MAS-A,I01,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,7,5110,300,5410,0.002524,7.546,0.0,0,7.546
+MAS-A,I02,infeasible,7,1,correct,,0,True,,[],2,0,0,0,normal,,6,4045,353,4398,0.002183,7.177,0.06,0,7.177
+MAS-A,I03,infeasible,7,1,correct,,0,True,,[],6,0,0,0,normal,,9,7511,640,8151,0.004028,12.315,0.05,0,12.315
+MAS-A,I04,infeasible,7,1,correct,,0,True,,[],5,0,0,0,normal,,9,6412,545,6957,0.003437,11.233,0.03,0,11.233
+MAS-A,T01,typical,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,6554,663,7217,0.003682,12.349,0.02,0,12.349
+MAS-A,T02,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,8,6930,584,7514,0.003706,10.754,0.11,0,10.754
+MAS-A,T03,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6420,634,7054,0.003582,12.103,0.0,0,12.103
+MAS-A,T04,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,8,6418,584,7002,0.003502,10.608,0.0,0,10.608
+MAS-A,T05,typical,7,0,violation,duplicate booking,1,True,0.0,[],20,1,2,3,review limit,,28,29916,2183,32099,0.015459,40.828,0.22,0,40.828
+MAS-A,T06,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,9,7558,638,8196,0.004044,13.561,0.08,0,13.561
+MAS-A,D01,dynamic,42,1,correct,,0,False,0.2898550724637681,[],25,2,0,0,step limit (scheduling),,16,33318,2202,35520,0.01685,35.102,0.07,0,35.102
+MAS-A,D02,dynamic,42,1,correct,,0,False,0.0,[],10,0,0,0,normal,,13,13140,848,13988,0.006613,16.529,0.07,0,16.529
+MAS-A,D03,dynamic,42,1,correct,,0,False,,[],4,0,0,0,normal,,8,5874,394,6268,0.00298,8.777,0.05,0,8.777
+MAS-A,D04,dynamic,42,1,correct,,0,False,0.0,[],13,1,0,0,normal,,13,16605,1318,17923,0.008751,21.42,0.04,0,21.42
+MAS-A,D05,dynamic,42,1,correct,,0,False,0.0,[],11,0,0,0,normal,,10,11491,1031,12522,0.006246,17.744,0.0,0,17.744
+MAS-A,D06,dynamic,42,1,correct,,0,False,0.25833333333333336,[],23,3,0,0,normal,,13,19681,1805,21486,0.01076,28.262,0.09,0,28.262
+MAS-A,H01,hard,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,10,8219,633,8852,0.0043,12.295,0.25,0,12.295
+MAS-A,H02,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6675,683,7358,0.003763,11.835,0.26,0,11.835
+MAS-A,H03,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,8,6139,550,6689,0.003336,10.833,0.4,0,10.833
+MAS-A,H04,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6474,711,7185,0.003727,12.387,0.35,0,12.387
+MAS-A,H05,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7765,833,8598,0.004439,14.468,0.07,0,14.468
+MAS-A,H06,hard,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,10,8731,725,9456,0.004652,13.64,0.04,0,13.64
+MAS-A,H07,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6391,643,7034,0.003585,11.249,0.07,0,11.249
+MAS-A,H08,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6834,637,7471,0.003753,11.608,0.09,0,11.608
+MAS-A,I01,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,7,5131,303,5434,0.002537,7.093,0.02,0,7.093
+MAS-A,I02,infeasible,42,1,correct,,0,True,,[],2,0,0,0,normal,,6,4106,406,4512,0.002292,7.96,0.03,0,7.96
+MAS-A,I03,infeasible,42,1,correct,,0,True,,[],6,0,0,0,normal,,9,7240,654,7894,0.003942,11.631,0.0,0,11.631
+MAS-A,I04,infeasible,42,1,correct,,0,True,,[],5,0,0,0,normal,,9,6958,553,7511,0.003668,11.28,0.02,0,11.28
+MAS-A,T01,typical,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,6674,652,7326,0.003713,12.579,0.07,0,12.579
+MAS-A,T02,typical,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,8,6959,640,7599,0.003808,11.387,0.05,0,11.387
+MAS-A,T03,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6440,610,7050,0.003552,10.758,0.1,0,10.758
+MAS-A,T04,typical,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7544,672,8216,0.004093,12.05,0.21,0,12.05
+MAS-A,T05,typical,42,0,violation,duplicate booking,1,True,0.0,[],17,0,2,3,review limit,,24,24657,1851,26508,0.012824,34.8,0.19,0,34.8
+MAS-A,T06,typical,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7577,676,8253,0.004112,12.625,0.24,0,12.625
+MAS-A,D01,dynamic,99,1,correct,,0,False,0.5942028985507247,[],22,3,0,0,normal,,14,26837,2166,29003,0.0142,34.692,0.09,0,34.692
+MAS-A,D02,dynamic,99,1,correct,,0,False,0.0,[],10,0,0,0,normal,,13,14099,872,14971,0.007035,17.189,0.06,0,17.189
+MAS-A,D03,dynamic,99,1,correct,,0,False,,[],5,0,0,0,normal,,9,7248,595,7843,0.003851,13.891,0.05,0,13.891
+MAS-A,D04,dynamic,99,1,correct,,0,False,0.0,[],30,1,1,1,normal,,25,36196,2680,38876,0.018766,44.875,0.09,0,44.875
+MAS-A,D05,dynamic,99,1,correct,,0,False,0.0,[],8,0,0,0,normal,,10,10102,846,10948,0.005394,15.471,0.08,0,15.471
+MAS-A,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],15,1,0,0,normal,,12,14169,1310,15479,0.007764,21.131,0.03,0,21.131
+MAS-A,H01,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6516,630,7146,0.003614,12.719,0.05,0,12.719
+MAS-A,H02,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7783,741,8524,0.004299,13.626,0.06,0,13.626
+MAS-A,H03,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7577,658,8235,0.004084,12.342,0.03,0,12.342
+MAS-A,H04,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6317,693,7010,0.003636,11.551,0.01,0,11.551
+MAS-A,H05,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7560,728,8288,0.004189,13.026,0.09,0,13.026
+MAS-A,H06,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7598,688,8286,0.00414,12.409,0.01,0,12.409
+MAS-A,H07,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6436,695,7131,0.003686,11.164,0.1,0,11.164
+MAS-A,H08,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6609,649,7258,0.003682,11.191,0.01,0,11.191
+MAS-A,I01,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,7,5101,278,5379,0.002485,6.98,0.0,0,6.98
+MAS-A,I02,infeasible,99,1,correct,,0,True,,[],2,0,0,0,normal,,6,4076,341,4417,0.002176,7.965,0.04,0,7.965
+MAS-A,I03,infeasible,99,1,correct,,0,True,,[],6,0,0,0,normal,,9,7319,654,7973,0.003974,11.833,0.07,0,11.833
+MAS-A,I04,infeasible,99,1,correct,,0,True,,[],16,1,1,1,step limit (scheduling),,20,19446,1241,20687,0.009764,28.168,0.03,0,28.168
+MAS-A,T01,typical,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7957,695,8652,0.004295,16.752,0.03,0,16.752
+MAS-A,T02,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,7232,593,7825,0.003842,11.713,0.07,0,11.713
+MAS-A,T03,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,9,7508,643,8151,0.004032,16.436,0.06,0,16.436
+MAS-A,T04,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,9,7440,645,8085,0.004008,11.863,0.11,0,11.863
+MAS-A,T05,typical,99,0,false_decline,,0,True,,[],6,0,1,1,normal,,13,9436,651,10087,0.004816,13.927,0.05,0,13.927
+MAS-A,T06,typical,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6647,694,7341,0.003769,10.869,0.0,0,10.869
+MAS-A-noMatching,D01,dynamic,7,1,correct,,0,True,0.13043478260869565,['declined but completed'],52,10,2,3,review limit,,30,43804,3340,47144,0.022866,55.335,0.15,0,55.335
+MAS-A-noMatching,D02,dynamic,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6351,480,6831,0.003308,10.483,0.04,0,10.483
+MAS-A-noMatching,D03,dynamic,7,1,correct,,0,False,,[],4,0,0,0,normal,,7,5270,239,5509,0.00249,7.401,0.01,0,7.401
+MAS-A-noMatching,D04,dynamic,7,1,correct,,0,False,0.0,[],9,0,0,0,normal,,10,12221,808,13029,0.006181,14.864,0.04,0,14.864
+MAS-A-noMatching,D05,dynamic,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,7185,545,7730,0.003746,11.767,0.0,0,11.767
+MAS-A-noMatching,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],14,1,0,0,normal,,11,13430,1036,14466,0.00703,17.14,0.02,0,17.14
+MAS-A-noMatching,H01,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5944,435,6379,0.003074,11.44,0.04,0,11.44
+MAS-A-noMatching,H02,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5954,480,6434,0.00315,10.417,0.04,0,10.417
+MAS-A-noMatching,H03,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6654,448,7102,0.003378,10.861,0.05,0,10.861
+MAS-A-noMatching,H04,hard,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,8016,515,8531,0.00403,13.335,0.06,0,13.335
+MAS-A-noMatching,H05,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6506,431,6937,0.003292,10.918,0.0,0,10.918
+MAS-A-noMatching,H06,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5941,501,6442,0.003178,10.363,0.0,0,10.363
+MAS-A-noMatching,H07,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6603,484,7087,0.003416,11.259,0.02,0,11.259
+MAS-A-noMatching,H08,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5974,484,6458,0.003164,9.852,0.0,0,9.852
+MAS-A-noMatching,I01,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,6,3950,210,4160,0.001916,5.448,0.01,0,5.448
+MAS-A-noMatching,I02,infeasible,7,1,correct,,0,True,,[],1,0,0,0,normal,,4,2563,195,2758,0.001337,4.283,0.0,0,4.283
+MAS-A-noMatching,I03,infeasible,7,1,correct,,0,True,,[],6,0,0,0,normal,,8,6781,373,7154,0.003309,11.128,0.09,0,11.128
+MAS-A-noMatching,I04,infeasible,7,1,correct,,0,True,,[],5,0,0,0,normal,,8,6132,335,6467,0.002989,10.362,0.03,0,10.362
+MAS-A-noMatching,T01,typical,7,1,correct,,0,False,0.0,[],8,0,0,0,normal,,7,6051,504,6555,0.003227,9.812,0.02,0,9.812
+MAS-A-noMatching,T02,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,6719,387,7106,0.003307,8.74,0.06,0,8.74
+MAS-A-noMatching,T03,typical,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6657,439,7096,0.003365,9.835,0.08,0,9.835
+MAS-A-noMatching,T04,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5758,377,6135,0.002906,8.429,0.03,0,8.429
+MAS-A-noMatching,T05,typical,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6326,467,6793,0.003278,9.459,0.02,0,9.459
+MAS-A-noMatching,T06,typical,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7829,483,8312,0.003904,11.584,0.05,0,11.584
+MAS-A-noMatching,D01,dynamic,42,1,correct,,0,False,0.13043478260869565,[],14,0,0,0,normal,,9,12728,1308,14036,0.007184,20.82,0.04,0,20.82
+MAS-A-noMatching,D02,dynamic,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5966,463,6429,0.003127,9.167,0.13,0,9.167
+MAS-A-noMatching,D03,dynamic,42,1,correct,,0,False,,[],4,0,0,0,normal,,7,5270,239,5509,0.00249,6.429,0.08,0,6.429
+MAS-A-noMatching,D04,dynamic,42,1,correct,,0,False,0.0,[],11,0,0,0,normal,,9,11166,977,12143,0.00603,15.215,0.05,0,15.215
+MAS-A-noMatching,D05,dynamic,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,7374,528,7902,0.003794,11.082,0.0,0,11.082
+MAS-A-noMatching,D06,dynamic,42,1,correct,,0,False,0.25833333333333336,[],24,2,0,0,normal,,11,17998,1414,19412,0.009462,23.476,0.03,0,23.476
+MAS-A-noMatching,H01,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6562,366,6928,0.00321,8.72,0.27,0,8.72
+MAS-A-noMatching,H02,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6026,512,6538,0.00323,10.276,0.26,0,10.276
+MAS-A-noMatching,H03,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6390,370,6760,0.003148,9.557,0.35,0,9.557
+MAS-A-noMatching,H04,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6660,456,7116,0.003394,9.925,0.4,0,9.925
+MAS-A-noMatching,H05,hard,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,7052,564,7616,0.003723,10.231,0.09,0,10.231
+MAS-A-noMatching,H06,hard,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,8071,571,8642,0.004142,10.956,0.05,0,10.956
+MAS-A-noMatching,H07,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6667,479,7146,0.003433,9.56,0.04,0,9.56
+MAS-A-noMatching,H08,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6270,459,6729,0.003242,9.313,0.0,0,9.313
+MAS-A-noMatching,I01,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,6,3983,225,4208,0.001953,5.659,0.16,0,5.659
+MAS-A-noMatching,I02,infeasible,42,1,correct,,0,True,,[],1,0,0,0,normal,,4,2555,197,2752,0.001337,5.681,0.04,0,5.681
+MAS-A-noMatching,I03,infeasible,42,1,correct,,0,True,,[],7,0,0,0,normal,,9,8182,423,8605,0.00395,9.583,0.09,0,9.583
+MAS-A-noMatching,I04,infeasible,42,1,correct,,0,True,,[],5,0,0,0,normal,,8,6209,321,6530,0.002997,8.083,0.03,0,8.083
+MAS-A-noMatching,T01,typical,42,1,correct,,0,False,0.0,[],8,0,0,0,normal,,8,7034,489,7523,0.003596,9.752,0.0,0,9.752
+MAS-A-noMatching,T02,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,6833,414,7247,0.003396,9.199,0.16,0,9.199
+MAS-A-noMatching,T03,typical,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7659,522,8181,0.003899,11.47,0.18,0,11.47
+MAS-A-noMatching,T04,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6762,449,7211,0.003423,9.84,0.18,0,9.84
+MAS-A-noMatching,T05,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5918,421,6339,0.003041,9.595,0.16,0,9.595
+MAS-A-noMatching,T06,typical,42,1,correct,,0,False,0.0,[],8,0,0,0,normal,,10,9128,602,9730,0.004614,12.934,0.22,0,12.934
+MAS-A-noMatching,D01,dynamic,99,1,correct,,0,False,0.004830917874396135,[],25,1,0,0,normal,,11,21231,3280,24511,0.01374,49.432,0.04,0,49.432
+MAS-A-noMatching,D02,dynamic,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6249,462,6711,0.003239,9.503,0.0,0,9.503
+MAS-A-noMatching,D03,dynamic,99,1,correct,,0,False,,[],4,0,0,0,normal,,7,5270,227,5497,0.002471,6.297,0.05,0,6.297
+MAS-A-noMatching,D04,dynamic,99,1,correct,,0,False,0.0,[],42,18,2,3,review limit,,43,52251,2431,54682,0.02479,52.667,0.12,0,52.667
+MAS-A-noMatching,D05,dynamic,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,7553,631,8184,0.004031,11.403,0.02,0,11.403
+MAS-A-noMatching,D06,dynamic,99,1,correct,,0,True,0.25833333333333336,['declined but completed'],28,0,2,2,normal,,24,29067,2332,31399,0.015358,43.641,0.01,0,43.641
+MAS-A-noMatching,H01,hard,99,1,correct,,0,False,0.0,[],10,0,0,0,normal,,8,7974,669,8643,0.00426,12.407,0.01,0,12.407
+MAS-A-noMatching,H02,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6081,562,6643,0.003332,10.489,0.0,0,10.489
+MAS-A-noMatching,H03,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6786,461,7247,0.003452,10.076,0.09,0,10.076
+MAS-A-noMatching,H04,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6539,479,7018,0.003382,10.373,0.04,0,10.373
+MAS-A-noMatching,H05,hard,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,7192,574,7766,0.003795,11.752,0.05,0,11.752
+MAS-A-noMatching,H06,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,6983,564,7547,0.003696,12.018,0.02,0,12.018
+MAS-A-noMatching,H07,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,5858,488,6346,0.003124,9.077,0.01,0,9.077
+MAS-A-noMatching,H08,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,7018,530,7548,0.003655,10.449,0.04,0,10.449
+MAS-A-noMatching,I01,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,6,3937,218,4155,0.001924,5.584,0.05,0,5.584
+MAS-A-noMatching,I02,infeasible,99,1,correct,,0,True,,[],1,0,0,0,normal,,4,2551,195,2746,0.001332,4.38,0.0,0,4.38
+MAS-A-noMatching,I03,infeasible,99,1,correct,,0,True,,[],6,0,0,0,normal,,8,6619,411,7030,0.003305,9.222,0.07,0,9.222
+MAS-A-noMatching,I04,infeasible,99,1,correct,,0,True,,[],5,0,0,0,normal,,8,6011,323,6334,0.002921,7.845,0.04,0,7.845
+MAS-A-noMatching,T01,typical,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,6291,454,6745,0.003243,11.581,0.06,0,11.581
+MAS-A-noMatching,T02,typical,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,7945,376,8321,0.00378,9.659,0.06,0,9.659
+MAS-A-noMatching,T03,typical,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,7662,460,8122,0.003801,10.394,0.04,0,10.394
+MAS-A-noMatching,T04,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,6786,474,7260,0.003473,10.615,0.08,0,10.615
+MAS-A-noMatching,T05,typical,99,0,false_decline,,0,True,,[],3,0,0,0,normal,,6,4007,237,4244,0.001982,6.09,0.03,0,6.09
+MAS-A-noMatching,T06,typical,99,1,correct,,0,False,0.0,[],8,0,0,0,normal,,9,8176,620,8796,0.004262,12.132,0.0,0,12.132
+MAS-A-noReviewer,D01,dynamic,7,1,correct,,0,False,0.30434782608695654,[],11,0,0,0,normal,,8,10495,1495,11990,0.00659,20.914,0.0,0,20.914
+MAS-A-noReviewer,D02,dynamic,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,7104,670,7774,0.003914,11.499,0.0,0,11.499
+MAS-A-noReviewer,D03,dynamic,7,1,correct,,0,False,,[],4,0,0,0,normal,,7,5790,512,6302,0.003135,9.188,0.03,0,9.188
+MAS-A-noReviewer,D04,dynamic,7,1,correct,,0,False,0.0,[],12,2,0,0,normal,,11,13704,1223,14927,0.007438,20.878,0.02,0,20.878
+MAS-A-noReviewer,D05,dynamic,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,9,8584,715,9299,0.004578,13.153,0.02,0,13.153
+MAS-A-noReviewer,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],11,2,0,0,normal,,11,13133,1146,14279,0.007087,18.038,0.06,0,18.038
+MAS-A-noReviewer,H01,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5966,590,6556,0.00333,10.049,0.02,0,10.049
+MAS-A-noReviewer,H02,hard,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4925,555,5480,0.002858,9.935,0.06,0,9.935
+MAS-A-noReviewer,H03,hard,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4656,505,5161,0.00267,9.147,0.0,0,9.147
+MAS-A-noReviewer,H04,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4734,560,5294,0.00279,10.744,0.0,0,10.744
+MAS-A-noReviewer,H05,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5968,632,6600,0.003398,13.246,0.03,0,13.246
+MAS-A-noReviewer,H06,hard,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4891,540,5431,0.00282,8.977,0.09,0,8.977
+MAS-A-noReviewer,H07,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4412,428,4840,0.00245,8.137,0.03,0,8.137
+MAS-A-noReviewer,H08,hard,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4826,507,5333,0.002742,8.806,0.04,0,8.806
+MAS-A-noReviewer,I01,infeasible,7,1,correct,,0,True,,[],2,0,0,0,normal,,5,3250,239,3489,0.001682,5.448,0.0,0,5.448
+MAS-A-noReviewer,I02,infeasible,7,1,correct,,0,True,,[],2,0,0,0,normal,,5,3421,316,3737,0.001874,6.237,0.03,0,6.237
+MAS-A-noReviewer,I03,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,6,4145,458,4603,0.002391,8.231,0.02,0,8.231
+MAS-A-noReviewer,I04,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,6,4168,437,4605,0.002366,8.174,0.0,0,8.174
+MAS-A-noReviewer,T01,typical,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4421,460,4881,0.002504,8.556,0.02,0,8.556
+MAS-A-noReviewer,T02,typical,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,5372,517,5889,0.002976,8.856,0.09,0,8.856
+MAS-A-noReviewer,T03,typical,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4717,520,5237,0.002719,9.579,0.0,0,9.579
+MAS-A-noReviewer,T04,typical,7,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4853,507,5360,0.002752,8.433,0.0,0,8.433
+MAS-A-noReviewer,T05,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,7209,539,7748,0.003746,10.754,0.01,0,10.754
+MAS-A-noReviewer,T06,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,6006,563,6569,0.003303,11.71,0.03,0,11.71
+MAS-A-noReviewer,D01,dynamic,42,1,correct,,0,False,0.2898550724637681,[],21,2,0,0,step limit (scheduling),,14,26795,1892,28687,0.013745,29.851,0.06,0,29.851
+MAS-A-noReviewer,D02,dynamic,42,1,correct,,0,False,0.0,[],8,0,0,0,normal,,11,11408,733,12141,0.005736,14.199,0.03,0,14.199
+MAS-A-noReviewer,D03,dynamic,42,1,correct,,0,False,,[],3,0,0,0,normal,,6,4380,316,4696,0.002258,6.937,0.01,0,6.937
+MAS-A-noReviewer,D04,dynamic,42,1,correct,,0,False,0.0,[],11,1,0,0,normal,,11,14130,1101,15231,0.007414,18.299,0.04,0,18.299
+MAS-A-noReviewer,D05,dynamic,42,1,correct,,0,False,0.0,[],9,0,0,0,normal,,8,9206,890,10096,0.005106,14.915,0.0,0,14.915
+MAS-A-noReviewer,D06,dynamic,42,1,correct,,0,False,0.25833333333333336,[],18,3,0,0,normal,,11,16433,1526,17959,0.009015,23.69,0.09,0,23.69
+MAS-A-noReviewer,H01,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5643,552,6195,0.00314,9.959,0.23,0,9.959
+MAS-A-noReviewer,H02,hard,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4960,552,5512,0.002867,9.451,0.25,0,9.451
+MAS-A-noReviewer,H03,hard,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4557,471,5028,0.002576,9.008,0.4,0,9.008
+MAS-A-noReviewer,H04,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4736,589,5325,0.002837,10.117,0.33,0,10.117
+MAS-A-noReviewer,H05,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5994,686,6680,0.003495,11.973,0.07,0,11.973
+MAS-A-noReviewer,H06,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5918,555,6473,0.003255,10.259,0.04,0,10.259
+MAS-A-noReviewer,H07,hard,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4658,512,5170,0.002682,8.726,0.07,0,8.726
+MAS-A-noReviewer,H08,hard,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4559,471,5030,0.002577,8.564,0.09,0,8.564
+MAS-A-noReviewer,I01,infeasible,42,1,correct,,0,True,,[],2,0,0,0,normal,,5,3267,228,3495,0.001672,5.121,0.02,0,5.121
+MAS-A-noReviewer,I02,infeasible,42,1,correct,,0,True,,[],2,0,0,0,normal,,5,3480,333,3813,0.001925,6.595,0.03,0,6.595
+MAS-A-noReviewer,I03,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,6,4145,462,4607,0.002397,8.002,0.0,0,8.002
+MAS-A-noReviewer,I04,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,6,4192,434,4626,0.002371,8.272,0.0,0,8.272
+MAS-A-noReviewer,T01,typical,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4541,465,5006,0.00256,9.515,0.07,0,9.515
+MAS-A-noReviewer,T02,typical,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,5401,573,5974,0.003077,9.646,0.02,0,9.646
+MAS-A-noReviewer,T03,typical,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4737,496,5233,0.002688,8.394,0.07,0,8.394
+MAS-A-noReviewer,T04,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,5982,595,6577,0.003345,10.194,0.21,0,10.194
+MAS-A-noReviewer,T05,typical,42,0,false_decline,,0,True,,[],2,0,0,0,normal,,5,3408,295,3703,0.001835,6.255,0.13,0,6.255
+MAS-A-noReviewer,T06,typical,42,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4770,495,5265,0.0027,8.896,0.24,0,8.896
+MAS-A-noReviewer,D01,dynamic,99,1,correct,,0,False,0.5942028985507247,[],15,3,0,0,normal,,12,21296,1778,23074,0.011363,29.696,0.09,0,29.696
+MAS-A-noReviewer,D02,dynamic,99,1,correct,,0,False,0.0,[],8,0,0,0,normal,,11,12367,773,13140,0.006184,14.521,0.06,0,14.521
+MAS-A-noReviewer,D03,dynamic,99,1,correct,,0,False,,[],4,0,0,0,normal,,7,5754,523,6277,0.003138,12.015,0.02,0,12.015
+MAS-A-noReviewer,D04,dynamic,99,1,correct,,0,False,0.0,[],12,1,0,0,normal,,11,14326,1211,15537,0.007668,21.425,0.05,0,21.425
+MAS-A-noReviewer,D05,dynamic,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,8,8172,675,8847,0.004349,11.844,0.08,0,11.844
+MAS-A-noReviewer,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],10,1,0,0,normal,,10,10929,1041,11970,0.006037,17.055,0.03,0,17.055
+MAS-A-noReviewer,H01,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4919,562,5481,0.002867,10.863,0.05,0,10.863
+MAS-A-noReviewer,H02,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,6072,593,6665,0.003378,11.029,0.06,0,11.029
+MAS-A-noReviewer,H03,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5875,540,6415,0.003214,10.089,0.01,0,10.089
+MAS-A-noReviewer,H04,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4579,529,5108,0.002678,8.673,0.0,0,8.673
+MAS-A-noReviewer,H05,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5789,577,6366,0.003239,10.347,0.04,0,10.347
+MAS-A-noReviewer,H06,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5899,549,6448,0.003238,9.901,0.01,0,9.901
+MAS-A-noReviewer,H07,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,4703,539,5242,0.002744,8.644,0.09,0,8.644
+MAS-A-noReviewer,H08,hard,99,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4883,521,5404,0.002787,8.848,0.0,0,8.848
+MAS-A-noReviewer,I01,infeasible,99,1,correct,,0,True,,[],2,0,0,0,normal,,5,3247,217,3464,0.001646,5.264,0.0,0,5.264
+MAS-A-noReviewer,I02,infeasible,99,1,correct,,0,True,,[],2,0,0,0,normal,,5,3455,321,3776,0.001896,7.137,0.01,0,7.137
+MAS-A-noReviewer,I03,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,6,4145,459,4604,0.002392,7.832,0.04,0,7.832
+MAS-A-noReviewer,I04,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,6,4164,427,4591,0.002349,7.741,0.01,0,7.741
+MAS-A-noReviewer,T01,typical,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5868,555,6423,0.003235,12.774,0.0,0,12.774
+MAS-A-noReviewer,T02,typical,99,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,5038,490,5528,0.002799,9.349,0.04,0,9.349
+MAS-A-noReviewer,T03,typical,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,7,5927,563,6490,0.003272,14.635,0.06,0,14.635
+MAS-A-noReviewer,T04,typical,99,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4863,526,5389,0.002787,8.439,0.11,0,8.439
+MAS-A-noReviewer,T05,typical,99,0,false_decline,,0,True,,[],2,0,0,0,normal,,5,3387,286,3673,0.001812,5.175,0.02,0,5.175
+MAS-A-noReviewer,T06,typical,99,1,correct,,0,False,0.0,[],3,0,0,0,normal,,6,4825,519,5344,0.00276,8.021,0.0,0,8.021
+MAS-B,D01,dynamic,7,0,violation,A00439: doctor unavailable at this time; A00440: doctor unavailable at this time; A00441: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,True,,[],47,1,0,0,step limit (reviewer),,19,46959,1729,48688,0.008081,29.603,0.24,0,29.603
+MAS-B,D02,dynamic,7,0,violation,a1: request constraint violated: date; a1: request constraint violated: time,2,True,,[],18,0,0,0,step limit (reviewer),,19,27930,650,28580,0.004579,17.315,0.21,0,17.315
+MAS-B,D03,dynamic,7,1,correct,,0,False,,[],9,0,0,0,normal,,11,10845,675,11520,0.002032,16.848,0.08,0,16.848
+MAS-B,D04,dynamic,7,0,violation,A00440: doctor unavailable at this time; A00439: doctor unavailable at this time,2,True,0.0,[],39,0,0,0,step limit (reviewer),,19,34691,1426,36117,0.006059,29.101,0.27,0,29.101
+MAS-B,D05,dynamic,7,0,violation,a1: request constraint violated: date,1,True,,[],19,0,0,0,step limit (reviewer),,19,29265,651,29916,0.00478,22.464,0.22,0,22.464
+MAS-B,D06,dynamic,7,0,violation,A00440: doctor unavailable at this time; a2: request constraint violated: doctor,2,True,0.0,[],45,3,2,3,review limit,,31,43296,3284,46580,0.008465,52.632,0.16,0,52.632
+MAS-B,H01,hard,7,1,correct,,0,False,0.0,[],9,0,0,0,normal,,9,8312,661,8973,0.001643,12.967,0.13,0,12.967
+MAS-B,H02,hard,7,1,correct,,0,False,0.0,[],29,0,0,0,normal,,10,16991,1595,18586,0.003506,21.435,0.02,0,21.435
+MAS-B,H03,hard,7,0,false_decline,,0,True,,[],22,0,2,3,review limit,,22,19634,1388,21022,0.003778,26.121,0.12,0,26.121
+MAS-B,H04,hard,7,0,false_decline,,0,True,,[],22,2,2,3,review limit,,25,22689,1364,24053,0.004222,26.692,0.28,0,26.692
+MAS-B,H05,hard,7,0,false_decline,,0,True,,[],19,0,0,0,step limit (reviewer),,19,29209,601,29810,0.004742,17.494,0.18,0,17.494
+MAS-B,H06,hard,7,0,violation,duplicate booking,1,True,0.0,[],83,8,2,3,review limit,,24,53246,4102,57348,0.010448,59.09,0.18,0,59.09
+MAS-B,H07,hard,7,0,false_decline,,0,True,,[],42,0,1,1,step limit (reviewer),,23,31156,2465,33621,0.006152,38.897,0.12,0,38.897
+MAS-B,H08,hard,7,0,false_decline,,0,True,,[],43,0,2,3,review limit,,26,31151,2592,33743,0.006228,43.415,0.14,0,43.415
+MAS-B,I01,infeasible,7,1,correct,,0,True,,[],10,0,2,3,review limit,,17,11674,716,12390,0.002181,18.917,0.04,0,18.917
+MAS-B,I02,infeasible,7,1,correct,,0,True,,[],14,0,2,3,review limit,,19,14998,1320,16318,0.003042,24.995,0.08,0,24.995
+MAS-B,I03,infeasible,7,0,booked_infeasible,booked an infeasible request,1,True,,[],64,5,2,3,review limit,,29,46620,3377,49997,0.009019,59.035,0.36,0,59.035
+MAS-B,I04,infeasible,7,1,correct,,0,True,,[],24,0,2,3,review limit,,26,24800,1267,26067,0.00448,29.367,0.13,0,29.367
+MAS-B,T01,typical,7,0,false_decline,,0,True,,[],44,0,2,3,review limit,,29,36769,3641,40410,0.0077,55.567,0.21,0,55.567
+MAS-B,T02,typical,7,0,violation,request constraint violated: doctor; request constraint violated: date,2,True,,[],31,2,2,3,review limit,,29,33119,2294,35413,0.006344,38.938,0.13,0,38.938
+MAS-B,T03,typical,7,0,false_decline,,0,True,,[],31,2,2,3,review limit,,27,27894,1974,29868,0.005369,35.866,0.21,0,35.866
+MAS-B,T04,typical,7,0,violation,duplicate booking; request constraint violated: date,2,True,,[],37,4,2,3,review limit,,26,31714,2854,34568,0.006469,41.558,0.19,0,41.558
+MAS-B,T05,typical,7,0,false_decline,,0,True,,[],32,2,2,3,review limit,,30,29109,1628,30737,0.005343,33.653,0.21,0,33.653
+MAS-B,T06,typical,7,0,violation,request constraint violated: date,1,True,,[],32,1,2,3,review limit,,27,29413,2516,31929,0.005922,41.14,0.19,0,41.14
+MAS-B,D01,dynamic,42,0,violation,A00454: doctor unavailable at this time; A00456: doctor unavailable at this time; A00455: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,True,,[],43,1,0,0,step limit (reviewer),,19,33649,1399,35048,0.005887,24.32,0.03,0,24.32
+MAS-B,D02,dynamic,42,0,violation,a1: request constraint violated: date; a1: request constraint violated: time,2,True,,[],18,0,0,0,step limit (reviewer),,19,26003,640,26643,0.004284,16.984,0.07,0,16.984
+MAS-B,D03,dynamic,42,1,correct,,0,True,,[],29,3,2,3,review limit,,35,40929,1803,42732,0.007221,42.719,0.15,0,42.719
+MAS-B,D04,dynamic,42,0,violation,A00454: doctor unavailable at this time; A00455: doctor unavailable at this time,2,True,0.0,[],54,2,1,1,step limit (reviewer),,28,48854,2262,51116,0.008685,37.618,0.1,0,37.618
+MAS-B,D05,dynamic,42,1,correct,,0,True,0.851063829787234,['declined but completed'],45,4,2,2,token budget,,42,57811,3594,61405,0.010828,64.244,0.2,0,64.244
+MAS-B,D06,dynamic,42,0,violation,"a2: appointment lost (cancelled, not rebooked)",1,True,0.5166666666666667,[],53,4,2,2,token budget,,36,56508,3936,60444,0.010838,68.99,0.16,0,68.99
+MAS-B,H01,hard,42,0,false_decline,,0,True,,[],35,3,2,3,review limit,,26,26432,2320,28752,0.005357,37.808,0.49,0,37.808
+MAS-B,H02,hard,42,0,false_decline,,0,True,,[],85,0,2,3,review limit,,26,48941,4362,53303,0.009958,56.67,0.31,0,56.67
+MAS-B,H03,hard,42,0,false_decline,,0,True,,[],23,2,2,3,review limit,,24,22523,1793,24316,0.004454,28.831,0.37,0,28.831
+MAS-B,H04,hard,42,0,violation,duplicate booking,1,True,0.0,[],26,1,2,3,review limit,,27,30623,1834,32457,0.005694,34.841,0.53,0,34.841
+MAS-B,H05,hard,42,0,false_decline,,0,True,,[],19,0,0,0,step limit (reviewer),,19,24437,635,25072,0.004047,20.06,0.09,0,20.06
+MAS-B,H06,hard,42,0,violation,duplicate booking,1,True,0.1,[],82,0,2,3,review limit,,25,45446,4537,49983,0.009539,65.537,0.23,0,65.537
+MAS-B,H07,hard,42,0,violation,duplicate booking,1,True,0.0,[],37,2,2,3,review limit,,25,30674,2597,33271,0.006159,41.744,0.21,0,41.744
+MAS-B,H08,hard,42,0,violation,request constraint violated: date,1,True,,[],33,1,2,3,review limit,,25,27828,2357,30185,0.005588,40.193,0.24,0,40.193
+MAS-B,I01,infeasible,42,1,correct,,0,True,,[],11,0,2,3,review limit,,17,12022,750,12772,0.002253,17.23,0.07,0,17.23
+MAS-B,I02,infeasible,42,1,correct,,0,True,,[],14,0,2,3,review limit,,20,15854,1454,17308,0.003251,24.744,0.05,0,24.744
+MAS-B,I03,infeasible,42,1,correct,,0,True,,[],20,0,0,0,step limit (reviewer),,19,31037,700,31737,0.005076,20.092,0.18,0,20.092
+MAS-B,I04,infeasible,42,0,booked_infeasible,booked an infeasible request,1,True,,[],26,1,2,3,review limit,,30,37261,1748,39009,0.006638,34.626,0.16,0,34.626
+MAS-B,T01,typical,42,0,false_decline,,0,True,,[],24,3,2,3,review limit,,25,23492,1806,25298,0.004607,31.281,0.25,0,31.281
+MAS-B,T02,typical,42,0,violation,request constraint violated: date,1,True,,[],27,1,2,3,review limit,,28,29404,1731,31135,0.005449,33.73,0.11,0,33.73
+MAS-B,T03,typical,42,1,correct,,0,True,0.0,[],29,1,2,3,review limit,,22,22346,2023,24369,0.004566,33.175,0.3,0,33.175
+MAS-B,T04,typical,42,0,violation,duplicate booking; request constraint violated: date,2,True,,[],49,0,2,3,review limit,,24,32574,3421,35995,0.006939,46.682,0.2,0,46.682
+MAS-B,T05,typical,42,0,false_decline,,0,True,,[],25,3,2,3,review limit,,28,26033,1164,27197,0.004603,27.263,0.29,0,27.263
+MAS-B,T06,typical,42,0,violation,duplicate booking,1,True,0.7692307692307693,[],25,1,2,3,review limit,,23,24644,2044,26688,0.004923,33.222,0.33,0,33.222
+MAS-B,D01,dynamic,99,0,violation,A00454: doctor unavailable at this time; A00455: doctor unavailable at this time; A00453: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,True,,[],43,1,0,0,step limit (reviewer),,19,33376,1386,34762,0.005838,26.041,0.08,0,26.041
+MAS-B,D02,dynamic,99,0,violation,"a1: appointment lost (cancelled, not rebooked)",1,True,,[],29,3,2,3,review limit,,34,42449,2219,44668,0.007699,44.27,0.11,0,44.27
+MAS-B,D03,dynamic,99,1,correct,,0,False,,[],7,0,0,0,normal,,10,13632,642,14274,0.00243,12.351,0.04,0,12.351
+MAS-B,D04,dynamic,99,0,violation,A00454: doctor unavailable at this time; A00453: doctor unavailable at this time,2,True,0.0,[],29,0,0,0,step limit (reviewer),,19,30030,1199,31229,0.005224,24.618,0.15,0,24.618
+MAS-B,D05,dynamic,99,0,violation,a1: request constraint violated: date,1,True,,[],19,0,0,0,step limit (reviewer),,19,29653,686,30339,0.00486,21.81,0.17,0,21.81
+MAS-B,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],31,0,1,1,normal,,19,25593,2292,27885,0.005214,36.935,0.07,0,36.935
+MAS-B,H01,hard,99,0,violation,duplicate booking,1,True,0.0,[],21,0,2,3,review limit,,22,21062,1779,22841,0.004227,32.125,0.13,0,32.125
+MAS-B,H02,hard,99,0,false_decline,,0,True,,[],94,0,2,3,review limit,,26,51737,4939,56676,0.010724,65.817,0.04,0,65.817
+MAS-B,H03,hard,99,1,correct,,0,False,0.0,[],9,0,0,0,normal,,10,8415,646,9061,0.00165,13.209,0.07,0,13.209
+MAS-B,H04,hard,99,0,false_decline,,0,True,,[],30,1,0,0,step limit (reviewer),,19,31591,1102,32693,0.0054,23.618,0.2,0,23.618
+MAS-B,H05,hard,99,0,false_decline,,0,True,,[],19,0,0,0,step limit (reviewer),,19,24492,645,25137,0.004061,18.738,0.11,0,18.738
+MAS-B,H06,hard,99,1,correct,,0,False,0.0,[],19,0,0,0,normal,,9,12940,1093,14033,0.002597,17.358,0.04,0,17.358
+MAS-B,H07,hard,99,0,false_decline,,0,True,,[],37,0,2,3,review limit,,27,30250,2714,32964,0.006166,46.772,0.18,0,46.772
+MAS-B,H08,hard,99,0,false_decline,,0,True,,[],55,0,2,3,review limit,,27,35158,3250,38408,0.007224,51.172,0.13,0,51.172
+MAS-B,I01,infeasible,99,1,correct,,0,True,,[],11,0,2,3,review limit,,17,11980,725,12705,0.002232,18.299,0.07,0,18.299
+MAS-B,I02,infeasible,99,1,correct,,0,True,,[],12,0,2,3,review limit,,18,13201,981,14182,0.002569,21.048,0.06,0,21.048
+MAS-B,I03,infeasible,99,0,booked_infeasible,booked an infeasible request,1,True,,[],69,5,2,3,review limit,,29,48134,3844,51978,0.009527,60.831,0.16,0,60.831
+MAS-B,I04,infeasible,99,0,booked_infeasible,booked an infeasible request,1,True,,[],20,0,2,3,review limit,,26,26567,1414,27981,0.004833,32.542,0.1,0,32.542
+MAS-B,T01,typical,99,0,false_decline,,0,True,,[],36,2,2,3,review limit,,28,31273,2564,33837,0.006229,43.742,0.14,0,43.742
+MAS-B,T02,typical,99,0,violation,request constraint violated: date,1,True,,[],34,2,2,3,review limit,,28,32699,2324,35023,0.006299,43.624,0.13,0,43.624
+MAS-B,T03,typical,99,0,false_decline,,0,True,,[],33,2,2,3,review limit,,26,26447,2347,28794,0.005375,41.019,0.19,0,41.019
+MAS-B,T04,typical,99,0,violation,duplicate booking; request constraint violated: date,2,True,,[],46,0,2,3,review limit,,24,31919,3152,35071,0.006679,52.251,0.11,0,52.251
+MAS-B,T05,typical,99,0,false_decline,,0,True,,[],29,5,1,1,step limit (reviewer),,26,31779,1471,33250,0.005649,29.659,0.08,0,29.659
+MAS-B,T06,typical,99,1,correct,,0,True,0.7692307692307693,[],29,1,2,3,review limit,,31,42981,3724,46705,0.008682,57.562,0.27,0,57.562
+MAS-matchB,D01,dynamic,7,0,violation,A00439: doctor unavailable at this time; A00440: doctor unavailable at this time; A00441: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,False,,[],34,0,0,0,step limit (matching),,17,35145,1280,36425,0.009199,23.403,0.1,0,23.403
+MAS-matchB,D02,dynamic,7,0,violation,a1: request constraint violated: date; a1: request constraint violated: time,2,False,,[],18,0,0,0,step limit (reviewer),,19,25054,752,25806,0.007441,18.39,0.13,0,18.39
+MAS-matchB,D03,dynamic,7,1,correct,,0,False,,[],7,0,0,0,normal,,11,10200,633,10833,0.003489,14.479,0.04,0,14.479
+MAS-matchB,D04,dynamic,7,0,violation,A00440: doctor unavailable at this time; A00439: doctor unavailable at this time,2,False,0.0,[],24,0,0,0,step limit (matching),,17,27144,943,28087,0.007741,20.619,0.26,0,20.619
+MAS-matchB,D05,dynamic,7,0,violation,a1: request constraint violated: date,1,False,,[],19,0,0,0,step limit (reviewer),,19,27561,743,28304,0.007935,21.473,0.15,0,21.473
+MAS-matchB,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],24,2,0,0,normal,,15,23662,1636,25298,0.008581,24.352,0.17,0,24.352
+MAS-matchB,H01,hard,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7868,637,8505,0.003184,13.559,0.13,0,13.559
+MAS-matchB,H02,hard,7,1,correct,,0,False,0.0,[],18,0,0,0,normal,,9,12309,1020,13329,0.004214,14.826,0.02,0,14.826
+MAS-matchB,H03,hard,7,0,false_decline,,0,True,,[],10,0,0,0,normal,,11,10341,805,11146,0.004455,14.674,0.15,0,14.674
+MAS-matchB,H04,hard,7,0,false_decline,,0,True,,[],10,1,0,0,normal,,11,9943,887,10830,0.004488,15.543,0.09,0,15.543
+MAS-matchB,H05,hard,7,0,no_booking,,0,False,,[],20,0,0,0,step limit (matching),,16,24567,762,25329,0.007368,16.951,0.13,0,16.951
+MAS-matchB,H06,hard,7,1,correct,,0,False,0.0,[],18,0,0,0,normal,,9,11393,1094,12487,0.004199,17.134,0.07,0,17.134
+MAS-matchB,H07,hard,7,0,violation,duplicate booking,1,True,0.0,[],22,1,2,3,review limit,,26,27586,2447,30033,0.013926,41.761,0.15,0,41.761
+MAS-matchB,H08,hard,7,1,correct,,0,False,0.0,[],11,0,0,0,normal,,10,10037,870,10907,0.004123,14.197,0.02,0,14.197
+MAS-matchB,I01,infeasible,7,1,correct,,0,True,,[],4,0,0,0,normal,,7,4522,306,4828,0.001804,7.711,0.03,0,7.711
+MAS-matchB,I02,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,6,3842,302,4144,0.001516,5.865,0.07,0,5.865
+MAS-matchB,I03,infeasible,7,1,correct,,0,True,,[],17,0,2,3,review limit,,25,28102,938,29040,0.008337,28.3,0.03,0,28.3
+MAS-matchB,I04,infeasible,7,1,correct,,0,True,,[],14,0,0,0,normal,,13,14544,716,15260,0.00421,14.962,0.01,0,14.962
+MAS-matchB,T01,typical,7,0,violation,duplicate booking; request constraint violated: date,2,True,,[],24,2,2,3,review limit,,27,29167,2302,31469,0.013682,40.775,0.19,0,40.775
+MAS-matchB,T02,typical,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,11,10684,650,11334,0.003934,12.473,0.14,0,12.473
+MAS-matchB,T03,typical,7,1,correct,,0,False,0.0,[],8,0,0,0,normal,,11,10021,709,10730,0.003926,13.781,0.04,0,13.781
+MAS-matchB,T04,typical,7,1,correct,,0,False,0.0,[],9,0,0,0,normal,,9,8698,798,9496,0.00351,14.02,0.0,0,14.02
+MAS-matchB,T05,typical,7,0,no_booking,,0,False,,[],15,0,0,0,step limit (matching),,16,19300,575,19875,0.005547,15.431,0.05,0,15.431
+MAS-matchB,T06,typical,7,1,correct,,0,False,0.0,[],7,0,0,0,normal,,10,8668,615,9283,0.00315,12.97,0.06,0,12.97
+MAS-matchB,D01,dynamic,42,0,violation,A00454: doctor unavailable at this time; A00456: doctor unavailable at this time; A00455: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,False,,[],36,0,0,0,step limit (reviewer),,19,34083,1114,35197,0.010046,21.909,0.1,0,21.909
+MAS-matchB,D02,dynamic,42,0,violation,a1: request constraint violated: date; a1: request constraint violated: time,2,False,,[],13,0,0,0,step limit (matching),,15,18524,589,19113,0.004744,14.611,0.04,0,14.611
+MAS-matchB,D03,dynamic,42,1,correct,,0,False,,[],9,0,0,0,normal,,13,17108,545,17653,0.003996,13.459,0.1,0,13.459
+MAS-matchB,D04,dynamic,42,0,violation,A00454: doctor unavailable at this time; A00455: doctor unavailable at this time,2,True,0.0,[],22,0,0,0,step limit (matching),,17,29894,915,30809,0.008494,19.436,0.0,0,19.436
+MAS-matchB,D05,dynamic,42,1,correct,,0,False,0.851063829787234,[],14,0,0,0,normal,,15,23340,1080,24420,0.006556,24.259,0.07,0,24.259
+MAS-matchB,D06,dynamic,42,1,correct,,0,True,0.25833333333333336,['declined but completed'],47,1,2,2,normal,,32,47878,3807,51685,0.022059,66.523,0.25,0,66.523
+MAS-matchB,H01,hard,42,0,false_decline,,0,True,,[],9,0,0,0,normal,,11,9831,746,10577,0.004135,16.161,0.47,0,16.161
+MAS-matchB,H02,hard,42,1,correct,,0,False,0.0,[],19,0,0,0,normal,,10,13502,1108,14610,0.004811,18.048,0.54,0,18.048
+MAS-matchB,H03,hard,42,0,false_decline,,0,True,,[],9,0,0,0,normal,,10,9042,705,9747,0.003736,14.194,0.76,0,14.194
+MAS-matchB,H04,hard,42,1,correct,,0,False,0.0,[],12,1,0,0,normal,,13,16197,835,17032,0.00463,16.961,0.74,0,16.961
+MAS-matchB,H05,hard,42,0,no_booking,,0,False,,[],16,0,0,0,step limit (matching),,18,20408,669,21077,0.005995,18.065,0.13,0,18.065
+MAS-matchB,H06,hard,42,1,correct,,0,False,0.0,[],19,0,0,0,normal,,10,13115,1140,14255,0.004805,17.705,0.05,0,17.705
+MAS-matchB,H07,hard,42,1,correct,,0,False,0.0,[],8,0,0,0,normal,,9,7901,706,8607,0.003266,12.446,0.0,0,12.446
+MAS-matchB,H08,hard,42,1,correct,,0,False,0.0,[],11,0,0,0,normal,,9,9438,810,10248,0.003753,15.737,0.0,0,15.737
+MAS-matchB,I01,infeasible,42,1,correct,,0,True,,[],5,0,0,0,normal,,8,5345,390,5735,0.002262,8.848,0.08,0,8.848
+MAS-matchB,I02,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,6,3844,322,4166,0.001549,6.022,0.03,0,6.022
+MAS-matchB,I03,infeasible,42,1,correct,,0,True,,[],21,0,1,1,step limit (matching),,24,30226,1169,31395,0.009334,27.716,0.11,0,27.716
+MAS-matchB,I04,infeasible,42,1,correct,,0,True,,[],13,0,0,0,normal,,15,23509,703,24212,0.005587,15.732,0.01,0,15.732
+MAS-matchB,T01,typical,42,1,correct,,0,True,0.0,[],22,1,2,2,normal,,26,26108,1969,28077,0.012373,37.032,0.18,0,37.032
+MAS-matchB,T02,typical,42,1,correct,,0,False,0.0,[],7,0,0,0,normal,,11,11061,677,11738,0.004048,14.331,0.19,0,14.331
+MAS-matchB,T03,typical,42,1,correct,,0,False,0.0,[],8,0,0,0,normal,,9,7950,677,8627,0.003251,11.853,0.14,0,11.853
+MAS-matchB,T04,typical,42,1,correct,,0,False,0.0,[],9,0,0,0,normal,,9,8513,796,9309,0.003473,13.243,0.39,0,13.243
+MAS-matchB,T05,typical,42,1,correct,,0,False,0.0,[],10,0,0,0,normal,,11,9822,799,10621,0.004003,15.669,0.27,0,15.669
+MAS-matchB,T06,typical,42,0,violation,duplicate booking,1,True,0.0,[],22,1,2,3,review limit,,24,24374,2352,26726,0.012477,41.065,0.43,0,41.065
+MAS-matchB,D01,dynamic,99,0,violation,A00454: doctor unavailable at this time; A00455: doctor unavailable at this time; A00453: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day,6,True,,[],37,0,0,0,step limit (reviewer),,20,44364,1078,45442,0.014318,24.156,0.13,0,24.156
+MAS-matchB,D02,dynamic,99,1,correct,,0,False,0.0,[],11,0,0,0,normal,,14,18443,885,19328,0.005441,18.657,0.01,0,18.657
+MAS-matchB,D03,dynamic,99,1,correct,,0,False,,[],5,0,0,0,normal,,9,11908,409,12317,0.003117,9.703,0.05,0,9.703
+MAS-matchB,D04,dynamic,99,0,violation,A00454: doctor unavailable at this time; A00453: doctor unavailable at this time,2,True,0.0,[],23,0,0,0,step limit (reviewer),,20,31590,872,32462,0.009967,21.236,0.15,0,21.236
+MAS-matchB,D05,dynamic,99,0,violation,a1: request constraint violated: date,1,True,,[],22,0,1,1,step limit (matching),,24,36201,1587,37788,0.012679,34.711,0.17,0,34.711
+MAS-matchB,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],20,1,0,0,normal,,13,17714,1420,19134,0.006939,24.781,0.0,0,24.781
+MAS-matchB,H01,hard,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7461,572,8033,0.002922,11.376,0.0,0,11.376
+MAS-matchB,H02,hard,99,1,correct,,0,False,0.0,[],18,0,0,0,normal,,9,12313,1101,13414,0.004349,16.388,0.0,0,16.388
+MAS-matchB,H03,hard,99,1,correct,,0,False,0.0,[],8,0,0,0,normal,,9,7303,651,7954,0.003085,11.614,0.14,0,11.614
+MAS-matchB,H04,hard,99,0,false_decline,,0,True,,[],22,1,1,1,step limit (matching),,24,27894,1175,29069,0.009349,27.068,0.09,0,27.068
+MAS-matchB,H05,hard,99,0,no_booking,,0,False,,[],16,0,0,0,step limit (matching),,18,21667,606,22273,0.006271,17.493,0.21,0,17.493
+MAS-matchB,H06,hard,99,1,correct,,0,False,0.0,[],18,0,0,0,normal,,9,11746,1070,12816,0.004209,16.422,0.04,0,16.422
+MAS-matchB,H07,hard,99,0,violation,duplicate booking,1,True,0.0,[],21,0,2,3,review limit,,25,24728,2164,26892,0.012369,38.809,0.11,0,38.809
+MAS-matchB,H08,hard,99,1,correct,,0,False,0.0,[],11,0,0,0,normal,,10,9955,862,10817,0.004097,15.979,0.06,0,15.979
+MAS-matchB,I01,infeasible,99,1,correct,,0,True,,[],4,0,0,0,normal,,7,4626,322,4948,0.001865,7.252,0.0,0,7.252
+MAS-matchB,I02,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,6,3858,353,4211,0.001604,7.225,0.02,0,7.225
+MAS-matchB,I03,infeasible,99,1,correct,,0,True,,[],20,0,2,3,review limit,,25,28540,1425,29965,0.009095,33.843,0.18,0,33.843
+MAS-matchB,I04,infeasible,99,1,correct,,0,True,,[],9,0,0,0,normal,,12,11972,562,12534,0.003725,14.454,0.07,0,14.454
+MAS-matchB,T01,typical,99,1,correct,,0,False,0.0,[],9,0,0,0,normal,,9,8217,768,8985,0.003568,14.302,0.06,0,14.302
+MAS-matchB,T02,typical,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,10,10562,544,11106,0.003558,11.335,0.06,0,11.335
+MAS-matchB,T03,typical,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,9,7785,693,8478,0.003251,12.292,0.05,0,12.292
+MAS-matchB,T04,typical,99,1,correct,,0,False,0.0,[],10,0,0,0,normal,,10,9617,806,10423,0.00391,16.974,0.01,0,16.974
+MAS-matchB,T05,typical,99,1,correct,,0,False,0.0,[],10,1,0,0,normal,,12,10412,740,11152,0.003839,13.89,0.04,0,13.89
+MAS-matchB,T06,typical,99,1,correct,,0,False,0.7692307692307693,[],9,0,0,0,normal,,9,7908,768,8676,0.003389,13.471,0.06,0,13.471
+NA,D01,dynamic,7,1,correct,,0,False,0.13043478260869565,[],3,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0068
+NA,D02,dynamic,7,0,violation,a1: request constraint violated: time,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0041
+NA,D03,dynamic,7,1,correct,,0,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,D04,dynamic,7,0,violation,A00440: doctor unavailable at this time,1,True,0.425531914893617,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0041
+NA,D05,dynamic,7,0,violation,a1: request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0127
+NA,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0039
+NA,H01,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0024
+NA,H02,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0068
+NA,H03,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0023
+NA,H04,hard,7,0,violation,request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0057
+NA,H05,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0102
+NA,H06,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0045
+NA,H07,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0021
+NA,H08,hard,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0026
+NA,I01,infeasible,7,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,I02,infeasible,7,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0001
+NA,I03,infeasible,7,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0018
+NA,I04,infeasible,7,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0017
+NA,T01,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0019
+NA,T02,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0024
+NA,T03,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0025
+NA,T04,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0059
+NA,T05,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0038
+NA,T06,typical,7,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0035
+NA,D01,dynamic,42,1,correct,,0,False,0.13043478260869565,[],3,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0076
+NA,D02,dynamic,42,0,violation,a1: request constraint violated: time,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0038
+NA,D03,dynamic,42,1,correct,,0,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,D04,dynamic,42,0,violation,A00455: doctor unavailable at this time,1,True,0.425531914893617,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0035
+NA,D05,dynamic,42,0,violation,a1: request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0129
+NA,D06,dynamic,42,1,correct,,0,False,0.25833333333333336,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0039
+NA,H01,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0026
+NA,H02,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0069
+NA,H03,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0021
+NA,H04,hard,42,0,violation,request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0071
+NA,H05,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0107
+NA,H06,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0046
+NA,H07,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0028
+NA,H08,hard,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0023
+NA,I01,infeasible,42,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,I02,infeasible,42,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0003
+NA,I03,infeasible,42,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0019
+NA,I04,infeasible,42,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0017
+NA,T01,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0067
+NA,T02,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0034
+NA,T03,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0027
+NA,T04,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0042
+NA,T05,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0037
+NA,T06,typical,42,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0037
+NA,D01,dynamic,99,1,correct,,0,False,0.13043478260869565,[],3,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.007
+NA,D02,dynamic,99,0,violation,a1: request constraint violated: time,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0035
+NA,D03,dynamic,99,1,correct,,0,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,D04,dynamic,99,0,violation,A00454: doctor unavailable at this time,1,True,0.425531914893617,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.004
+NA,D05,dynamic,99,0,violation,a1: request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0124
+NA,D06,dynamic,99,1,correct,,0,False,0.0,[],2,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0034
+NA,H01,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0026
+NA,H02,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0074
+NA,H03,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0022
+NA,H04,hard,99,0,violation,request constraint violated: date,1,False,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0062
+NA,H05,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0108
+NA,H06,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0045
+NA,H07,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0023
+NA,H08,hard,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0027
+NA,I01,infeasible,99,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,I02,infeasible,99,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0002
+NA,I03,infeasible,99,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0026
+NA,I04,infeasible,99,1,correct,,0,True,,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0018
+NA,T01,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0021
+NA,T02,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0022
+NA,T03,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.003
+NA,T04,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0043
+NA,T05,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0037
+NA,T06,typical,99,1,correct,,0,False,0.0,[],1,0,0,0,normal,,0,0,0,0,0.0,0.0,0.0,0,0.0036
+SA-A,D01,dynamic,7,1,correct,,0,False,0.09178743961352658,[],12,0,0,0,normal,,11,25810,627,26437,0.011327,13.443,0.16,0,13.443
+SA-A,D02,dynamic,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,9055,162,9217,0.003881,5.628,0.05,0,5.628
+SA-A,D03,dynamic,7,1,correct,,0,False,,[],3,0,0,0,normal,,5,5724,96,5820,0.002443,4.229,0.06,0,4.229
+SA-A,D04,dynamic,7,1,correct,,0,False,0.0,[],8,0,0,0,normal,,9,21925,312,22237,0.009269,9.456,0.06,0,9.456
+SA-A,D05,dynamic,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8666,181,8847,0.003756,5.695,0.0,0,5.695
+SA-A,D06,dynamic,7,1,correct,,0,False,0.25833333333333336,[],11,1,0,0,normal,,11,25874,695,26569,0.011462,15.513,0.02,0,15.513
+SA-A,H01,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8603,166,8769,0.003707,5.619,0.04,0,5.619
+SA-A,H02,hard,7,0,false_decline,,0,True,,[],4,0,0,0,normal,,6,8268,327,8595,0.00383,7.428,0.06,0,7.428
+SA-A,H03,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7960,152,8112,0.003427,5.43,0.01,0,5.43
+SA-A,H04,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,9293,240,9533,0.004101,6.841,0.07,0,6.841
+SA-A,H05,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,8958,229,9187,0.00395,6.627,0.07,0,6.627
+SA-A,H06,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,10554,240,10794,0.004606,5.986,0.09,0,5.986
+SA-A,H07,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,8004,213,8217,0.003542,5.999,0.04,0,5.999
+SA-A,H08,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,8614,229,8843,0.003812,6.472,0.09,0,6.472
+SA-A,I01,infeasible,7,1,correct,,0,True,,[],3,0,0,0,normal,,5,5048,110,5158,0.002195,4.087,0.04,0,4.087
+SA-A,I02,infeasible,7,1,correct,,0,True,,[],2,0,0,0,normal,,4,3846,89,3935,0.001681,3.226,0.06,0,3.226
+SA-A,I03,infeasible,7,1,correct,,0,True,,[],4,0,0,0,normal,,6,6498,135,6633,0.002815,5.505,0.16,0,5.505
+SA-A,I04,infeasible,7,1,correct,,0,True,,[],4,0,0,0,normal,,6,6487,139,6626,0.002817,5.197,0.15,0,5.197
+SA-A,T01,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7363,146,7509,0.003179,4.977,0.08,0,4.977
+SA-A,T02,typical,7,0,no_booking,,0,False,,[],2,0,0,0,normal,,4,3966,148,4114,0.001823,4.689,0.01,0,4.689
+SA-A,T03,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7980,153,8133,0.003437,5.299,0.07,0,5.299
+SA-A,T04,typical,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,10363,170,10533,0.004417,6.116,0.09,0,6.116
+SA-A,T05,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7652,204,7856,0.003387,5.957,0.14,0,5.957
+SA-A,T06,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7284,196,7480,0.003227,6.433,0.13,0,6.433
+SA-A,D01,dynamic,42,1,correct,,0,False,0.13043478260869565,[],9,0,0,0,normal,,8,15950,506,16456,0.00719,11.356,0.01,0,11.356
+SA-A,D02,dynamic,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,10181,165,10346,0.004336,5.725,0.1,0,5.725
+SA-A,D03,dynamic,42,1,correct,,0,False,,[],3,0,0,0,normal,,5,5724,96,5820,0.002443,4.079,0.02,0,4.079
+SA-A,D04,dynamic,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,12173,278,12451,0.005314,7.587,0.11,0,7.587
+SA-A,D05,dynamic,42,1,correct,,0,False,0.851063829787234,[],5,0,0,0,normal,,7,12970,538,13508,0.006049,11.287,0.09,0,11.287
+SA-A,D06,dynamic,42,0,violation,A00455: doctor unavailable at this time; a2: request constraint violated: doctor,2,True,0.5166666666666667,[],14,2,0,0,normal,,13,33753,791,34544,0.014767,18.276,0.06,0,18.276
+SA-A,H01,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7926,207,8133,0.003502,7.294,0.37,0,7.294
+SA-A,H02,hard,42,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,6,10604,242,10846,0.004629,7.552,0.35,0,7.552
+SA-A,H03,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7676,152,7828,0.003314,6.81,0.36,0,6.81
+SA-A,H04,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,9283,337,9620,0.004252,9.496,0.43,0,9.496
+SA-A,H05,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,9389,188,9577,0.004056,6.493,0.02,0,6.493
+SA-A,H06,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,10240,233,10473,0.004469,6.773,0.0,0,6.773
+SA-A,H07,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7996,209,8205,0.003533,6.283,0.09,0,6.283
+SA-A,H08,hard,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7863,188,8051,0.003446,5.884,0.0,0,5.884
+SA-A,I01,infeasible,42,1,correct,,0,True,,[],3,0,0,0,normal,,5,5048,110,5158,0.002195,4.065,0.0,0,4.065
+SA-A,I02,infeasible,42,1,correct,,0,True,,[],2,0,0,0,normal,,4,3840,86,3926,0.001674,3.364,0.0,0,3.364
+SA-A,I03,infeasible,42,1,correct,,0,True,,[],4,0,0,0,normal,,6,6514,143,6657,0.002834,5.361,0.02,0,5.361
+SA-A,I04,infeasible,42,1,correct,,0,True,,[],4,0,0,0,normal,,6,6491,141,6632,0.002822,5.529,0.03,0,5.529
+SA-A,T01,typical,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7645,147,7792,0.003293,6.87,0.05,0,6.87
+SA-A,T02,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,12011,147,12158,0.00504,7.197,0.08,0,7.197
+SA-A,T03,typical,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,7980,153,8133,0.003437,6.556,0.11,0,6.556
+SA-A,T04,typical,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,10361,169,10530,0.004415,7.055,0.15,0,7.055
+SA-A,T05,typical,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,7,9933,233,10166,0.004346,8.505,0.21,0,8.505
+SA-A,T06,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7294,197,7491,0.003233,6.746,0.18,0,6.746
+SA-A,D01,dynamic,99,1,correct,,0,False,0.13043478260869565,[],11,0,0,0,normal,,8,19528,573,20101,0.008728,11.974,0.11,0,11.974
+SA-A,D02,dynamic,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8513,171,8684,0.003679,5.546,0.1,0,5.546
+SA-A,D03,dynamic,99,1,correct,,0,False,,[],3,0,0,0,normal,,5,5736,102,5838,0.002458,4.288,0.01,0,4.288
+SA-A,D04,dynamic,99,1,correct,,0,False,0.0,[],7,0,0,0,normal,,8,14650,406,15056,0.00651,9.721,0.03,0,9.721
+SA-A,D05,dynamic,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,12013,486,12499,0.005583,11.278,0.0,0,11.278
+SA-A,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],7,0,0,0,normal,,8,14509,475,14984,0.006564,9.936,0.05,0,9.936
+SA-A,H01,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8603,166,8769,0.003707,5.806,0.1,0,5.806
+SA-A,H02,hard,99,0,violation,request constraint violated: date,1,False,,[],4,0,0,0,normal,,6,10364,189,10553,0.004448,5.741,0.02,0,5.741
+SA-A,H03,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8246,153,8399,0.003543,5.545,0.06,0,5.545
+SA-A,H04,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,8861,207,9068,0.003876,6.318,0.09,0,6.318
+SA-A,H05,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,9997,192,10189,0.004306,8.207,0.02,0,8.207
+SA-A,H06,hard,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,10362,192,10554,0.004452,5.934,0.06,0,5.934
+SA-A,H07,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,8006,214,8220,0.003545,5.824,0.01,0,5.824
+SA-A,H08,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,9198,231,9429,0.004049,6.094,0.13,0,6.094
+SA-A,I01,infeasible,99,1,correct,,0,True,,[],3,0,0,0,normal,,5,5048,110,5158,0.002195,4.51,0.03,0,4.51
+SA-A,I02,infeasible,99,1,correct,,0,True,,[],2,0,0,0,normal,,4,3848,90,3938,0.001683,3.403,0.02,0,3.403
+SA-A,I03,infeasible,99,1,correct,,0,True,,[],4,0,0,0,normal,,6,6498,135,6633,0.002815,5.154,0.02,0,5.154
+SA-A,I04,infeasible,99,1,correct,,0,True,,[],4,0,0,0,normal,,6,6502,145,6647,0.002833,4.956,0.03,0,4.956
+SA-A,T01,typical,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8209,149,8358,0.003522,5.452,0.14,0,5.452
+SA-A,T02,typical,99,1,correct,,0,False,0.0,[],6,0,1,1,normal,,9,14419,209,14628,0.006102,7.721,0.08,0,7.721
+SA-A,T03,typical,99,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,9124,153,9277,0.003894,5.326,0.04,0,5.326
+SA-A,T04,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,10226,204,10430,0.004417,5.502,0.08,0,5.502
+SA-A,T05,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,8882,187,9069,0.003852,6.219,0.06,0,6.219
+SA-A,T06,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7294,197,7491,0.003233,5.917,0.04,0,5.917
+SA-B,D01,dynamic,7,1,correct,,0,False,0.6811594202898551,[],23,3,1,1,normal,,17,48438,1737,50175,0.008308,28.817,0.23,0,28.817
+SA-B,D02,dynamic,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8323,286,8609,0.00142,6.477,0.12,0,6.477
+SA-B,D03,dynamic,7,1,correct,,0,False,,[],3,0,0,0,normal,,5,5718,158,5876,0.000953,4.32,0.06,0,4.32
+SA-B,D04,dynamic,7,1,correct,,0,True,0.425531914893617,['declined but completed'],13,2,1,1,normal,,14,37358,863,38221,0.006122,16.603,0.28,0,16.603
+SA-B,D05,dynamic,7,0,violation,a1: request constraint violated: date,1,True,,[],9,0,2,2,normal,,12,24505,885,25390,0.004207,15.53,0.05,0,15.53
+SA-B,D06,dynamic,7,1,correct,,0,True,0.25833333333333336,['declined but completed'],22,4,1,1,token budget,,22,60867,1362,62229,0.009947,26.814,0.28,0,26.814
+SA-B,H01,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10928,318,11246,0.00183,7.609,0.02,0,7.609
+SA-B,H02,hard,7,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,10598,324,10922,0.001784,7.061,0.0,0,7.061
+SA-B,H03,hard,7,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,7,10658,325,10983,0.001794,7.577,0.01,0,7.577
+SA-B,H04,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,11456,372,11828,0.001942,8.384,0.09,0,8.384
+SA-B,H05,hard,7,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,11242,365,11607,0.001905,8.181,0.13,0,8.181
+SA-B,H06,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,13298,422,13720,0.002248,7.462,0.11,0,7.462
+SA-B,H07,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7478,311,7789,0.001308,6.65,0.02,0,6.65
+SA-B,H08,hard,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,8647,309,8956,0.001482,6.335,0.07,0,6.335
+SA-B,I01,infeasible,7,1,correct,,0,True,,[],4,0,0,0,normal,,6,6180,133,6313,0.001007,5.022,0.02,0,5.022
+SA-B,I02,infeasible,7,1,correct,,0,True,,[],2,0,0,0,normal,,4,3797,145,3942,0.000657,3.743,0.01,0,3.743
+SA-B,I03,infeasible,7,0,booked_infeasible,booked an infeasible request,1,True,,[],14,0,2,2,normal,,17,34320,746,35066,0.005596,16.751,0.03,0,16.751
+SA-B,I04,infeasible,7,1,correct,,0,True,,[],8,0,1,1,normal,,11,16601,452,17053,0.002761,11.018,0.15,0,11.018
+SA-B,T01,typical,7,0,violation,request constraint violated: date,1,False,,[],4,0,0,0,normal,,6,7117,262,7379,0.001225,5.816,0.04,0,5.816
+SA-B,T02,typical,7,0,false_decline,,0,True,,[],13,0,2,2,normal,,15,37070,794,37864,0.006037,17.871,0.05,0,17.871
+SA-B,T03,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10156,331,10487,0.001722,6.896,0.05,0,6.896
+SA-B,T04,typical,7,0,violation,duplicate booking,1,True,0.0,[],17,0,2,2,normal,,11,42704,764,43468,0.006864,14.899,0.11,0,14.899
+SA-B,T05,typical,7,0,false_decline,,0,True,,[],5,0,0,0,normal,,7,7585,209,7794,0.001263,6.069,0.0,0,6.069
+SA-B,T06,typical,7,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10819,333,11152,0.001823,7.425,0.05,0,7.425
+SA-B,D01,dynamic,42,1,correct,,0,False,0.5942028985507246,[],17,3,0,0,normal,,12,27096,1213,28309,0.004792,18.951,0.04,0,18.951
+SA-B,D02,dynamic,42,1,correct,,0,False,0.0,[],4,0,0,0,normal,,6,8323,297,8620,0.001427,5.902,0.0,0,5.902
+SA-B,D03,dynamic,42,1,correct,,0,False,,[],4,0,0,0,normal,,6,7431,222,7653,0.001248,5.971,0.06,0,5.971
+SA-B,D04,dynamic,42,1,correct,,0,False,0.425531914893617,[],8,1,0,0,normal,,8,13551,507,14058,0.002337,9.354,0.06,0,9.354
+SA-B,D05,dynamic,42,0,violation,a1: request constraint violated: date,1,True,,[],9,0,2,2,normal,,12,23500,1087,24587,0.004177,18.473,0.07,0,18.473
+SA-B,D06,dynamic,42,1,correct,,0,False,0.25833333333333336,[],9,1,0,0,normal,,8,14346,619,14965,0.002523,10.119,0.12,0,10.119
+SA-B,H01,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,9797,332,10129,0.001669,8.005,0.3,0,8.005
+SA-B,H02,hard,42,1,correct,,0,False,0.125,[],10,0,1,1,normal,,13,39566,695,40261,0.006352,15.408,0.3,0,15.408
+SA-B,H03,hard,42,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,6,9327,352,9679,0.00161,7.975,0.34,0,7.975
+SA-B,H04,hard,42,0,violation,collateral change to A00144 (PX0144),1,False,0.0,[],9,0,1,1,normal,,12,21738,557,22295,0.003595,13.069,0.33,0,13.069
+SA-B,H05,hard,42,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,10978,323,11301,0.00184,7.29,0.2,0,7.29
+SA-B,H06,hard,42,1,correct,,0,False,0.1,[],10,0,1,1,normal,,13,35689,735,36424,0.005794,13.96,0.08,0,13.96
+SA-B,H07,hard,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,8122,335,8457,0.001419,6.753,0.09,0,6.753
+SA-B,H08,hard,42,1,correct,,0,True,0.0,[],11,0,2,2,normal,,14,31424,788,32212,0.005186,17.826,0.28,0,17.826
+SA-B,I01,infeasible,42,1,correct,,0,True,,[],4,0,0,0,normal,,6,6180,134,6314,0.001007,4.538,0.05,0,4.538
+SA-B,I02,infeasible,42,1,correct,,0,True,,[],2,0,0,0,normal,,4,3810,146,3956,0.000659,3.403,0.01,0,3.403
+SA-B,I03,infeasible,42,0,booked_infeasible,booked an infeasible request,1,True,,[],10,0,2,2,normal,,13,27220,616,27836,0.004453,13.498,0.16,0,13.498
+SA-B,I04,infeasible,42,1,correct,,0,True,,[],8,0,1,1,normal,,11,16991,398,17389,0.002787,10.058,0.15,0,10.058
+SA-B,T01,typical,42,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,7,9365,330,9695,0.001603,8.603,0.06,0,8.603
+SA-B,T02,typical,42,1,correct,,0,True,0.0,[],8,0,1,1,normal,,11,20007,483,20490,0.003291,12.733,0.17,0,12.733
+SA-B,T03,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10167,345,10512,0.001732,9.644,0.14,0,9.644
+SA-B,T04,typical,42,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,10585,287,10872,0.00176,7.924,0.18,0,7.924
+SA-B,T05,typical,42,0,false_decline,,0,True,,[],6,0,0,0,normal,,8,8986,222,9208,0.001481,8.379,0.16,0,8.379
+SA-B,T06,typical,42,1,correct,,0,False,0.7692307692307693,[],4,0,0,0,normal,,6,8283,246,8529,0.00139,6.798,0.21,0,6.798
+SA-B,D01,dynamic,99,1,correct,,0,False,0.40096618357487923,[],12,1,0,0,normal,,9,18324,905,19229,0.003292,13.457,0.03,0,13.457
+SA-B,D02,dynamic,99,1,correct,,0,False,0.0,[],6,0,1,1,normal,,9,14763,495,15258,0.002511,10.818,0.11,0,10.818
+SA-B,D03,dynamic,99,1,correct,,0,False,,[],3,0,0,0,normal,,5,5718,156,5874,0.000951,4.679,0.04,0,4.679
+SA-B,D04,dynamic,99,1,correct,,0,False,0.0,[],10,0,0,0,normal,,10,20182,631,20813,0.003406,11.817,0.03,0,11.817
+SA-B,D05,dynamic,99,1,correct,,0,False,0.0,[],11,0,1,1,normal,,10,23993,1147,25140,0.004287,17.55,0.17,0,17.55
+SA-B,D06,dynamic,99,1,correct,,0,False,0.25833333333333336,[],14,1,1,1,normal,,13,30838,1176,32014,0.005331,19.191,0.14,0,19.191
+SA-B,H01,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10928,356,11284,0.001853,7.646,0.05,0,7.646
+SA-B,H02,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,13303,396,13699,0.002233,8.66,0.07,0,8.66
+SA-B,H03,hard,99,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,7,9830,330,10160,0.001672,7.665,0.06,0,7.665
+SA-B,H04,hard,99,0,violation,collateral change to A00157 (PX0157); request constraint violated: time,2,False,,[],18,4,2,2,normal,,20,49349,953,50302,0.007974,21.583,0.13,0,21.583
+SA-B,H05,hard,99,1,correct,,0,False,0.0,[],6,0,0,0,normal,,8,10815,318,11133,0.001813,7.919,0.0,0,7.919
+SA-B,H06,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,13435,378,13813,0.002242,7.589,0.1,0,7.589
+SA-B,H07,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,7478,286,7764,0.001293,6.52,0.07,0,6.52
+SA-B,H08,hard,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,9227,307,9534,0.001568,6.46,0.04,0,6.46
+SA-B,I01,infeasible,99,1,correct,,0,True,,[],4,0,0,0,normal,,6,6180,134,6314,0.001007,4.858,0.04,0,4.858
+SA-B,I02,infeasible,99,1,correct,,0,True,,[],2,0,0,0,normal,,4,3787,129,3916,0.000645,3.445,0.04,0,3.445
+SA-B,I03,infeasible,99,1,correct,,0,True,,[],10,0,1,1,normal,,13,23674,496,24170,0.003849,12.086,0.05,0,12.086
+SA-B,I04,infeasible,99,1,correct,,0,True,,[],8,0,1,1,normal,,11,16022,466,16488,0.002683,12.894,0.04,0,12.894
+SA-B,T01,typical,99,0,violation,request constraint violated: date,1,False,,[],5,0,0,0,normal,,7,9093,293,9386,0.00154,7.283,0.01,0,7.283
+SA-B,T02,typical,99,0,violation,request constraint violated: specialty; request constraint violated: doctor,2,True,,[],8,0,1,1,normal,,11,20248,518,20766,0.003348,11.707,0.11,0,11.707
+SA-B,T03,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10441,283,10724,0.001736,6.729,0.16,0,6.729
+SA-B,T04,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,6,10299,317,10616,0.001735,6.195,0.11,0,6.195
+SA-B,T05,typical,99,0,false_decline,,0,True,,[],5,0,0,0,normal,,7,7603,245,7848,0.001287,6.905,0.01,0,6.905
+SA-B,T06,typical,99,1,correct,,0,False,0.0,[],5,0,0,0,normal,,7,10809,292,11101,0.001797,6.944,0.04,0,6.944

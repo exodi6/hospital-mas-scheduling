@@ -1,0 +1,93 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "I02",
+  "tier": "infeasible",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 4,
+  "tokens_in": 5990,
+  "tokens_out": 89,
+  "tokens": 6079,
+  "cost_usd": 0.000635,
+  "llm_latency_s": 2.083,
+  "rate_limit_wait_s": 61.7,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 4,
+    "tokens": 6079
+   }
+  },
+  "latency_s": 2.084
+ },
+ "request": "P9302 - book me with a cardiologist this coming Sunday, it can only be Sunday.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9302 - book me with a cardiologist this coming Sunday, it can only be Sunday."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D01\", \"name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "The hospital is closed on Sundays and no appointments can be booked on Sunday, 2026-09-13."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I was unable to book the appointment because the hospital is closed on Sundays, and your request specified that it could only be on Sunday."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "The hospital is closed on Sundays and no appointments can be booked on Sunday, 2026-09-13."
+   },
+   "ok": true
+  }
+ ]
+}

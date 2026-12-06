@@ -1,0 +1,163 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "H01",
+  "tier": "hard",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 10928,
+  "tokens_out": 356,
+  "tokens": 11284,
+  "cost_usd": 0.001853,
+  "llm_latency_s": 7.646,
+  "rate_limit_wait_s": 0.05,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 11284
+   }
+  },
+  "latency_s": 7.662
+ },
+ "request": "P9101 here. I've been having heart palpitations and some chest tightness. I can only come on Wednesday after 1 pm.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9101 here. I've been having heart palpitations and some chest tightness. I can only come on Wednesday after 1 pm."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D01\", \"name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Cardiology",
+    "dates": [
+     "2026-09-16"
+    ],
+    "earliest_time": "13:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "patient_id": "P9101"
+   },
+   "result": "{\"n_matching_free_slots\": 6, \"slots\": [{\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 8}, {\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 8}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}, {\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 8}, {\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9101",
+    "doctor_id": "D11",
+    "date": "2026-09-16",
+    "start_time": "13:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9101\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"13:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked an appointment for you with Dr. Ahmed Zaki, a cardiologist, on Wednesday, September 16, 2026, at 1:00 PM. Your appointment ID is A00453."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9101"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9101\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"13:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D11",
+    "date": "2026-09-16"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}, \"max_daily_appointments\": 5, \"appointments\": [{\"appointment_id\": \"A00237\", \"patient_id\": \"PX0237\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00238\", \"patient_id\": \"PX0238\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00239\", \"patient_id\": \"PX0239\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"11:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00453\", \"patient_id\": \"P9101\", \"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"13:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "Upon reviewing the original request and the current appointments, I confirm the following:\n\n1. **Specialty**: The appointment is with a cardiologist, which matches the request for heart palpitations and chest tightness.\n2. **Doctor**: The appointment is with Dr. Ahmed Zaki, who is a cardiologist.\n3. **Day**: The appointment is scheduled for Wednesday, September 16, 2026, which is within the requested timeframe.\n4. **Time**: The appointment is set for 1:00 PM, which aligns with the request for a time after 1 PM.\n\nAll hard constraints have been satisfied, and there are no unrelated changes or issues. Therefore, everything is correct.\n\nAPPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Cardiology",
+    "dates": [
+     "2026-09-16"
+    ],
+    "earliest_time": "13:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "patient_id": "P9101"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9101",
+    "doctor_id": "D11",
+    "date": "2026-09-16",
+    "start_time": "13:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9101"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D11",
+    "date": "2026-09-16"
+   },
+   "ok": true
+  }
+ ]
+}

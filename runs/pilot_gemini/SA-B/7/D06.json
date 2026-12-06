@@ -1,0 +1,361 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "D06",
+  "tier": "dynamic",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.25833333333333336,
+  "notes": [],
+  "tool_calls": 14,
+  "tool_errors": 2,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 16,
+  "tokens_in": 51080,
+  "tokens_out": 747,
+  "tokens": 51827,
+  "cost_usd": 0.005407,
+  "llm_latency_s": 13.517,
+  "rate_limit_wait_s": 251.14,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 16,
+    "tokens": 51827
+   }
+  },
+  "latency_s": 81.465
+ },
+ "request": "Staff notice: Dr. Walid Hakim (ENT) is unavailable on Saturday 19 September. Rebook his Saturday patients with another ENT doctor on Friday or Saturday, morning slots only.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nStaff notice: Dr. Walid Hakim (ENT) is unavailable on Saturday 19 September. Rebook his Saturday patients with another ENT doctor on Friday or Saturday, morning slots only."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-19",
+    "doctor_id": "dr_walid_hakim"
+   },
+   "result": "{\"error\": \"unknown doctor\"}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ENT"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D18\", \"name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D18",
+    "date": "2026-09-19"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D18\", \"name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\"}, \"max_daily_appointments\": 8, \"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9216\", \"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\", \"warning\": \"doctor is UNAVAILABLE at this time - appointment must be moved\"}, {\"appointment_id\": \"A00440\", \"patient_id\": \"P9217\", \"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"11:00\", \"status\": \"booked\", \"warning\": \"doctor is UNAVAILABLE at this time - appointment must be moved\"}], \"unavailable_slots\": [\"2026-09-19 09:00\", \"2026-09-19 10:00\", \"2026-09-19 11:00\", \"2026-09-19 12:00\", \"2026-09-19 13:00\", \"2026-09-19 14:00\", \"2026-09-19 15:00\", \"2026-09-19 16:00\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "doctor_ids": [
+     "D08"
+    ],
+    "time_of_day": "morning"
+   },
+   "result": "{\"n_matching_free_slots\": 5, \"slots\": [{\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 6}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 6}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 6}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 5}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 5}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "start_time": "09:00",
+    "appointment_id": "A00439",
+    "date": "2026-09-18",
+    "doctor_id": "D08"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9216\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00440",
+    "start_time": "10:00",
+    "doctor_id": "D08",
+    "date": "2026-09-18"
+   },
+   "result": "{\"ok\": false, \"error\": \"doctor daily capacity reached\"}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "doctor_id": "D08",
+    "start_time": "09:00",
+    "appointment_id": "A00440",
+    "date": "2026-09-19"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00440\", \"patient_id\": \"P9217\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully rescheduled the appointments for Dr. Walid Hakim's patients due to his unavailability on Saturday, 19 September:\n\n*   **Appointment A00439** (Patient P9216) has been moved to **Friday, 18 September at 09:00** with Dr. Yousef Adel.\n*   **Appointment A00440** (Patient P9217) has been moved to **Saturday, 19 September at 09:00** with Dr. Yousef Adel."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-19",
+    "doctor_id": "D08"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, \"max_daily_appointments\": 4, \"appointments\": [{\"appointment_id\": \"A00171\", \"patient_id\": \"PX0171\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00172\", \"patient_id\": \"PX0172\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"14:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00173\", \"patient_id\": \"PX0173\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"15:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00440\", \"patient_id\": \"P9217\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-18",
+    "doctor_id": "D08"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, \"max_daily_appointments\": 4, \"appointments\": [{\"appointment_id\": \"A00168\", \"patient_id\": \"PX0168\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"14:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00169\", \"patient_id\": \"PX0169\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"15:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00170\", \"patient_id\": \"PX0170\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"16:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00439\", \"patient_id\": \"P9216\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"09:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D08"
+    ],
+    "specialty": "ENT",
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-18"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-18"
+    ],
+    "time_of_day": "morning"
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-19"
+    ],
+    "time_of_day": "morning"
+   },
+   "result": "{\"n_matching_free_slots\": 0, \"slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D08",
+    "date": "2026-09-18"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, \"max_daily_appointments\": 4, \"appointments\": [{\"appointment_id\": \"A00168\", \"patient_id\": \"PX0168\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"14:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00169\", \"patient_id\": \"PX0169\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"15:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00170\", \"patient_id\": \"PX0170\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"16:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00439\", \"patient_id\": \"P9216\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"09:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D08",
+    "date": "2026-09-19"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, \"max_daily_appointments\": 4, \"appointments\": [{\"appointment_id\": \"A00171\", \"patient_id\": \"PX0171\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00172\", \"patient_id\": \"PX0172\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"14:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00173\", \"patient_id\": \"PX0173\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"15:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00440\", \"patient_id\": \"P9217\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-19\", \"weekday\": \"Saturday\", \"start_time\": \"09:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-19",
+    "doctor_id": "dr_walid_hakim"
+   },
+   "ok": false
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ENT"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D18",
+    "date": "2026-09-19"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "doctor_ids": [
+     "D08"
+    ],
+    "time_of_day": "morning"
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "start_time": "09:00",
+    "appointment_id": "A00439",
+    "date": "2026-09-18",
+    "doctor_id": "D08"
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00440",
+    "start_time": "10:00",
+    "doctor_id": "D08",
+    "date": "2026-09-18"
+   },
+   "ok": false
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "doctor_id": "D08",
+    "start_time": "09:00",
+    "appointment_id": "A00440",
+    "date": "2026-09-19"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-19",
+    "doctor_id": "D08"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "date": "2026-09-18",
+    "doctor_id": "D08"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D08"
+    ],
+    "specialty": "ENT",
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-18"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-18"
+    ],
+    "time_of_day": "morning"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-19"
+    ],
+    "time_of_day": "morning"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D08",
+    "date": "2026-09-18"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D08",
+    "date": "2026-09-19"
+   },
+   "ok": true
+  }
+ ]
+}

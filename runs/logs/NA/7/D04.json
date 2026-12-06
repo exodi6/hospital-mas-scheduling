@@ -1,0 +1,60 @@
+{
+ "result": {
+  "condition": "NA",
+  "case": "D04",
+  "tier": "dynamic",
+  "seed": 7,
+  "success": 0,
+  "outcome": "violation",
+  "violations": [
+   "A00440: doctor unavailable at this time"
+  ],
+  "n_violations": 1,
+  "declined": true,
+  "regret": 0.425531914893617,
+  "notes": [],
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "llm_latency_s": 0.0,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {},
+  "latency_s": 0.0041
+ },
+ "request": "Staff notice: from now on Dr. Tariq Saleh (orthopedics) only works afternoons on Thursday. Move any of his Thursday morning appointments to the afternoon of the same day if possible, otherwise to the other orthopedic doctor on Thursday.",
+ "trace": [
+  {
+   "agent": "parser",
+   "type": "message",
+   "content": "{'patient': None, 'specialty': 'Orthopedics', 'doctors': None, 'not_doctors': [], 'dates': ['2026-09-17'], 'hours': [9, 10, 11], 'pref_doctor': 'D05', 'pref_date': None, 'pref_time': 'morning', 'decline': None, 'intent': 'staff'}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00439",
+    "doctor_id": "D15",
+    "date": "2026-09-17",
+    "start_time": "10:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "no valid slot for A00440"
+   },
+   "ok": true
+  }
+ ]
+}

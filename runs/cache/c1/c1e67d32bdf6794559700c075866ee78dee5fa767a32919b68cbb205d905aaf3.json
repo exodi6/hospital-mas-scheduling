@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I successfully moved your Tuesday morning cardiology appointment with Dr. Omar Haddad to Thursday, September 17, 2026, at 14:00."}, "latency_s": 0.886627400002908, "rate_limit_wait_s": 0.0, "usage": {"in": 1564, "out": 33}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_4bcd97ebca"}

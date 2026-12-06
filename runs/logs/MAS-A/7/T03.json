@@ -1,0 +1,207 @@
+{
+ "result": {
+  "condition": "MAS-A",
+  "case": "T03",
+  "tier": "typical",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 8,
+  "tokens_in": 6420,
+  "tokens_out": 634,
+  "tokens": 7054,
+  "cost_usd": 0.003582,
+  "llm_latency_s": 12.103,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {
+   "matching": {
+    "calls": 2,
+    "tokens": 1516
+   },
+   "timeslot": {
+    "calls": 2,
+    "tokens": 1884
+   },
+   "scheduling": {
+    "calls": 2,
+    "tokens": 1837
+   },
+   "reviewer": {
+    "calls": 2,
+    "tokens": 1817
+   }
+  },
+  "latency_s": 12.118
+ },
+ "request": "P9003: I'd like to see an eye doctor on Thursday afternoon.",
+ "trace": [
+  {
+   "agent": "matching",
+   "type": "input",
+   "content": "Request:\nP9003: I'd like to see an eye doctor on Thursday afternoon."
+  },
+  {
+   "agent": "matching",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ophthalmology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "matching",
+   "type": "message",
+   "content": "{\n  \"intent\": \"book\",\n  \"patient_id\": \"P9003\",\n  \"specialty\": \"Ophthalmology\",\n  \"candidate_doctor_ids\": [\"D09\", \"D19\"],\n  \"excluded_doctor_ids\": [],\n  \"allowed_dates\": [\"2026-09-17\"],\n  \"allowed_start_times\": [\"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\"],\n  \"preferences\": {\"doctor_id\": null, \"date\": \"2026-09-17\", \"time_of_day\": \"afternoon\"},\n  \"affected_appointments\": [],\n  \"notes\": \"Patient wants an ophthalmology appointment on Thursday afternoon.\",\n  \"decline_reason\": null\n}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "input",
+   "content": "Specification from the Patient Matching Agent:\n{\"intent\": \"book\", \"patient_id\": \"P9003\", \"specialty\": \"Ophthalmology\", \"candidate_doctor_ids\": [\"D09\", \"D19\"], \"excluded_doctor_ids\": [], \"allowed_dates\": [\"2026-09-17\"], \"allowed_start_times\": [\"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\"], \"preferences\": {\"doctor_id\": null, \"date\": \"2026-09-17\", \"time_of_day\": \"afternoon\"}, \"affected_appointments\": [], \"notes\": \"Patient wants an ophthalmology appointment on Thursday afternoon.\", \"decline_reason\": null}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Ophthalmology",
+    "doctor_ids": [
+     "D09",
+     "D19"
+    ],
+    "dates": [
+     "2026-09-17"
+    ],
+    "earliest_time": "12:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "patient_id": "P9003",
+    "preferred_date": "2026-09-17",
+    "preferred_time": "afternoon",
+    "limit": 5
+   },
+   "result": "{\"n_matching_free_slots\": 4, \"slots\": [{\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 60}, {\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 60}, {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 60}, {\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 60}]}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "message",
+   "content": "{\"tasks\": [{\"for\": \"new\", \"patient_id\": \"P9003\", \"candidates\": [{\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"12:00\"}, {\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"13:00\"}, {\"doctor_id\": \"D19\", \"date\": \"2026-09-17\", \"start_time\": \"14:00\"}, {\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"15:00\"}]}], \"notes\": \"Found 4 available afternoon slots on 2026-09-17 with doctors D09 and D19 for ophthalmology.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "input",
+   "content": "Specification from the Patient Matching Agent:\n{\"intent\": \"book\", \"patient_id\": \"P9003\", \"specialty\": \"Ophthalmology\", \"candidate_doctor_ids\": [\"D09\", \"D19\"], \"excluded_doctor_ids\": [], \"allowed_dates\": [\"2026-09-17\"], \"allowed_start_times\": [\"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\"], \"preferences\": {\"doctor_id\": null, \"date\": \"2026-09-17\", \"time_of_day\": \"afternoon\"}, \"affected_appointments\": [], \"notes\": \"Patient wants an ophthalmology appointment on Thursday afternoon.\", \"decline_reason\": null}\n\nCandidate slots from the Time-Slot Agent:\n{\"tasks\": [{\"for\": \"new\", \"patient_id\": \"P9003\", \"candidates\": [{\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"12:00\"}, {\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"13:00\"}, {\"doctor_id\": \"D19\", \"date\": \"2026-09-17\", \"start_time\": \"14:00\"}, {\"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"15:00\"}]}], \"notes\": \"Found 4 available afternoon slots on 2026-09-17 with doctors D09 and D19 for ophthalmology.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9003",
+    "doctor_id": "D09",
+    "date": "2026-09-17",
+    "start_time": "12:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "message",
+   "content": "I have booked a new ophthalmology appointment for patient P9003 on Thursday, 2026-09-17 at 12:00 with doctor D09. This slot matches the patient's preference for an afternoon appointment on the specified date."
+  },
+  {
+   "agent": "reviewer",
+   "type": "input",
+   "content": "ORIGINAL REQUEST:\nP9003: I'd like to see an eye doctor on Thursday afternoon.\n\nActions executed so far:\n- book_appointment({\"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"date\": \"2026-09-17\", \"start_time\": \"12:00\"}) -> {\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9003"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Ophthalmology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "message",
+   "content": "{\"verdict\":\"approve\",\"problems\":[],\"fix_instructions\":\"The appointment is correctly booked with an ophthalmology doctor (Dr. Rania Samir) on Thursday afternoon (2026-09-17 at 12:00), which matches the original request. No changes needed.\"}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ophthalmology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Ophthalmology",
+    "doctor_ids": [
+     "D09",
+     "D19"
+    ],
+    "dates": [
+     "2026-09-17"
+    ],
+    "earliest_time": "12:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "patient_id": "P9003",
+    "preferred_date": "2026-09-17",
+    "preferred_time": "afternoon",
+    "limit": 5
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9003",
+    "doctor_id": "D09",
+    "date": "2026-09-17",
+    "start_time": "12:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9003"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Ophthalmology"
+   },
+   "ok": true
+  }
+ ]
+}

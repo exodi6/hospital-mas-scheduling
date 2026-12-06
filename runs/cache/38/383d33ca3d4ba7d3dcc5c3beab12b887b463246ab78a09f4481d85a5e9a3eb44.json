@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have booked you an appointment with Dr. Ahmed Zaki, a cardiologist, on Wednesday, 2026-09-16 at 13:00 as you requested."}, "latency_s": 1.026176299994404, "rate_limit_wait_s": 0.0, "usage": {"in": 1628, "out": 37}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_2ec632413c"}

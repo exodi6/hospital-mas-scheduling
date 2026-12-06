@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have successfully canceled your dermatology appointment with Dr. Lina Farouk on Friday, September 18, 2026, at 10:00 AM."}, "latency_s": 0.9496943999984069, "rate_limit_wait_s": 0.0, "usage": {"in": 1157, "out": 33}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_49a7319814"}

@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have declined the appointment request for patient P9103 due to the lack of available slots before noon on September 15, 2026."}, "latency_s": 0.8611096000022371, "rate_limit_wait_s": 0.0, "usage": {"in": 1087, "out": 30}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_b4300b0f11"}

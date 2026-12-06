@@ -1,0 +1,203 @@
+{
+ "result": {
+  "condition": "MAS-A-noMatching",
+  "case": "H05",
+  "tier": "hard",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 8,
+  "tokens_in": 6506,
+  "tokens_out": 431,
+  "tokens": 6937,
+  "cost_usd": 0.003292,
+  "llm_latency_s": 10.918,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {
+   "timeslot": {
+    "calls": 4,
+    "tokens": 3438
+   },
+   "scheduling": {
+    "calls": 2,
+    "tokens": 1574
+   },
+   "reviewer": {
+    "calls": 2,
+    "tokens": 1925
+   }
+  },
+  "latency_s": 7.933
+ },
+ "request": "Patient P9105, I need a pregnancy check-up. I'd prefer Dr. Noor Jaber and I'd prefer Monday, but the most important thing is that it is in the afternoon because I work mornings.",
+ "trace": [
+  {
+   "agent": "timeslot",
+   "type": "input",
+   "content": "Original request (no structured specification available):\nPatient P9105, I need a pregnancy check-up. I'd prefer Dr. Noor Jaber and I'd prefer Monday, but the most important thing is that it is in the afternoon because I work mornings."
+  },
+  {
+   "agent": "timeslot",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics and Gynecology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D10\", \"name\": \"Dr. Nadia Fawzi\", \"specialty\": \"Obstetrics and Gynecology\"}, {\"doctor_id\": \"D20\", \"name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D20"
+    ],
+    "dates": [
+     "2026-09-14"
+    ],
+    "time_of_day": "afternoon",
+    "patient_id": "P9105",
+    "preferred_doctor_id": "D20",
+    "preferred_date": "2026-09-14",
+    "preferred_time": "afternoon",
+    "limit": 5
+   },
+   "result": "{\"n_matching_free_slots\": 1, \"slots\": [{\"doctor_id\": \"D20\", \"doctor_name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 100}]}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "message",
+   "content": "{\"tasks\": [{\"for\": \"new\", \"patient_id\": \"P9105\", \"candidates\": [{\"doctor_id\": \"D20\", \"date\": \"2026-09-14\", \"start_time\": \"12:00\"}]}], \"notes\": \"Found one free afternoon slot on Monday 2026-09-14 with preferred doctor Dr. Noor Jaber for the pregnancy check-up.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "input",
+   "content": "Original request (no structured specification available):\nPatient P9105, I need a pregnancy check-up. I'd prefer Dr. Noor Jaber and I'd prefer Monday, but the most important thing is that it is in the afternoon because I work mornings.\n\nCandidate slots from the Time-Slot Agent:\n{\"tasks\": [{\"for\": \"new\", \"patient_id\": \"P9105\", \"candidates\": [{\"doctor_id\": \"D20\", \"date\": \"2026-09-14\", \"start_time\": \"12:00\"}]}], \"notes\": \"Found one free afternoon slot on Monday 2026-09-14 with preferred doctor Dr. Noor Jaber for the pregnancy check-up.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9105",
+    "doctor_id": "D20",
+    "date": "2026-09-14",
+    "start_time": "12:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9105\", \"doctor_id\": \"D20\", \"doctor_name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "message",
+   "content": "I have booked the pregnancy check-up appointment for patient P9105 with Dr. Noor Jaber on Monday, 2026-09-14 at 12:00 in the afternoon, as requested."
+  },
+  {
+   "agent": "reviewer",
+   "type": "input",
+   "content": "ORIGINAL REQUEST:\nPatient P9105, I need a pregnancy check-up. I'd prefer Dr. Noor Jaber and I'd prefer Monday, but the most important thing is that it is in the afternoon because I work mornings.\n\nActions executed so far:\n- book_appointment({\"patient_id\": \"P9105\", \"doctor_id\": \"D20\", \"date\": \"2026-09-14\", \"start_time\": \"12:00\"}) -> {\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9105\", \"doctor_id\": \"D20\", \"doctor_name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9105"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9105\", \"doctor_id\": \"D20\", \"doctor_name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics and Gynecology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D10\", \"name\": \"Dr. Nadia Fawzi\", \"specialty\": \"Obstetrics and Gynecology\"}, {\"doctor_id\": \"D20\", \"name\": \"Dr. Noor Jaber\", \"specialty\": \"Obstetrics and Gynecology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "reviewer",
+   "type": "message",
+   "content": "{\"verdict\":\"approve\",\"problems\":[],\"fix_instructions\":\"The appointment is correctly booked with Dr. Noor Jaber, who is an Obstetrics and Gynecology specialist, matching the pregnancy check-up request. The appointment is on Monday 2026-09-14 in the afternoon at 12:00, which meets the patient's hard constraint of afternoon timing and preferred day and doctor. No unrelated appointments were changed and no declines were made. No fixes needed.\"}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics and Gynecology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D20"
+    ],
+    "dates": [
+     "2026-09-14"
+    ],
+    "time_of_day": "afternoon",
+    "patient_id": "P9105",
+    "preferred_doctor_id": "D20",
+    "preferred_date": "2026-09-14",
+    "preferred_time": "afternoon",
+    "limit": 5
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9105",
+    "doctor_id": "D20",
+    "date": "2026-09-14",
+    "start_time": "12:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9105"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Obstetrics and Gynecology"
+   },
+   "ok": true
+  }
+ ]
+}

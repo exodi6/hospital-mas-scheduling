@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have moved your ENT appointment to Thursday 2026-09-17 at 10:00, the same day as your eye appointment but at a different time."}, "latency_s": 1.0467241000005743, "rate_limit_wait_s": 0.0, "usage": {"in": 2035, "out": 35}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_69b31074fc"}

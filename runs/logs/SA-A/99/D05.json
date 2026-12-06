@@ -1,0 +1,177 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "D05",
+  "tier": "dynamic",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 12013,
+  "tokens_out": 486,
+  "tokens": 12499,
+  "cost_usd": 0.005583,
+  "llm_latency_s": 11.278,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 12499
+   }
+  },
+  "latency_s": 11.286
+ },
+ "request": "P9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00454\", \"patient_id\": \"P9215\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "Your ENT appointment is on Monday 2026-09-14 at 10:00, and your eye (Ophthalmology) appointment is on Thursday 2026-09-17 at 14:00. You want to move your ENT appointment to the same day as your eye appointment (Thursday 2026-09-17) but at a different time than 14:00. I will look for available ENT slots on Thursday 2026-09-17 excluding 14:00."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-17"
+    ],
+    "exclude_dates": [],
+    "earliest_time": "09:00",
+    "latest_start_time": "16:00"
+   },
+   "result": "{\"n_matching_free_slots\": 7, \"slots\": [{\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}, {\"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 7}, {\"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 7}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9215",
+    "doctor_id": "D08",
+    "date": "2026-09-17",
+    "start_time": "10:00",
+    "appointment_id": "A00453"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I found an available ENT slot on Thursday 2026-09-17 at 10:00 with Dr. Yousef Adel, which is not at the same time as your eye appointment at 14:00. I will move your ENT appointment to this slot."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00453",
+    "doctor_id": "D08",
+    "date": "2026-09-17",
+    "start_time": "10:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have moved your ENT appointment to Thursday 2026-09-17 at 10:00, the same day as your eye appointment but at a different time."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00454\", \"patient_id\": \"P9215\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "The original request was to move the ENT appointment from Monday to the same day as the eye appointment but not at the same time. The ENT appointment was originally on Monday 2026-09-14 at 10:00 and has been moved to Thursday 2026-09-17 at 10:00. The eye appointment is on Thursday 2026-09-17 at 14:00. Both appointments are on the same day but at different times, satisfying the hard constraints. No unrelated appointments were changed, and no decline was made. All conditions are met correctly.\n\nAPPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "ENT",
+    "dates": [
+     "2026-09-17"
+    ],
+    "exclude_dates": [],
+    "earliest_time": "09:00",
+    "latest_start_time": "16:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "patient_id": "P9215",
+    "doctor_id": "D08",
+    "date": "2026-09-17",
+    "start_time": "10:00",
+    "appointment_id": "A00453"
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00453",
+    "doctor_id": "D08",
+    "date": "2026-09-17",
+    "start_time": "10:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "ok": true
+  }
+ ]
+}

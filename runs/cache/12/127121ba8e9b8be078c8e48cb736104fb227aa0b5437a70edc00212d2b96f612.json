@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have successfully booked an ENT appointment for you with Dr. Walid Hakim on Friday, September 18, 2026, at 11:00 AM."}, "latency_s": 1.023237399997015, "rate_limit_wait_s": 0.026624400001310278, "usage": {"in": 1621, "out": 35}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_0dde35acda"}

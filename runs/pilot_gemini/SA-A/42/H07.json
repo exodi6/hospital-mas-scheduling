@@ -1,0 +1,183 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "H07",
+  "tier": "hard",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 8,
+  "tokens_in": 16139,
+  "tokens_out": 290,
+  "tokens": 16429,
+  "cost_usd": 0.00173,
+  "llm_latency_s": 4.988,
+  "rate_limit_wait_s": 123.21,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 8,
+    "tokens": 16429
+   }
+  },
+  "latency_s": 5.003
+ },
+ "request": "P9107: ophthalmology follow-up. Not with Dr. Rania Samir this time, I want a different doctor. Tuesday or Thursday, mornings only.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9107: ophthalmology follow-up. Not with Dr. Rania Samir this time, I want a different doctor. Tuesday or Thursday, mornings only."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ophthalmology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-15",
+     "2026-09-17"
+    ],
+    "doctor_ids": [
+     "D19"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 9}, {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 7}, {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "start_time": "09:00",
+    "date": "2026-09-15",
+    "patient_id": "P9107",
+    "doctor_id": "D19"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00454\", \"patient_id\": \"P9107\", \"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D19",
+    "patient_id": "P9107",
+    "date": "2026-09-15",
+    "start_time": "09:00"
+   },
+   "result": "{\"valid\": false, \"violations\": [\"slot already booked\", \"patient already has an appointment at this time\"], \"slot\": {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9107"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9107\", \"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked an ophthalmology follow-up appointment for patient P9107 with Dr. Amal Ibrahim on Tuesday, September 15, 2026, at 09:00 AM."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9107"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9107\", \"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ophthalmology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-15",
+     "2026-09-17"
+    ],
+    "doctor_ids": [
+     "D19"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "start_time": "09:00",
+    "date": "2026-09-15",
+    "patient_id": "P9107",
+    "doctor_id": "D19"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "doctor_id": "D19",
+    "patient_id": "P9107",
+    "date": "2026-09-15",
+    "start_time": "09:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9107"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9107"
+   },
+   "ok": true
+  }
+ ]
+}

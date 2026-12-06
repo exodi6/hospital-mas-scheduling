@@ -1,0 +1,159 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "T03",
+  "tier": "typical",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 10441,
+  "tokens_out": 283,
+  "tokens": 10724,
+  "cost_usd": 0.001736,
+  "llm_latency_s": 6.729,
+  "rate_limit_wait_s": 0.16,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 10724
+   }
+  },
+  "latency_s": 6.737
+ },
+ "request": "P9003: I'd like to see an eye doctor on Thursday afternoon.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9003: I'd like to see an eye doctor on Thursday afternoon."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Ophthalmology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Ophthalmology",
+    "dates": [
+     "2026-09-17"
+    ],
+    "time_of_day": "afternoon",
+    "limit": 5
+   },
+   "result": "{\"n_matching_free_slots\": 8, \"slots\": [{\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 7}, {\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 7}, {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 7}, {\"doctor_id\": \"D19\", \"doctor_name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 7}, {\"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 7}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9003",
+    "doctor_id": "D09",
+    "date": "2026-09-17",
+    "start_time": "12:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked an appointment for you with Dr. Rania Samir, an eye doctor, on Thursday, September 17, 2026, at 12:00 PM. Your appointment ID is A00453."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9003"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D09",
+    "date": "2026-09-17"
+   },
+   "result": "{\"doctor\": {\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, \"max_daily_appointments\": 8, \"appointments\": [{\"appointment_id\": \"A00201\", \"patient_id\": \"PX0201\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00202\", \"patient_id\": \"PX0202\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00453\", \"patient_id\": \"P9003\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"status\": \"booked\"}], \"unavailable_slots\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "Upon reviewing the original request and the current appointments, I found that the appointment was booked correctly according to the hard constraints:\n\n- Specialty: Ophthalmology\n- Doctor: Dr. Rania Samir\n- Day: Thursday, September 17, 2026\n- Time: 12:00 PM (afternoon)\n\nAll constraints were satisfied, and there were no unrelated changes or issues. \n\nTherefore, everything is correct.\n\nAPPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Ophthalmology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Ophthalmology",
+    "dates": [
+     "2026-09-17"
+    ],
+    "time_of_day": "afternoon",
+    "limit": 5
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9003",
+    "doctor_id": "D09",
+    "date": "2026-09-17",
+    "start_time": "12:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9003"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_doctor_appointments",
+   "args": {
+    "doctor_id": "D09",
+    "date": "2026-09-17"
+   },
+   "ok": true
+  }
+ ]
+}

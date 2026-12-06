@@ -1,0 +1,111 @@
+{
+ "result": {
+  "condition": "MAS-A-noReviewer",
+  "case": "I01",
+  "tier": "infeasible",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 5,
+  "tokens_in": 3267,
+  "tokens_out": 228,
+  "tokens": 3495,
+  "cost_usd": 0.001672,
+  "llm_latency_s": 5.121,
+  "rate_limit_wait_s": 0.02,
+  "provider_errors": 0,
+  "by_role": {
+   "matching": {
+    "calls": 2,
+    "tokens": 1420
+   },
+   "timeslot": {
+    "calls": 1,
+    "tokens": 641
+   },
+   "scheduling": {
+    "calls": 2,
+    "tokens": 1434
+   }
+  },
+  "latency_s": 0.077
+ },
+ "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
+ "trace": [
+  {
+   "agent": "matching",
+   "type": "input",
+   "content": "Request:\nP9301: I need a dentist appointment on Monday to fix a broken tooth."
+  },
+  {
+   "agent": "matching",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "matching",
+   "type": "message",
+   "content": "{\"intent\":\"decline\",\"patient_id\":\"P9301\",\"specialty\":\"dentistry\",\"candidate_doctor_ids\":[],\"excluded_doctor_ids\":[],\"allowed_dates\":[\"2026-09-14\"],\"allowed_start_times\":[\"09:00\",\"10:00\",\"11:00\",\"12:00\",\"13:00\",\"14:00\",\"15:00\",\"16:00\"],\"preferences\":null,\"affected_appointments\":[],\"notes\":\"Dentistry specialty is not offered at the hospital.\",\"decline_reason\":\"Specialty dentistry is not offered at the hospital.\"}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "input",
+   "content": "Specification from the Patient Matching Agent:\n{\"intent\": \"decline\", \"patient_id\": \"P9301\", \"specialty\": \"dentistry\", \"candidate_doctor_ids\": [], \"excluded_doctor_ids\": [], \"allowed_dates\": [\"2026-09-14\"], \"allowed_start_times\": [\"09:00\", \"10:00\", \"11:00\", \"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\"], \"preferences\": null, \"affected_appointments\": [], \"notes\": \"Dentistry specialty is not offered at the hospital.\", \"decline_reason\": \"Specialty dentistry is not offered at the hospital.\"}"
+  },
+  {
+   "agent": "timeslot",
+   "type": "message",
+   "content": "{\"tasks\": [], \"notes\": \"No appointments to schedule or reschedule since dentistry specialty is not offered at the hospital and no affected appointments were provided.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "input",
+   "content": "Specification from the Patient Matching Agent:\n{\"intent\": \"decline\", \"patient_id\": \"P9301\", \"specialty\": \"dentistry\", \"candidate_doctor_ids\": [], \"excluded_doctor_ids\": [], \"allowed_dates\": [\"2026-09-14\"], \"allowed_start_times\": [\"09:00\", \"10:00\", \"11:00\", \"12:00\", \"13:00\", \"14:00\", \"15:00\", \"16:00\"], \"preferences\": null, \"affected_appointments\": [], \"notes\": \"Dentistry specialty is not offered at the hospital.\", \"decline_reason\": \"Specialty dentistry is not offered at the hospital.\"}\n\nCandidate slots from the Time-Slot Agent:\n{\"tasks\": [], \"notes\": \"No appointments to schedule or reschedule since dentistry specialty is not offered at the hospital and no affected appointments were provided.\"}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "Specialty dentistry is not offered at the hospital."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "scheduling",
+   "type": "message",
+   "content": "The patient's request for a dentistry appointment was declined because the hospital does not offer the dentistry specialty. No appointments were scheduled or rescheduled as there were no candidate doctors or affected appointments provided."
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentistry"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "Specialty dentistry is not offered at the hospital."
+   },
+   "ok": true
+  }
+ ]
+}

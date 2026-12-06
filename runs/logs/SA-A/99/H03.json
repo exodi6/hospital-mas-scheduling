@@ -1,0 +1,139 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "H03",
+  "tier": "hard",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 6,
+  "tokens_in": 8246,
+  "tokens_out": 153,
+  "tokens": 8399,
+  "cost_usd": 0.003543,
+  "llm_latency_s": 5.545,
+  "rate_limit_wait_s": 0.06,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 6,
+    "tokens": 8399
+   }
+  },
+  "latency_s": 5.553
+ },
+ "request": "P9103: can I see a skin doctor the day after tomorrow? Before noon please.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9103: can I see a skin doctor the day after tomorrow? Before noon please."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dermatology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D02\", \"name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D12\", \"name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Dermatology",
+    "dates": [
+     "2026-09-15"
+    ],
+    "latest_start_time": "11:00"
+   },
+   "result": "{\"n_matching_free_slots\": 5, \"slots\": [{\"doctor_id\": \"D12\", \"doctor_name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"end_time\": \"10:00\", \"preference_score\": 9}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 9}, {\"doctor_id\": \"D12\", \"doctor_name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 9}, {\"doctor_id\": \"D02\", \"doctor_name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 9}, {\"doctor_id\": \"D12\", \"doctor_name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 9}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9103",
+    "doctor_id": "D12",
+    "date": "2026-09-15",
+    "start_time": "09:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9103\", \"doctor_id\": \"D12\", \"doctor_name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have booked an appointment for you with Dr. Dina Hamdi, a dermatologist, on Tuesday 2026-09-15 at 09:00 before noon as requested."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9103"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9103\", \"doctor_id\": \"D12\", \"doctor_name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"09:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dermatology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Dermatology",
+    "dates": [
+     "2026-09-15"
+    ],
+    "latest_start_time": "11:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9103",
+    "doctor_id": "D12",
+    "date": "2026-09-15",
+    "start_time": "09:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9103"
+   },
+   "ok": true
+  }
+ ]
+}

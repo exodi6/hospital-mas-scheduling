@@ -1,0 +1,71 @@
+{
+ "result": {
+  "condition": "NA",
+  "case": "D01",
+  "tier": "dynamic",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.13043478260869565,
+  "notes": [],
+  "tool_calls": 3,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 0,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "llm_latency_s": 0.0,
+  "rate_limit_wait_s": 0.0,
+  "provider_errors": 0,
+  "by_role": {},
+  "latency_s": 0.0076
+ },
+ "request": "Staff notice: Dr. Karim Nasser (neurology) called in sick for Wednesday 16 September. Please rebook all of his Wednesday patients, either with the other neurologist or with him on another day, keeping each patient as close to the original date and time of day as possible.",
+ "trace": [
+  {
+   "agent": "parser",
+   "type": "message",
+   "content": "{'patient': None, 'specialty': 'Neurology', 'doctors': ['D03'], 'not_doctors': [], 'dates': ['2026-09-16'], 'hours': [9, 10, 11, 12, 13, 14, 15, 16], 'pref_doctor': None, 'pref_date': None, 'pref_time': None, 'decline': None, 'intent': 'staff'}"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00454",
+    "doctor_id": "D13",
+    "date": "2026-09-16",
+    "start_time": "09:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00455",
+    "doctor_id": "D13",
+    "date": "2026-09-16",
+    "start_time": "10:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00456",
+    "doctor_id": "D13",
+    "date": "2026-09-16",
+    "start_time": "14:00"
+   },
+   "ok": true
+  }
+ ]
+}

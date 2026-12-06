@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I declined the request because the hospital is closed on Sundays, and no appointments can be booked on that day."}, "latency_s": 0.7191533000004711, "rate_limit_wait_s": 0.0, "usage": {"in": 896, "out": 23}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_7de3c68cb2"}

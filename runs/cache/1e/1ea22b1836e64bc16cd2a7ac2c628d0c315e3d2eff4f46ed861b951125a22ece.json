@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have declined the appointment request for patient P9302 due to the hospital being closed on Sundays, as specified in the request."}, "latency_s": 0.8709486000007018, "rate_limit_wait_s": 0.0, "usage": {"in": 883, "out": 27}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_043c404284"}

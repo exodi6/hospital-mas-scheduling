@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have successfully booked an appointment for you with Dr. Hassan Badr, an Orthopedic specialist, on Friday, September 18, 2026, at 3:00 PM."}, "latency_s": 0.9808990000019548, "rate_limit_wait_s": 0.0, "usage": {"in": 1637, "out": 39}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_7de3c68cb2"}

@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have booked an ENT appointment for patient P9006 with Dr. Yousef Adel on Friday, 2026-09-18 at 11:00 AM as requested."}, "latency_s": 0.949648800000432, "rate_limit_wait_s": 0.07578230000217445, "usage": {"in": 1266, "out": 37}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_b44dc7fd38"}

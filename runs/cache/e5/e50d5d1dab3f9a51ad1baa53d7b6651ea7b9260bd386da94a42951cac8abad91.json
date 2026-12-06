@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "", "tool_calls": [{"id": "call_P2WDozKX9llBRfoLy7R9RQbI", "function": {"arguments": "{}", "name": "list_doctors"}, "type": "function"}]}, "latency_s": 1.3103403999994043, "rate_limit_wait_s": 0.0, "usage": {"in": 605, "out": 11}, "finish_reason": "tool_calls", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_9400314673"}

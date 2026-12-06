@@ -1,0 +1,159 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "D05",
+  "tier": "dynamic",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 15081,
+  "tokens_out": 230,
+  "tokens": 15311,
+  "cost_usd": 0.0016,
+  "llm_latency_s": 3.91,
+  "rate_limit_wait_s": 80.71,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 15311
+   }
+  },
+  "latency_s": 26.644
+ },
+ "request": "P9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00454\", \"patient_id\": \"P9215\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ENT"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D18\", \"name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D08",
+     "D18"
+    ],
+    "dates": [
+     "2026-09-17"
+    ]
+   },
+   "result": "{\"n_matching_free_slots\": 7, \"slots\": [{\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}, {\"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 7}, {\"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 7}, {\"doctor_id\": \"D18\", \"doctor_name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 7}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "start_time": "10:00",
+    "appointment_id": "A00453",
+    "doctor_id": "D08",
+    "date": "2026-09-17"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully moved your ENT appointment (A00453) with Dr. Yousef Adel to Thursday, 2026-09-17, at 10:00. This aligns with your eye appointment on the same day at 14:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9215\", \"doctor_id\": \"D08\", \"doctor_name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"10:00\", \"status\": \"booked\"}, {\"appointment_id\": \"A00454\", \"patient_id\": \"P9215\", \"doctor_id\": \"D09\", \"doctor_name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "ok": true
+  },
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "ENT"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "doctor_ids": [
+     "D08",
+     "D18"
+    ],
+    "dates": [
+     "2026-09-17"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "start_time": "10:00",
+    "appointment_id": "A00453",
+    "doctor_id": "D08",
+    "date": "2026-09-17"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9215"
+   },
+   "ok": true
+  }
+ ]
+}

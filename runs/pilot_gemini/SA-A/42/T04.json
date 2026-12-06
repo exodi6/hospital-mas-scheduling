@@ -1,0 +1,189 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "T04",
+  "tier": "typical",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 8,
+  "tokens_in": 20599,
+  "tokens_out": 347,
+  "tokens": 20946,
+  "cost_usd": 0.002199,
+  "llm_latency_s": 4.714,
+  "rate_limit_wait_s": 119.95,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 8,
+    "tokens": 20946
+   }
+  },
+  "latency_s": 4.733
+ },
+ "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nHello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "pediatrics"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D04\", \"name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\"}, {\"doctor_id\": \"D14\", \"name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "afternoon",
+    "dates": [
+     "2026-09-14",
+     "2026-09-15"
+    ],
+    "specialty": "Pediatrics",
+    "patient_id": "P9004"
+   },
+   "result": "{\"n_matching_free_slots\": 12, \"slots\": [{\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 10}, {\"doctor_id\": \"D14\", \"doctor_name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 10}, {\"doctor_id\": \"D14\", \"doctor_name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 10}, {\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 10}, {\"doctor_id\": \"D14\", \"doctor_name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 10}, {\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 10}, {\"doctor_id\": \"D14\", \"doctor_name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 10}, {\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-15\", \"w"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "12:00",
+    "patient_id": "P9004",
+    "doctor_id": "D04",
+    "date": "2026-09-14"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D04",
+    "date": "2026-09-14",
+    "start_time": "12:00",
+    "patient_id": "P9004"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00454\", \"patient_id\": \"P9004\", \"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked a Pediatrics appointment for your son with Dr. Sara Mansour on Monday, September 14, 2026, from 12:00 to 13:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9004"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9004\", \"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "appointment_id": "A00454",
+    "start_time": "12:00",
+    "date": "2026-09-14",
+    "doctor_id": "D04",
+    "patient_id": "P9004"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D04\", \"doctor_name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "pediatrics"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "afternoon",
+    "dates": [
+     "2026-09-14",
+     "2026-09-15"
+    ],
+    "specialty": "Pediatrics",
+    "patient_id": "P9004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "12:00",
+    "patient_id": "P9004",
+    "doctor_id": "D04",
+    "date": "2026-09-14"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D04",
+    "date": "2026-09-14",
+    "start_time": "12:00",
+    "patient_id": "P9004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9004"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "appointment_id": "A00454",
+    "start_time": "12:00",
+    "date": "2026-09-14",
+    "doctor_id": "D04",
+    "patient_id": "P9004"
+   },
+   "ok": true
+  }
+ ]
+}

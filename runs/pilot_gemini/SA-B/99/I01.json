@@ -1,0 +1,93 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "I01",
+  "tier": "infeasible",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 4,
+  "tokens_in": 5773,
+  "tokens_out": 67,
+  "tokens": 5840,
+  "cost_usd": 0.000604,
+  "llm_latency_s": 2.534,
+  "rate_limit_wait_s": 52.54,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 4,
+    "tokens": 5840
+   }
+  },
+  "latency_s": 15.134
+ },
+ "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9301: I need a dentist appointment on Monday to fix a broken tooth."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentist"
+   },
+   "result": "{\"doctors\": [], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "The hospital does not offer dental services."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I apologize, but the hospital does not offer dental services. I am unable to book an appointment for a broken tooth."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "dentist"
+   },
+   "ok": true
+  },
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "The hospital does not offer dental services."
+   },
+   "ok": true
+  }
+ ]
+}

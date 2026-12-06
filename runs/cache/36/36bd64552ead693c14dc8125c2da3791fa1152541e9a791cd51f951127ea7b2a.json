@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "{\"tasks\": [], \"notes\": \"No appointments to schedule as the requested specialty (dentist) is not available at the hospital.\"}"}, "latency_s": 0.830468899999687, "rate_limit_wait_s": 0.0, "usage": {"in": 608, "out": 29}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_ba44fb5765"}

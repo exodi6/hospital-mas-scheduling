@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I booked an appointment for you with Dr. Salma Yasin, an internal medicine doctor, on Thursday, September 17, 2026, at 10:00 AM."}, "latency_s": 0.9723328999971272, "rate_limit_wait_s": 0.0, "usage": {"in": 1460, "out": 38}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_0dde35acda"}

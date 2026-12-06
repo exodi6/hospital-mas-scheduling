@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "{\"tasks\":[{\"for\":\"new\",\"patient_id\":\"P9104\",\"candidates\":[] }],\"notes\":\"No available slots for requested specialty and time.\"}"}, "latency_s": 0.8168748000025516, "rate_limit_wait_s": 0.0, "usage": {"in": 615, "out": 33}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_28268b17a7"}

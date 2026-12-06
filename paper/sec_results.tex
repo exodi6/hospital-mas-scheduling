@@ -1,0 +1,293 @@
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:main} gives the main results and Table~\ref{tab:stats} the paired tests. All 576 runs completed;
+no run was excluded.
+
+\begin{table*}[!t]
+\centering
+\caption{Main results, 24 cases $\times$ 3 seeds per condition. Success, violations, tokens, latency: mean $\pm$
+SD across seeds of the per-seed mean over cases. Regret: valid answers only. Cost: list-price USD per case.
+Latency excludes rate-limit waits. Best value among the three main systems (model A) in bold.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{@{}l c c c c c c r r r r@{}}
+\toprule
+\textbf{Condition} & \textbf{Success} & \textbf{pass@3} & \textbf{pass$^3$} & \textbf{Viol./case} &
+\textbf{Regret} & \textbf{LLM calls} & \textbf{Tool calls} & \textbf{Tokens} & \textbf{Cost (\$)} &
+\textbf{Latency (s)}\\
+\midrule
+NA (rules + CP-SAT) & .833 $\pm$ .000 & .83 & .83 & .17 & .046 & 0 & -- & 0 & 0 & \textbf{$<$0.01}\\
+SA-A (single agent) & .931 $\pm$ .024 & \textbf{.96} & .88 & .06 & .042 & \textbf{6.4} & \textbf{4.9} &
+\textbf{9{,}967} & \textbf{.0043} & 6.8\\
+MAS-A (four agents) & \textbf{.958 $\pm$ .000} & \textbf{.96} & \textbf{.96} & \textbf{.03} &
+\textbf{.035} & 10.0 & 7.8 & 10{,}624 & .0052 & 15.2\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Ablations (model A)}}\\
+MAS-A, no reviewer & .972 $\pm$ .024 & 1.00 & .96 & .00 & .036 & 7.0 & 4.9 & 7{,}211 & .0036 & 11.1\\
+MAS-A, no matching agent & .986 $\pm$ .024 & 1.00 & .96 & .00 & .019 & 8.8 & 7.8 & 9{,}130 & .0044 &
+12.5\\
+MAS, model B in matching only & .681 $\pm$ .087 & .88 & .50 & .49 & .060 & 13.9 & 14.5 & 17{,}731 & .0059 &
+18.8\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Second LLM (model B in every role)}}\\
+SA-B & .750 $\pm$ .042 & .88 & .67 & .22 & .100 & 8.8 & 7.3 & 16{,}933 & .0028 & 10.1\\
+MAS-B & .264 $\pm$ .024 & .54 & .12 & .78 & .172 & 23.3 & 32.7 & 31{,}903 & .0057 & 34.9\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: correctness}
+With model A the four-agent pipeline solved 95.8\% of runs, the single agent 93.1\% and the rules-plus-solver
+baseline 83.3\% (Fig.~\ref{fig:tier}). The MAS was the most \emph{consistent} system: it failed the same single
+case (T05) in all three seeds, so its pass$^3$ equals its pass@1 (.96), whereas the single agent's failures
+moved between seeds (pass$^3$ .88). None of the differences is statistically reliable. Against SA the MAS
+gains 2.8 points with a 95\% CI of $[-9.7, +15.3]$; the discordant cases are one each way (McNemar $p=1.0$).
+Against NA both LLM systems win four cases and lose one ($p=.375$). H1 (MAS $\ge$ SA $+5$ and $\ge$ NA $+10$
+points) is therefore \textbf{not supported}: the observed gap over NA (12.5 points) is in the hypothesised
+direction, but with 24 cases its interval includes zero, and the gap over SA is within noise. The by-tier
+view explains why: on typical and infeasible cases all three systems are near the ceiling, so the comparison
+is decided by a handful of cases. The non-agentic baseline is perfect on typical and infeasible requests but
+solves only half of the dynamic events (0.50 vs 1.00 for MAS-A), where a request mentions an event in free
+text (``Dr.\ Karim Nasser called in sick for Wednesday, please rebook his patients'') that the keyword parser can only partly map to a
+specification.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{success_by_tier.pdf}
+\caption{Success by case tier (model A; error bars: SD across seeds). The non-agentic baseline is at the
+ceiling on typical and infeasible requests and loses on dynamic events; the two LLM systems differ only on a
+few cases.}
+\label{fig:tier}
+\end{figure}
+
+\begin{table}[!t]
+\centering
+\caption{Paired comparisons over the 24 cases (seed-averaged). $\Delta$ = second minus first; CI: paired
+bootstrap (10{,}000 resamples); success: exact McNemar on cases solved in $\ge$2 of 3 seeds; other metrics: Wilcoxon
+signed-rank with Cliff's $\delta$; $p_H$: Holm-corrected within each comparison.}
+\label{tab:stats}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l r c r@{}}
+\toprule
+\textbf{Comparison} & \textbf{Metric} & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p_H$}\\
+\midrule
+SA-A $\rightarrow$ MAS-A & success & $+.028$ & $[-.097, +.153]$ & 1.00\\
+ & tokens & $+657$ & $[-899, +2446]$ & 1.00\\
+ & latency (s) & $+8.4$ & $[+6.5, +10.7]$ & $<.001$\\
+ & tool calls & $+2.9$ & $[+1.6, +4.4]$ & $<.001$\\
+NA $\rightarrow$ MAS-A & success & $+.125$ & $[-.042, +.292]$ & .375\\
+NA $\rightarrow$ SA-A & success & $+.097$ & $[-.069, +.292]$ & .375\\
+\midrule
+MAS-A $\rightarrow$ no reviewer & success & $+.014$ & $[.000, +.042]$ & 1.00\\
+ & tokens & $-3413$ & $[-5011, -2198]$ & $<.001$\\
+MAS-A $\rightarrow$ no matching & success & $+.028$ & $[.000, +.083]$ & 1.00\\
+ & tokens & $-1494$ & $[-3244, -203]$ & .085\\
+MAS-A $\rightarrow$ matching = B & success & $-.278$ & $[-.444, -.111]$ & .078\\
+ & tokens & $+7107$ & $[+4340, +9917]$ & $<.001$\\
+\midrule
+SA-B $\rightarrow$ MAS-B & success & $-.486$ & $[-.653, -.319]$ & $<.001$\\
+ & tokens & $+14970$ & $[+12438, +17511]$ & $<.001$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: cost, latency and trajectory}
+With model A the MAS used 10{,}624 tokens per case against 9{,}967 for the single agent ($1.07\times$, CI of
+the difference includes zero), so H2 (at most $1.5\times$ SA's tokens) is \textbf{supported} for tokens. The
+price is paid in time instead: the pipeline is sequential, makes 10.0 model calls instead of 6.4 and 7.8 tool
+calls instead of 4.9, and takes $2.2\times$ longer (15.2 s vs 6.8 s, $p_H<.001$, Cliff's $\delta=+.90$). In
+money both are below one US cent per request (Fig.~\ref{fig:cost}). The non-agentic baseline needs no model
+and answers in a few milliseconds.
+
+The trajectory metrics (Fig.~\ref{fig:traj}, Table~\ref{tab:main}) show that with model A the team rarely went in circles: the
+reviewer rejected 12.5\% of first attempts and only 9.7\% of runs were re-planned. The single agent's
+self-check approved its own answer in 98.6\% of runs, including both H02 runs that violated the request, so
+the self-check almost never changed anything. The picture is reversed with model B: the MAS-B reviewer rejected
+on average two attempts per case, 46 of 72 runs ended at the review limit and 17 more because the reviewer
+exhausted its own step limit, and the run used $1.9\times$ the tokens of SA-B. More agents with a weak model
+did not mean more checking; it meant more loops.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{cost_vs_success.pdf}
+\caption{Success against tokens per case for every condition (error bars: SD across seeds). With model A the
+four-agent system costs about as much as the single agent; with model B it costs twice as much and fails most
+cases.}
+\label{fig:cost}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{trajectory.pdf}
+\caption{Tool calls and LLM calls per case (seed-averaged; model A), single agent vs four-agent pipeline.
+The team needs more calls for the same answers; Table~ef{tab:main} gives the model-B counts.}
+\label{fig:traj}
+\end{figure}
+
+\subsection{RQ3: which element and which model drive the result}
+\textbf{Reviewer.} Removing the reviewer did not lower success (97.2\% vs 95.8\%, no discordant case) and cut
+tokens by 32\% ($-3{,}413$, $p_H<.001$) and latency by 4.1 s. H3's first part is \textbf{not supported}: with a
+strong model the reviewer added cost without adding correctness. In the T05 failure the reviewer actually
+\emph{caused} the error (Sec.~\ref{sec:errors}).
+\textbf{Matching agent.} Removing it (the time-slot agent then reads the raw text) also did not hurt (98.6\%),
+because the time-slot agent's own prompt already asks for the constraints; separating ``understand'' from
+``search'' was not needed with model A.
+\textbf{Model per role.} Putting the weaker model B in the matching role alone, with A everywhere else,
+lowered success by 27.8 points (CI $[-44.4, -11.1]$, 8 cases lost, 1 gained; $p=.039$, $p_H=.078$) and raised
+tokens by 67\%. In 11 of 72 runs the B matcher exhausted its 8 steps by repeatedly querying doctor schedules
+instead of returning a specification, which aborted the pipeline. The second part of H3, that matching is the
+most sensitive role, is \textbf{supported in direction}: an error in the first agent's specification
+propagates to every later agent, and the reviewer can only send the work back to the time-slot agent, not to
+the matcher.
+\textbf{Model overall.} With model B in every role the ranking inverts: the single agent (75.0\%) beats the
+team (26.4\%) by 48.6 points ($p_H<.001$), in line with recent single- vs multi-agent comparisons that find
+the benefit of a team shrinks or reverses as the base model changes \cite{kim2025scaling,tran2026single}.
+
+\section{Error Analysis}
+\label{sec:errors}
+
+We labelled every failed run with one primary code from a seven-code book written before labelling
+(Table~\ref{tab:errors}); codes are assigned by rules over the checker output and the trace
+(\texttt{analyze.py}), so the labelling is reproducible. We then read every failed model-A trace.
+
+\begin{table}[!t]
+\centering
+\caption{Error codebook and number of failed runs per code (out of 72 runs; a run can carry more than one
+code).}
+\label{tab:errors}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm} r r r r r r@{}}
+\toprule
+\textbf{Code} & \textbf{NA} & \textbf{SA-A} & \textbf{MAS-A} & \textbf{SA-B} & \textbf{MAS-B} &
+\textbf{m.B}\\
+\midrule
+Misread request (breaks a stated constraint) & 3 & 2 & 0 & 8 & 8 & 1\\
+Infeasible request accepted & 0 & 0 & 0 & 2 & 4 & 0\\
+False decline / no action & 0 & 2 & 1 & 4 & 22 & 9\\
+Missed re-plan (affected appt.\ left invalid) & 9 & 1 & 0 & 2 & 13 & 10\\
+Collateral change & 0 & 0 & 2 & 3 & 9 & 4\\
+Wrong tool arguments & 0 & 1 & 1 & 1 & 31 & 5\\
+Run aborted (step/token limit) & 0 & 0 & 0 & 0 & 17 & 15\\
+\midrule
+Failed runs & 12 & 5 & 3 & 18 & 53 & 23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Non-agentic baseline: brittle language, not bad search.} Every NA failure is a parsing failure; the
+solver never chose a worse slot than the oracle allowed. Nine of twelve are missed re-plans on dynamic events
+(e.g.\ ``other orthopedic doctor'' read as an exclusive constraint, so no replacement was found), and three are
+misreads such as ``from Wednesday'' taken to exclude Thursday (H04). Each would be fixed by one more rule, which
+is exactly the maintenance burden that motivates an LLM front end.
+
+\textbf{Single agent: confident wrong reading.} For H02 (``I'm busy Monday and Tuesday, no mornings please'')
+the agent booked Tuesday at 13:00 in two seeds and its self-check approved it (``APPROVED'') after reading the
+schedule but not re-reading the negation. In D06 (seed 42) it moved one affected patient but left a second in
+the unavailable slot. The self-check shares the context, and thus the misreading, of the first attempt.
+
+\textbf{Four agents: the reviewer can create the error.} MAS-A's only persistent failure, T05 (``orthopaedic
+doctor on Saturday, as early as possible''), shows a coordination failure the single agent does not have. The
+matcher queried ``orthopedic'', received no doctors (the specialty is ``Orthopedics''), and the scheduler
+declined. The reviewer correctly rejected the decline; the scheduler then booked 09:00, but the reviewer
+rejected again, this time because the earlier decline was ``incorrect'', and the re-plan booked a \emph{second}
+appointment at 10:00 without cancelling the first. The run ended at the review limit with a duplicate booking.
+The agents each acted reasonably on their own message, but no agent owned the overall state. The same pattern,
+amplified, explains MAS-B: in T01 the B scheduler declined a feasible request three times while the B reviewer
+looked up a non-existent doctor ``C001'' and repeated the same fix instruction, and the time-slot agent kept
+returning valid slots that the scheduler ignored. 31 of MAS-B's 53 failures contain rejected tool calls and 17
+were aborted by a step limit.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{What the comparison shows.} When the tools do the date arithmetic and the slot search, a single
+capable model with a self-check already solves more than 93\% of our free-text requests, and splitting the work
+into four roles adds consistency (the same answer across hospitals) but not a measurable gain in correctness,
+for about the same tokens and twice the latency. This differs from the earlier milestones' expectation, and
+from claims that specialised agents necessarily help, but agrees with controlled studies that find most of the
+gain of agent teams disappears when the single agent gets the same tools and budget
+\cite{kim2025scaling,tran2026single}. The comparison with NA shows where language models earn their cost: not
+on well-formed requests, where a parser plus an exact solver is perfect, instantaneous and free, but on
+disruption events and on paraphrase, negation and relative dates. A practical design is a hybrid: the exact
+solver keeps doing the search, and one LLM turns the request into the solver's specification.
+
+\textbf{Why the team did not help, and when it hurts.} The pipeline's benefit depends on each hand-off being
+right. With model A the hand-offs were almost always right, so the extra agents had little to fix; with model B
+every agent added a chance to misread its input, and the reviewer, which can only send work back, turned
+single errors into loops. The reviewer, the element we expected to matter most, was neutral with A and harmful
+with B, because it judged the schedule but could not repair the specification that caused the error.
+
+\textbf{What we would change.} (1)~Give the reviewer the authority to route a rejection back to the matcher
+and to cancel what the scheduler booked, and make the scheduler state idempotent (cancel before re-booking).
+(2)~Normalise specialty names in the tools, which would have prevented T05 for every system. (3)~Use the cheap
+model only where errors are caught downstream; our ablation shows the first role is the worst place for it.
+
+\section{Threats to Validity and Limitations}
+\label{sec:threats}
+
+\textbf{Internal validity.} The golden set was written by one team member; prompts were developed on separate
+development cases, but the team knew the task when writing both. The NA parser was written with knowledge of
+the golden set's vocabulary, which favours NA; we froze it, including two known bugs, before running any LLM
+condition rather than fixing it after seeing results. Labels are rule-based and were checked by reading every
+model-A failure, but a second independent coder was not used.
+
+\textbf{Statistical conclusion validity.} 24 cases give low power: a 5-point difference would need several
+hundred cases to detect. Model A is near the ceiling, so H1 could not be confirmed even if true. Seeds change
+the hospital, not only sampling, and temperature 0 is not fully deterministic on the API, so seed SDs mix both
+sources. We report CIs and effect sizes, correct within each comparison family, and do not claim equivalence.
+
+\textbf{Construct validity.} Success is binary and strict; a system that books a valid but slightly worse slot
+gets full credit and is penalised only through regret. Latency depends on the provider's load on the run date
+and on our parallelism, so only the ratios should be compared.
+
+\textbf{External validity.} All data are synthetic and English; real requests are longer, noisier, multilingual
+and interactive. One provider (OpenAI) and two models of one family were used; the Gemini pilot was stopped by
+its quota and is not reported. Our pipeline is one of many possible multi-agent designs; a debate or
+coordinator topology might behave differently.
+
+\section{Responsible Use}
+\label{sec:responsible}
+
+The system schedules; it does not triage or advise. It does not assess urgency, so a request that hides an
+emergency (``chest pain'') is booked like any other; deployment would need an explicit escalation rule outside
+the LLM. Wrong bookings have real costs (missed care, lost time), and our best system still fails about one
+request in 25 and, with a weaker model, can make collateral changes to other patients' appointments; every
+action should therefore be shown to a human for confirmation, and destructive actions (cancel, move other
+patients) should require it. Real deployment would send patient identifiers and free text to an external
+provider, which needs a data-processing agreement, minimisation and logging consistent with health-data
+regulation; we used only synthetic data and invented names. Free text may contain prompt injections; tools
+validate every action structurally, but a human check remains necessary. We release the code, the golden set,
+all prompts and every trace so that these risks can be audited.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We compared a four-agent LLM pipeline with a single tool-using agent and a rules-plus-CP-SAT baseline on 24
+free-text scheduling cases in three synthetic hospitals, holding model, tools, budget and review rounds constant.
+With a capable model the team was the most consistent system (95.8\%, the same answer in all seeds) but not
+reliably more correct than the single agent (93.1\%), at similar token cost and twice the latency; both beat the
+non-agentic baseline mainly on disruption events. With a weaker model, the team collapsed to 26.4\% while the
+single agent kept 75.0\%, and the matching role was the most sensitive place to save money. Ablations showed the
+reviewer added cost but no correctness. For this task the answer to ``do we need a team of agents?'' is: not
+for accuracy; a single agent over exact tools is the stronger default, and multi-agent designs need repair
+authority and state ownership before their extra checks pay off. Future work: real (de-identified) request text,
+interactive clarification, and reviewer designs that can route errors to their source.
+
+\section*{Author Contributions}
+%%CONTRIB%%
+
+\section*{Code and Data Availability}
+All code, the golden set, the prompts, the full trace of all 576 runs and every saved model response are
+available at \url{%%REPO%%} (commit \texttt{%%COMMIT%%}, MIT licence). \texttt{python analyze.py} rebuilds every
+table and figure; \texttt{HMS\_OFFLINE=1 python run\_experiments.py --all --force} replays every run from the
+saved responses without an API key.
+
+\section*{Use of AI Tools}
+An AI coding assistant (Claude) helped write and refactor code, run the experiments and draft and edit text.
+The research questions, the golden set, the evaluation design and all claims were checked by the authors, every
+number in this paper is produced by \texttt{analyze.py} from the released logs, and the authors take
+responsibility for the content.

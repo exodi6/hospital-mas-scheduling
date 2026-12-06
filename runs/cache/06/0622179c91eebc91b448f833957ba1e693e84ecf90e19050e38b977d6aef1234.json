@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I was unable to book an appointment with an orthopedic doctor for you on Saturday, as there are no available slots."}, "latency_s": 0.7685215000019525, "rate_limit_wait_s": 0.0, "usage": {"in": 1067, "out": 24}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_7de3c68cb2"}

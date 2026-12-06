@@ -1,0 +1,155 @@
+{
+ "result": {
+  "condition": "SA-B",
+  "case": "D02",
+  "tier": "dynamic",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 6,
+  "tokens_in": 8323,
+  "tokens_out": 286,
+  "tokens": 8609,
+  "cost_usd": 0.00142,
+  "llm_latency_s": 6.477,
+  "rate_limit_wait_s": 0.12,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 6,
+    "tokens": 8609
+   }
+  },
+  "latency_s": 6.489
+ },
+ "request": "P9211 here. I can't make my Tuesday morning cardiology appointment anymore. Please move it to Thursday or later, in the afternoon. Keep the same doctor if you can.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9211 here. I can't make my Tuesday morning cardiology appointment anymore. Please move it to Thursday or later, in the afternoon. Keep the same doctor if you can."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9211"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9211\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Cardiology",
+    "doctor_ids": [
+     "D01"
+    ],
+    "dates": [
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "earliest_time": "12:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "limit": 5
+   },
+   "result": "{\"n_matching_free_slots\": 8, \"slots\": [{\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"end_time\": \"15:00\", \"preference_score\": 7}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 7}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"12:00\", \"end_time\": \"13:00\", \"preference_score\": 6}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"13:00\", \"end_time\": \"14:00\", \"preference_score\": 6}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-18\", \"weekday\": \"Friday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 6}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00439",
+    "doctor_id": "D01",
+    "date": "2026-09-17",
+    "start_time": "14:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00439\", \"patient_id\": \"P9211\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I successfully moved your Tuesday morning cardiology appointment with Dr. Omar Haddad to Thursday, September 17, 2026, at 14:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9211"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00439\", \"patient_id\": \"P9211\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-17\", \"weekday\": \"Thursday\", \"start_time\": \"14:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have reviewed the original request and the current appointment details. \n\n- The original appointment was on Tuesday, September 15, 2026, at 10:00 with Dr. Omar Haddad in Cardiology.\n- The appointment was successfully moved to Thursday, September 17, 2026, at 14:00, maintaining the same doctor and specialty.\n- All hard constraints (specialty, doctor, day, time) were respected.\n\nEverything is correct. \n\nAPPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9211"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "specialty": "Cardiology",
+    "doctor_ids": [
+     "D01"
+    ],
+    "dates": [
+     "2026-09-17",
+     "2026-09-18",
+     "2026-09-19"
+    ],
+    "earliest_time": "12:00",
+    "latest_start_time": "16:00",
+    "time_of_day": "afternoon",
+    "limit": 5
+   },
+   "ok": true
+  },
+  {
+   "tool": "reschedule_appointment",
+   "args": {
+    "appointment_id": "A00439",
+    "doctor_id": "D01",
+    "date": "2026-09-17",
+    "start_time": "14:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9211"
+   },
+   "ok": true
+  }
+ ]
+}

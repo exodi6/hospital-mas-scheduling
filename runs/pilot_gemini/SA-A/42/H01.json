@@ -1,0 +1,157 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "H01",
+  "tier": "hard",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 16407,
+  "tokens_out": 240,
+  "tokens": 16647,
+  "cost_usd": 0.001737,
+  "llm_latency_s": 4.058,
+  "rate_limit_wait_s": 103.9,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 16647
+   }
+  },
+  "latency_s": 4.069
+ },
+ "request": "P9101 here. I've been having heart palpitations and some chest tightness. I can only come on Wednesday after 1 pm.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9101 here. I've been having heart palpitations and some chest tightness. I can only come on Wednesday after 1 pm."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {},
+   "result": "{\"doctors\": [{\"doctor_id\": \"D01\", \"name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D02\", \"name\": \"Dr. Lina Farouk\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D03\", \"name\": \"Dr. Karim Nasser\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D04\", \"name\": \"Dr. Sara Mansour\", \"specialty\": \"Pediatrics\"}, {\"doctor_id\": \"D05\", \"name\": \"Dr. Tariq Saleh\", \"specialty\": \"Orthopedics\"}, {\"doctor_id\": \"D06\", \"name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\"}, {\"doctor_id\": \"D07\", \"name\": \"Dr. Mona Khalil\", \"specialty\": \"Internal Medicine\"}, {\"doctor_id\": \"D08\", \"name\": \"Dr. Yousef Adel\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D09\", \"name\": \"Dr. Rania Samir\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id\": \"D10\", \"name\": \"Dr. Nadia Fawzi\", \"specialty\": \"Obstetrics and Gynecology\"}, {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D12\", \"name\": \"Dr. Dina Hamdi\", \"specialty\": \"Dermatology\"}, {\"doctor_id\": \"D13\", \"name\": \"Dr. Faisal Qasim\", \"specialty\": \"Neurology\"}, {\"doctor_id\": \"D14\", \"name\": \"Dr. Reem Saad\", \"specialty\": \"Pediatrics\"}, {\"doctor_id\": \"D15\", \"name\": \"Dr. Hassan Badr\", \"specialty\": \"Orthopedics\"}, {\"doctor_id\": \"D16\", \"name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\"}, {\"doctor_id\": \"D17\", \"name\": \"Dr. Salma Yasin\", \"specialty\": \"Internal Medicine\"}, {\"doctor_id\": \"D18\", \"name\": \"Dr. Walid Hakim\", \"specialty\": \"ENT\"}, {\"doctor_id\": \"D19\", \"name\": \"Dr. Amal Ibrahim\", \"specialty\": \"Ophthalmology\"}, {\"doctor_id"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "earliest_time": "13:00",
+    "dates": [
+     "2026-09-16"
+    ],
+    "specialty": "Cardiology"
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}, {\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\", \"preference_score\": 8}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"16:00\", \"end_time\": \"17:00\", \"preference_score\": 8}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "15:00",
+    "patient_id": "P9101",
+    "date": "2026-09-16",
+    "doctor_id": "D01"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"end_time\": \"16:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D01",
+    "date": "2026-09-16",
+    "patient_id": "P9101",
+    "start_time": "15:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00454\", \"patient_id\": \"P9101\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked an appointment for Cardiology with Dr. Omar Haddad (D01) on Wednesday, September 16, 2026, at 15:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9101"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9101\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"15:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {},
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "earliest_time": "13:00",
+    "dates": [
+     "2026-09-16"
+    ],
+    "specialty": "Cardiology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "15:00",
+    "patient_id": "P9101",
+    "date": "2026-09-16",
+    "doctor_id": "D01"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "doctor_id": "D01",
+    "date": "2026-09-16",
+    "patient_id": "P9101",
+    "start_time": "15:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9101"
+   },
+   "ok": true
+  }
+ ]
+}

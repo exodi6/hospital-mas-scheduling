@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "{\"tasks\":[{\"for\":\"new\",\"patient_id\":\"P9302\",\"candidates\":[] }],\"notes\":\"The hospital is closed on Sundays.\"}"}, "latency_s": 0.8859878000002936, "rate_limit_wait_s": 0.0, "usage": {"in": 608, "out": 31}, "finish_reason": "stop", "model": "gpt-4o-mini-2024-07-18", "system_fingerprint": "fp_28268b17a7"}

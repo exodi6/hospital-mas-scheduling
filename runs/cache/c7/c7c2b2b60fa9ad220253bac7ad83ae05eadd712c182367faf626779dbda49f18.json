@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have booked a cardiology appointment for patient P9001 with doctor D01 on Tuesday morning, 2026-09-15, at 09:00."}, "latency_s": 0.8584587000004831, "rate_limit_wait_s": 0.0, "usage": {"in": 908, "out": 35}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_adcd457d8c"}

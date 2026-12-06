@@ -1,0 +1,93 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "I02",
+  "tier": "infeasible",
+  "seed": 7,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": true,
+  "regret": null,
+  "notes": [],
+  "tool_calls": 2,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 4,
+  "tokens_in": 3846,
+  "tokens_out": 89,
+  "tokens": 3935,
+  "cost_usd": 0.001681,
+  "llm_latency_s": 3.226,
+  "rate_limit_wait_s": 0.06,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 4,
+    "tokens": 3935
+   }
+  },
+  "latency_s": 3.226
+ },
+ "request": "P9302 - book me with a cardiologist this coming Sunday, it can only be Sunday.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9302 - book me with a cardiologist this coming Sunday, it can only be Sunday."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "decline_request",
+   "args": {
+    "reason": "Hospital is closed on Sundays, no appointments available on Sunday."
+   },
+   "result": "{\"ok\": true, \"recorded\": true}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "The hospital is closed on Sundays, so I cannot book an appointment for you on that day. Please let me know if you can consider another day from Monday to Saturday for your cardiologist appointment."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9302"
+   },
+   "result": "{\"appointments\": []}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "decline_request",
+   "args": {
+    "reason": "Hospital is closed on Sundays, no appointments available on Sunday."
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9302"
+   },
+   "ok": true
+  }
+ ]
+}

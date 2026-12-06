@@ -1,0 +1,1 @@
+{"message": {"role": "assistant", "content": "I have booked a pediatrics appointment for your son with Dr. Reem Saad on Monday, 2026-09-14, at 12:00 in the afternoon."}, "latency_s": 1.1090622000047006, "rate_limit_wait_s": 0.03759880000143312, "usage": {"in": 2069, "out": 38}, "finish_reason": "stop", "model": "gpt-4.1-mini-2025-04-14", "system_fingerprint": "fp_f8d7b07459"}

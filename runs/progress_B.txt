@@ -1,0 +1,219 @@
+SA-B               s=42  T01  violation        calls=7   tok=9695   normal
+SA-B               s=42  T02  correct          calls=11  tok=20490  normal
+SA-B               s=42  T03  correct          calls=7   tok=10512  normal
+SA-B               s=42  T04  correct          calls=6   tok=10872  normal
+SA-B               s=42  T05  false_decline    calls=8   tok=9208   normal
+SA-B               s=42  T06  correct          calls=6   tok=8529   normal
+SA-B               s=42  H01  correct          calls=7   tok=10129  normal
+SA-B               s=42  H02  correct          calls=13  tok=40261  normal
+SA-B               s=42  H03  violation        calls=6   tok=9679   normal
+SA-B               s=42  H04  violation        calls=12  tok=22295  normal
+SA-B               s=42  H05  correct          calls=8   tok=11301  normal
+SA-B               s=42  H06  correct          calls=13  tok=36424  normal
+SA-B               s=42  H07  correct          calls=6   tok=8457   normal
+SA-B               s=42  H08  correct          calls=14  tok=32212  normal
+SA-B               s=42  D01  correct          calls=12  tok=28309  normal
+SA-B               s=42  D02  correct          calls=6   tok=8620   normal
+SA-B               s=42  D03  correct          calls=6   tok=7653   normal
+SA-B               s=42  D04  correct          calls=8   tok=14058  normal
+SA-B               s=42  D05  violation        calls=12  tok=24587  normal
+SA-B               s=42  D06  correct          calls=8   tok=14965  normal
+SA-B               s=42  I01  correct          calls=6   tok=6314   normal
+SA-B               s=42  I02  correct          calls=4   tok=3956   normal
+SA-B               s=42  I03  booked_infeasible calls=13  tok=27836  normal
+SA-B               s=42  I04  correct          calls=11  tok=17389  normal
+SA-B               s=7   T01  violation        calls=6   tok=7379   normal
+SA-B               s=7   T02  false_decline    calls=15  tok=37864  normal
+SA-B               s=7   T03  correct          calls=7   tok=10487  normal
+SA-B               s=7   T04  violation        calls=11  tok=43468  normal
+SA-B               s=7   T05  false_decline    calls=7   tok=7794   normal
+SA-B               s=7   T06  correct          calls=7   tok=11152  normal
+SA-B               s=7   H01  correct          calls=7   tok=11246  normal
+SA-B               s=7   H02  correct          calls=6   tok=10922  normal
+SA-B               s=7   H03  violation        calls=7   tok=10983  normal
+SA-B               s=7   H04  correct          calls=8   tok=11828  normal
+SA-B               s=7   H05  correct          calls=8   tok=11607  normal
+SA-B               s=7   H06  correct          calls=7   tok=13720  normal
+SA-B               s=7   H07  correct          calls=6   tok=7789   normal
+SA-B               s=7   H08  correct          calls=6   tok=8956   normal
+SA-B               s=7   D01  correct          calls=17  tok=50175  normal
+SA-B               s=7   D02  correct          calls=6   tok=8609   normal
+SA-B               s=7   D03  correct          calls=5   tok=5876   normal
+SA-B               s=7   D04  correct          calls=14  tok=38221  normal
+SA-B               s=7   D05  violation        calls=12  tok=25390  normal
+SA-B               s=7   D06  correct          calls=22  tok=62229  token budget
+SA-B               s=7   I01  correct          calls=6   tok=6313   normal
+SA-B               s=7   I02  correct          calls=4   tok=3942   normal
+SA-B               s=7   I03  booked_infeasible calls=17  tok=35066  normal
+SA-B               s=7   I04  correct          calls=11  tok=17053  normal
+SA-B               s=99  T01  violation        calls=7   tok=9386   normal
+SA-B               s=99  T02  violation        calls=11  tok=20766  normal
+SA-B               s=99  T03  correct          calls=7   tok=10724  normal
+SA-B               s=99  T04  correct          calls=6   tok=10616  normal
+SA-B               s=99  T05  false_decline    calls=7   tok=7848   normal
+SA-B               s=99  T06  correct          calls=7   tok=11101  normal
+SA-B               s=99  H01  correct          calls=7   tok=11284  normal
+SA-B               s=99  H02  correct          calls=7   tok=13699  normal
+SA-B               s=99  H03  violation        calls=7   tok=10160  normal
+SA-B               s=99  H04  violation        calls=20  tok=50302  normal
+SA-B               s=99  H05  correct          calls=8   tok=11133  normal
+SA-B               s=99  H06  correct          calls=7   tok=13813  normal
+SA-B               s=99  H07  correct          calls=6   tok=7764   normal
+SA-B               s=99  H08  correct          calls=6   tok=9534   normal
+SA-B               s=99  D01  correct          calls=9   tok=19229  normal
+SA-B               s=99  D02  correct          calls=9   tok=15258  normal
+SA-B               s=99  D03  correct          calls=5   tok=5874   normal
+SA-B               s=99  D04  correct          calls=10  tok=20813  normal
+SA-B               s=99  D05  correct          calls=10  tok=25140  normal
+SA-B               s=99  D06  correct          calls=13  tok=32014  normal
+SA-B               s=99  I01  correct          calls=6   tok=6314   normal
+SA-B               s=99  I02  correct          calls=4   tok=3916   normal
+SA-B               s=99  I03  correct          calls=13  tok=24170  normal
+SA-B               s=99  I04  correct          calls=11  tok=16488  normal
+== SA-B: 54/72 correct  (81s)
+MAS-B              s=42  T01  false_decline    calls=25  tok=25298  review limit
+MAS-B              s=42  T02  violation        calls=28  tok=31135  review limit
+MAS-B              s=42  T03  correct          calls=22  tok=24369  review limit
+MAS-B              s=42  T04  violation        calls=24  tok=35995  review limit
+MAS-B              s=42  T05  false_decline    calls=28  tok=27197  review limit
+MAS-B              s=42  T06  violation        calls=23  tok=26688  review limit
+MAS-B              s=42  H01  false_decline    calls=26  tok=28752  review limit
+MAS-B              s=42  H02  false_decline    calls=26  tok=53303  review limit
+MAS-B              s=42  H03  false_decline    calls=24  tok=24316  review limit
+MAS-B              s=42  H04  violation        calls=27  tok=32457  review limit
+MAS-B              s=42  H05  false_decline    calls=19  tok=25072  step limit (reviewer)
+MAS-B              s=42  H06  violation        calls=25  tok=49983  review limit
+MAS-B              s=42  H07  violation        calls=25  tok=33271  review limit
+MAS-B              s=42  H08  violation        calls=25  tok=30185  review limit
+MAS-B              s=42  D01  violation        calls=19  tok=35048  step limit (reviewer)
+MAS-B              s=42  D02  violation        calls=19  tok=26643  step limit (reviewer)
+MAS-B              s=42  D03  correct          calls=35  tok=42732  review limit
+MAS-B              s=42  D04  violation        calls=28  tok=51116  step limit (reviewer)
+MAS-B              s=42  D05  correct          calls=42  tok=61405  token budget
+MAS-B              s=42  D06  violation        calls=36  tok=60444  token budget
+MAS-B              s=42  I01  correct          calls=17  tok=12772  review limit
+MAS-B              s=42  I02  correct          calls=20  tok=17308  review limit
+MAS-B              s=42  I03  correct          calls=19  tok=31737  step limit (reviewer)
+MAS-B              s=42  I04  booked_infeasible calls=30  tok=39009  review limit
+MAS-B              s=7   T01  false_decline    calls=29  tok=40410  review limit
+MAS-B              s=7   T02  violation        calls=29  tok=35413  review limit
+MAS-B              s=7   T03  false_decline    calls=27  tok=29868  review limit
+MAS-B              s=7   T04  violation        calls=26  tok=34568  review limit
+MAS-B              s=7   T05  false_decline    calls=30  tok=30737  review limit
+MAS-B              s=7   T06  violation        calls=27  tok=31929  review limit
+MAS-B              s=7   H01  correct          calls=9   tok=8973   normal
+MAS-B              s=7   H02  correct          calls=10  tok=18586  normal
+MAS-B              s=7   H03  false_decline    calls=22  tok=21022  review limit
+MAS-B              s=7   H04  false_decline    calls=25  tok=24053  review limit
+MAS-B              s=7   H05  false_decline    calls=19  tok=29810  step limit (reviewer)
+MAS-B              s=7   H06  violation        calls=24  tok=57348  review limit
+MAS-B              s=7   H07  false_decline    calls=23  tok=33621  step limit (reviewer)
+MAS-B              s=7   H08  false_decline    calls=26  tok=33743  review limit
+MAS-B              s=7   D01  violation        calls=19  tok=48688  step limit (reviewer)
+MAS-B              s=7   D02  violation        calls=19  tok=28580  step limit (reviewer)
+MAS-B              s=7   D03  correct          calls=11  tok=11520  normal
+MAS-B              s=7   D04  violation        calls=19  tok=36117  step limit (reviewer)
+MAS-B              s=7   D05  violation        calls=19  tok=29916  step limit (reviewer)
+MAS-B              s=7   D06  violation        calls=31  tok=46580  review limit
+MAS-B              s=7   I01  correct          calls=17  tok=12390  review limit
+MAS-B              s=7   I02  correct          calls=19  tok=16318  review limit
+MAS-B              s=7   I03  booked_infeasible calls=29  tok=49997  review limit
+MAS-B              s=7   I04  correct          calls=26  tok=26067  review limit
+MAS-B              s=99  T01  false_decline    calls=28  tok=33837  review limit
+MAS-B              s=99  T02  violation        calls=28  tok=35023  review limit
+MAS-B              s=99  T03  false_decline    calls=26  tok=28794  review limit
+MAS-B              s=99  T04  violation        calls=24  tok=35071  review limit
+MAS-B              s=99  T05  false_decline    calls=26  tok=33250  step limit (reviewer)
+MAS-B              s=99  T06  correct          calls=31  tok=46705  review limit
+MAS-B              s=99  H01  violation        calls=22  tok=22841  review limit
+MAS-B              s=99  H02  false_decline    calls=26  tok=56676  review limit
+MAS-B              s=99  H03  correct          calls=10  tok=9061   normal
+MAS-B              s=99  H04  false_decline    calls=19  tok=32693  step limit (reviewer)
+MAS-B              s=99  H05  false_decline    calls=19  tok=25137  step limit (reviewer)
+MAS-B              s=99  H06  correct          calls=9   tok=14033  normal
+MAS-B              s=99  H07  false_decline    calls=27  tok=32964  review limit
+MAS-B              s=99  H08  false_decline    calls=27  tok=38408  review limit
+MAS-B              s=99  D01  violation        calls=19  tok=34762  step limit (reviewer)
+MAS-B              s=99  D02  violation        calls=34  tok=44668  review limit
+MAS-B              s=99  D03  correct          calls=10  tok=14274  normal
+MAS-B              s=99  D04  violation        calls=19  tok=31229  step limit (reviewer)
+MAS-B              s=99  D05  violation        calls=19  tok=30339  step limit (reviewer)
+MAS-B              s=99  D06  correct          calls=19  tok=27885  normal
+MAS-B              s=99  I01  correct          calls=17  tok=12705  review limit
+MAS-B              s=99  I02  correct          calls=18  tok=14182  review limit
+MAS-B              s=99  I03  booked_infeasible calls=29  tok=51978  review limit
+MAS-B              s=99  I04  booked_infeasible calls=26  tok=27981  review limit
+== MAS-B: 19/72 correct  (279s)
+MAS-matchB         s=42  T01  correct          calls=26  tok=28077  normal
+MAS-matchB         s=42  T02  correct          calls=11  tok=11738  normal
+MAS-matchB         s=42  T03  correct          calls=9   tok=8627   normal
+MAS-matchB         s=42  T04  correct          calls=9   tok=9309   normal
+MAS-matchB         s=42  T05  correct          calls=11  tok=10621  normal
+MAS-matchB         s=42  T06  violation        calls=24  tok=26726  review limit
+MAS-matchB         s=42  H01  false_decline    calls=11  tok=10577  normal
+MAS-matchB         s=42  H02  correct          calls=10  tok=14610  normal
+MAS-matchB         s=42  H03  false_decline    calls=10  tok=9747   normal
+MAS-matchB         s=42  H04  correct          calls=13  tok=17032  normal
+MAS-matchB         s=42  H05  no_booking       calls=18  tok=21077  step limit (matching)
+MAS-matchB         s=42  H06  correct          calls=10  tok=14255  normal
+MAS-matchB         s=42  H07  correct          calls=9   tok=8607   normal
+MAS-matchB         s=42  H08  correct          calls=9   tok=10248  normal
+MAS-matchB         s=42  D01  violation        calls=19  tok=35197  step limit (reviewer)
+MAS-matchB         s=42  D02  violation        calls=15  tok=19113  step limit (matching)
+MAS-matchB         s=42  D03  correct          calls=13  tok=17653  normal
+MAS-matchB         s=42  D04  violation        calls=17  tok=30809  step limit (matching)
+MAS-matchB         s=42  D05  correct          calls=15  tok=24420  normal
+MAS-matchB         s=42  D06  correct          calls=32  tok=51685  normal
+MAS-matchB         s=42  I01  correct          calls=8   tok=5735   normal
+MAS-matchB         s=42  I02  correct          calls=6   tok=4166   normal
+MAS-matchB         s=42  I03  correct          calls=24  tok=31395  step limit (matching)
+MAS-matchB         s=42  I04  correct          calls=15  tok=24212  normal
+MAS-matchB         s=7   T01  violation        calls=27  tok=31469  review limit
+MAS-matchB         s=7   T02  correct          calls=11  tok=11334  normal
+MAS-matchB         s=7   T03  correct          calls=11  tok=10730  normal
+MAS-matchB         s=7   T04  correct          calls=9   tok=9496   normal
+MAS-matchB         s=7   T05  no_booking       calls=16  tok=19875  step limit (matching)
+MAS-matchB         s=7   T06  correct          calls=10  tok=9283   normal
+MAS-matchB         s=7   H01  correct          calls=9   tok=8505   normal
+MAS-matchB         s=7   H02  correct          calls=9   tok=13329  normal
+MAS-matchB         s=7   H03  false_decline    calls=11  tok=11146  normal
+MAS-matchB         s=7   H04  false_decline    calls=11  tok=10830  normal
+MAS-matchB         s=7   H05  no_booking       calls=16  tok=25329  step limit (matching)
+MAS-matchB         s=7   H06  correct          calls=9   tok=12487  normal
+MAS-matchB         s=7   H07  violation        calls=26  tok=30033  review limit
+MAS-matchB         s=7   H08  correct          calls=10  tok=10907  normal
+MAS-matchB         s=7   D01  violation        calls=17  tok=36425  step limit (matching)
+MAS-matchB         s=7   D02  violation        calls=19  tok=25806  step limit (reviewer)
+MAS-matchB         s=7   D03  correct          calls=11  tok=10833  normal
+MAS-matchB         s=7   D04  violation        calls=17  tok=28087  step limit (matching)
+MAS-matchB         s=7   D05  violation        calls=19  tok=28304  step limit (reviewer)
+MAS-matchB         s=7   D06  correct          calls=15  tok=25298  normal
+MAS-matchB         s=7   I01  correct          calls=7   tok=4828   normal
+MAS-matchB         s=7   I02  correct          calls=6   tok=4144   normal
+MAS-matchB         s=7   I03  correct          calls=25  tok=29040  review limit
+MAS-matchB         s=7   I04  correct          calls=13  tok=15260  normal
+MAS-matchB         s=99  T01  correct          calls=9   tok=8985   normal
+MAS-matchB         s=99  T02  correct          calls=10  tok=11106  normal
+MAS-matchB         s=99  T03  correct          calls=9   tok=8478   normal
+MAS-matchB         s=99  T04  correct          calls=10  tok=10423  normal
+MAS-matchB         s=99  T05  correct          calls=12  tok=11152  normal
+MAS-matchB         s=99  T06  correct          calls=9   tok=8676   normal
+MAS-matchB         s=99  H01  correct          calls=9   tok=8033   normal
+MAS-matchB         s=99  H02  correct          calls=9   tok=13414  normal
+MAS-matchB         s=99  H03  correct          calls=9   tok=7954   normal
+MAS-matchB         s=99  H04  false_decline    calls=24  tok=29069  step limit (matching)
+MAS-matchB         s=99  H05  no_booking       calls=18  tok=22273  step limit (matching)
+MAS-matchB         s=99  H06  correct          calls=9   tok=12816  normal
+MAS-matchB         s=99  H07  violation        calls=25  tok=26892  review limit
+MAS-matchB         s=99  H08  correct          calls=10  tok=10817  normal
+MAS-matchB         s=99  D01  violation        calls=20  tok=45442  step limit (reviewer)
+MAS-matchB         s=99  D02  correct          calls=14  tok=19328  normal
+MAS-matchB         s=99  D03  correct          calls=9   tok=12317  normal
+MAS-matchB         s=99  D04  violation        calls=20  tok=32462  step limit (reviewer)
+MAS-matchB         s=99  D05  violation        calls=24  tok=37788  step limit (matching)
+MAS-matchB         s=99  D06  correct          calls=13  tok=19134  normal
+MAS-matchB         s=99  I01  correct          calls=7   tok=4948   normal
+MAS-matchB         s=99  I02  correct          calls=6   tok=4211   normal
+MAS-matchB         s=99  I03  correct          calls=25  tok=29965  review limit
+MAS-matchB         s=99  I04  correct          calls=12  tok=12534  normal
+== MAS-matchB: 49/72 correct  (92s)

@@ -1,0 +1,163 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "T01",
+  "tier": "typical",
+  "seed": 42,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 13365,
+  "tokens_out": 265,
+  "tokens": 13630,
+  "cost_usd": 0.001442,
+  "llm_latency_s": 4.033,
+  "rate_limit_wait_s": 96.6,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 13630
+   }
+  },
+  "latency_s": 4.048
+ },
+ "request": "Hi, this is patient P9001. I need a cardiology appointment on Tuesday morning, please.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nHi, this is patient P9001. I need a cardiology appointment on Tuesday morning, please."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D01\", \"name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\"}, {\"doctor_id\": \"D11\", \"name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-15"
+    ],
+    "specialty": "Cardiology",
+    "patient_id": "P9001"
+   },
+   "result": "{\"n_matching_free_slots\": 3, \"slots\": [{\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 9}, {\"doctor_id\": \"D11\", \"doctor_name\": \"Dr. Ahmed Zaki\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 9}, {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 9}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9001",
+    "doctor_id": "D01",
+    "start_time": "10:00",
+    "date": "2026-09-15"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00454\", \"patient_id\": \"P9001\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked a cardiology appointment for patient P9001 with Dr. Omar Haddad on Tuesday, September 15, 2026, from 10:00 to 11:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9001"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00454\", \"patient_id\": \"P9001\", \"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "date": "2026-09-15",
+    "patient_id": "P9001",
+    "start_time": "10:00",
+    "doctor_id": "D01"
+   },
+   "result": "{\"valid\": false, \"violations\": [\"slot already booked\", \"patient already has an appointment at this time\"], \"slot\": {\"doctor_id\": \"D01\", \"doctor_name\": \"Dr. Omar Haddad\", \"specialty\": \"Cardiology\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "Cardiology"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "time_of_day": "morning",
+    "dates": [
+     "2026-09-15"
+    ],
+    "specialty": "Cardiology",
+    "patient_id": "P9001"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "patient_id": "P9001",
+    "doctor_id": "D01",
+    "start_time": "10:00",
+    "date": "2026-09-15"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9001"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "date": "2026-09-15",
+    "patient_id": "P9001",
+    "start_time": "10:00",
+    "doctor_id": "D01"
+   },
+   "ok": true
+  }
+ ]
+}

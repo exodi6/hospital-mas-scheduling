@@ -1,0 +1,167 @@
+{
+ "result": {
+  "condition": "SA-A",
+  "case": "H06",
+  "tier": "hard",
+  "seed": 99,
+  "success": 1,
+  "outcome": "correct",
+  "violations": [],
+  "n_violations": 0,
+  "declined": false,
+  "regret": 0.0,
+  "notes": [],
+  "tool_calls": 5,
+  "tool_errors": 0,
+  "replans": 0,
+  "rejections": 0,
+  "terminated": "normal",
+  "error": null,
+  "llm_calls": 7,
+  "tokens_in": 17309,
+  "tokens_out": 300,
+  "tokens": 17609,
+  "cost_usd": 0.001851,
+  "llm_latency_s": 4.045,
+  "rate_limit_wait_s": 79.75,
+  "provider_errors": 0,
+  "by_role": {
+   "single": {
+    "calls": 7,
+    "tokens": 17609
+   }
+  },
+  "latency_s": 22.765
+ },
+ "request": "P9106 - general medicine appointment, any day except Friday, between 10 and 12.",
+ "trace": [
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "Request:\nP9106 - general medicine appointment, any day except Friday, between 10 and 12."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "General Medicine"
+   },
+   "result": "{\"doctors\": [{\"doctor_id\": \"D06\", \"name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\"}, {\"doctor_id\": \"D16\", \"name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\"}], \"specialties_offered\": [\"Cardiology\", \"Dermatology\", \"ENT\", \"General Medicine\", \"Internal Medicine\", \"Neurology\", \"Obstetrics and Gynecology\", \"Ophthalmology\", \"Orthopedics\", \"Pediatrics\"]}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9106",
+    "time_of_day": "morning",
+    "exclude_dates": [
+     "2026-09-18"
+    ],
+    "latest_start_time": "11:00",
+    "earliest_time": "10:00",
+    "specialty": "General Medicine"
+   },
+   "result": "{\"n_matching_free_slots\": 12, \"slots\": [{\"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 10}, {\"doctor_id\": \"D06\", \"doctor_name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 10}, {\"doctor_id\": \"D06\", \"doctor_name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 9}, {\"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-15\", \"weekday\": \"Tuesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 9}, {\"doctor_id\": \"D06\", \"doctor_name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 8}, {\"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\", \"preference_score\": 8}, {\"doctor_id\": \"D06\", \"doctor_name\": \"Dr. Huda Rami\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-16\", \"weekday\": \"Wednesday\", \"start_time\": \"11:00\", \"end_time\": \"12:00\", \"preference_score\": 8}, {\"doctor_id\": \"D06\", \"doctor_name\": \"Dr. Huda Rami\", \"specialty\":"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "10:00",
+    "date": "2026-09-14",
+    "patient_id": "P9106",
+    "doctor_id": "D16"
+   },
+   "result": "{\"valid\": true, \"violations\": [], \"slot\": {\"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"end_time\": \"11:00\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "book_appointment",
+   "args": {
+    "date": "2026-09-14",
+    "patient_id": "P9106",
+    "doctor_id": "D16",
+    "start_time": "10:00"
+   },
+   "result": "{\"ok\": true, \"appointment\": {\"appointment_id\": \"A00453\", \"patient_id\": \"P9106\", \"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"status\": \"booked\"}}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "I have successfully booked a general medicine appointment for patient P9106 with Dr. Laila Amin (D16) on Monday, September 14, 2026, from 10:00 to 11:00."
+  },
+  {
+   "agent": "single",
+   "type": "input",
+   "content": "SELF-CHECK. Re-read the original request carefully. Inspect the current appointments with the tools and verify every hard constraint (specialty, doctor, day, time), that every affected appointment was handled, that nothing unrelated was changed, and that declining was correct if you declined. If everything is correct reply exactly 'APPROVED'. Otherwise fix the problems with the tools and then summarise the fix."
+  },
+  {
+   "agent": "single",
+   "type": "tool",
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9106"
+   },
+   "result": "{\"appointments\": [{\"appointment_id\": \"A00453\", \"patient_id\": \"P9106\", \"doctor_id\": \"D16\", \"doctor_name\": \"Dr. Laila Amin\", \"specialty\": \"General Medicine\", \"date\": \"2026-09-14\", \"weekday\": \"Monday\", \"start_time\": \"10:00\", \"status\": \"booked\"}]}"
+  },
+  {
+   "agent": "single",
+   "type": "message",
+   "content": "APPROVED"
+  }
+ ],
+ "tool_calls": [
+  {
+   "tool": "list_doctors",
+   "args": {
+    "specialty": "General Medicine"
+   },
+   "ok": true
+  },
+  {
+   "tool": "search_slots",
+   "args": {
+    "patient_id": "P9106",
+    "time_of_day": "morning",
+    "exclude_dates": [
+     "2026-09-18"
+    ],
+    "latest_start_time": "11:00",
+    "earliest_time": "10:00",
+    "specialty": "General Medicine"
+   },
+   "ok": true
+  },
+  {
+   "tool": "check_assignment",
+   "args": {
+    "start_time": "10:00",
+    "date": "2026-09-14",
+    "patient_id": "P9106",
+    "doctor_id": "D16"
+   },
+   "ok": true
+  },
+  {
+   "tool": "book_appointment",
+   "args": {
+    "date": "2026-09-14",
+    "patient_id": "P9106",
+    "doctor_id": "D16",
+    "start_time": "10:00"
+   },
+   "ok": true
+  },
+  {
+   "tool": "get_patient_appointments",
+   "args": {
+    "patient_id": "P9106"
+   },
+   "ok": true
+  }
+ ]
+}
