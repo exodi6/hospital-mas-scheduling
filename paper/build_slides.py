@@ -89,7 +89,7 @@ def set_errbars(chart, sds):
         ser.find("c:cat", NS).addprevious(eb)
 
 
-def add_backup(prs, title, bullets=None, rows=None, note=""):
+def add_backup(prs, title, bullets=None, rows=None):
     """Plain extra slide for Q&A / the 10-minute version: title, black bullets, simple grey-header table."""
     from pptx.util import Emu, Pt
     layout = next(l for l in prs.slide_layouts if l.name == "CONTENT")
@@ -130,12 +130,6 @@ def add_backup(prs, title, bullets=None, rows=None, note=""):
                         r.font.size = Pt(15)
                         r.font.bold = r_i == 0
                         r.font.color.rgb = RGBColor(0, 0, 0)
-    if note:
-        ns = sl.notes_slide
-        if ns.notes_text_frame is None:   # template notes master has no body placeholder: copy one
-            src = prs.slides[0].notes_slide.notes_placeholder
-            ns.shapes._spTree.append(deepcopy(src._element))
-        ns.notes_text_frame.text = note
     return sl
 
 
@@ -177,7 +171,6 @@ def main(tpl, out):
     set_text(sh["Text 1"], [TEXT["s1_spread"]])
     delete(sh["Shape 2"])
     delete(sh["Text 3"])
-    s1.notes_slide.notes_text_frame.text = TEXT["s1_notes"]
 
     sh = {x.name: x for x in s2.shapes}
     set_text(sh["Text 0"], [TEXT["s2_title"]])
@@ -202,7 +195,6 @@ def main(tpl, out):
         delete(sh[name])
     delete(sh["Shape 4"])
     delete(sh["Text 5"])
-    s2.notes_slide.notes_text_frame.text = TEXT["s2_notes"]
 
     sh = {x.name: x for x in s3.shapes}
     set_text(sh["Text 2"], TEXT["s3_l1"])
@@ -217,7 +209,6 @@ def main(tpl, out):
     set_text(sh["Team and links"], TEXT["s3_team"])
     delete(sh["Template note box"])
     delete(sh["Template note text"])
-    s3.notes_slide.notes_text_frame.text = TEXT["s3_notes"]
 
     # ---- backup slides (Q&A, or the 10-minute version of the talk)
     comp = S["component"]
@@ -245,7 +236,10 @@ def main(tpl, out):
                 oks = r.get("ok_reject", 0) + r.get("ok_approve", 0)
                 rows.append([name + ": errors flagged / false alarms", f"{r.get('fail_reject', 0)}/{fails}",
                              f"{r.get('ok_reject', 0)}/{oks}"])
-        add_backup(prs, bk["title"], bk.get("bullets"), rows, bk.get("notes", ""))
+        add_backup(prs, bk["title"], bk.get("bullets"), rows)
+    for sl in prs.slides:   # no speaker notes in the submitted file
+        for rid in [k for k, r in sl.part.rels.items() if r.reltype.endswith("/notesSlide")]:
+            sl.part.drop_rel(rid)
     prs.save(out)
     print("saved", out)
 
