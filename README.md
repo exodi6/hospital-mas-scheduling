@@ -33,8 +33,7 @@ checker**. The LLM agents call the deterministic scheduler as a tool (they never
   (NA parser 92.9%, model B 40.5%); the single agent's self-check flagged 0 of its 5 failures, the reviewer 2 of 3.
 
 Report: [`paper/Team4_Final_Report.pdf`](paper/Team4_Final_Report.pdf) |
-Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx) |
-Presenter guide: [`paper/PRESENTATION_GUIDE.md`](paper/PRESENTATION_GUIDE.md)
+Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx)
 
 ---
 
