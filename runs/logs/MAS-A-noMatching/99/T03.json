@@ -42,7 +42,7 @@
     "tokens": 1661
    }
   },
-  "latency_s": 0.032
+  "latency_s": 0.024
  },
  "request": "P9003: I'd like to see an eye doctor on Thursday afternoon.",
  "trace": [

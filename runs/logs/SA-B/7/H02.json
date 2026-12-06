@@ -34,7 +34,7 @@
     "tokens": 10922
    }
   },
-  "latency_s": 0.046
+  "latency_s": 0.057
  },
  "request": "I need a neurologist (patient P9102). I'm busy on Monday and Tuesday, and I can't do mornings at all.",
  "trace": [

@@ -42,7 +42,7 @@
     "tokens": 683
    }
   },
-  "latency_s": 0.02
+  "latency_s": 0.027
  },
  "request": "P9302 - book me with a cardiologist this coming Sunday, it can only be Sunday.",
  "trace": [

@@ -40,7 +40,7 @@
     "tokens": 1413
    }
   },
-  "latency_s": 0.024
+  "latency_s": 0.039
  },
  "request": "P9301: I need a dentist appointment on Monday to fix a broken tooth.",
  "trace": [

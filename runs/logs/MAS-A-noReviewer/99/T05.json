@@ -40,7 +40,7 @@
     "tokens": 1537
    }
   },
-  "latency_s": 0.016
+  "latency_s": 0.02
  },
  "request": "This is P9005. Please book me with an orthopedic doctor on Saturday, as early in the day as possible.",
  "trace": [

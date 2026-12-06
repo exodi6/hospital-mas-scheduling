@@ -7,8 +7,8 @@
   "success": 0,
   "outcome": "violation",
   "violations": [
-   "request constraint violated: specialty",
-   "request constraint violated: doctor"
+   "request constraint violated: doctor",
+   "request constraint violated: specialty"
   ],
   "n_violations": 2,
   "declined": true,

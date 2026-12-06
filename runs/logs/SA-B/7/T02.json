@@ -35,7 +35,7 @@
     "tokens": 37864
    }
   },
-  "latency_s": 0.068
+  "latency_s": 0.091
  },
  "request": "Patient P9002 here. Could I see Dr. Lina Farouk on Wednesday? Any time is fine.",
  "trace": [

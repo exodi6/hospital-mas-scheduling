@@ -46,7 +46,7 @@
     "tokens": 5929
    }
   },
-  "latency_s": 0.039
+  "latency_s": 0.054
  },
  "request": "Staff notice: Dr. Karim Nasser (neurology) called in sick for Wednesday 16 September. Please rebook all of his Wednesday patients, either with the other neurologist or with him on another day, keeping each patient as close to the original date and time of day as possible.",
  "trace": [

@@ -40,7 +40,7 @@
     "tokens": 1612
    }
   },
-  "latency_s": 0.014
+  "latency_s": 0.015
  },
  "request": "P9303: I need neurology on Tuesday morning. It really has to be Tuesday morning, no other time works.",
  "trace": [

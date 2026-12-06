@@ -34,7 +34,7 @@
     "tokens": 10554
    }
   },
-  "latency_s": 0.023
+  "latency_s": 0.0
  },
  "request": "P9106 - general medicine appointment, any day except Friday, between 10 and 12.",
  "trace": [

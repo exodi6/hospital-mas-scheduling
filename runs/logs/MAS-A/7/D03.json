@@ -46,7 +46,7 @@
     "tokens": 1572
    }
   },
-  "latency_s": 0.063
+  "latency_s": 0.059
  },
  "request": "P9212: please cancel my dermatology appointment on Friday, I don't need it anymore.",
  "trace": [

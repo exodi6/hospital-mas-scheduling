@@ -191,7 +191,7 @@ def check(case_id: str, w0: World, w1: World, labels: dict) -> dict:
         viol += ["unrequested new booking"] * len(new)
         outcome = "correct" if not viol else "violation"
     regrets = [r for r in regrets if r is not None]
-    return {"success": int(outcome == "correct"), "outcome": outcome, "violations": viol,
+    return {"success": int(outcome == "correct"), "outcome": outcome, "violations": sorted(viol),
             "n_violations": len(viol), "declined": declined,
             "regret": (sum(regrets) / len(regrets)) if regrets else None, "notes": notes}
 

@@ -816,12 +816,12 @@
     ]
    },
    "latency_s": {
-    "mean": 0.003686111111111111,
-    "sd": 0.000134392494554542,
+    "mean": 0.003815277777777778,
+    "sd": 0.00011428623098428191,
     "per_seed": [
-     0.0036666666666666666,
-     0.0038291666666666665,
-     0.0035624999999999997
+     0.003683333333333333,
+     0.0038833333333333337,
+     0.0038791666666666666
     ]
    },
    "rate_limit_wait_s": {
@@ -1269,10 +1269,10 @@
    "a": "NA",
    "b": "MAS-A",
    "metric": "latency_s",
-   "delta": 15.194730555555553,
+   "delta": 15.19460138888889,
    "ci": [
-    12.701284479166667,
-    17.972365659722218
+    12.70116284722222,
+    17.972255833333328
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1315,10 +1315,10 @@
    "a": "NA",
    "b": "SA-A",
    "metric": "latency_s",
-   "delta": 6.779188888888889,
+   "delta": 6.779059722222222,
    "ci": [
-    5.903334027777777,
-    7.809972847222221
+    5.903232430555557,
+    7.809879548611109
    ],
    "n": 24,
    "test": "Wilcoxon",
@@ -1833,14 +1833,14 @@
    "False decline / no action": "T05 seed 42: false_decline"
   },
   "MAS-B": {
-   "Missed re-plan": "D01 seed 7: A00441: doctor unavailable at this time; A00440: doctor unavailable at this time; A00439: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
+   "Missed re-plan": "D01 seed 7: A00439: doctor unavailable at this time; A00440: doctor unavailable at this time; A00441: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
    "False decline / no action": "H01 seed 42: false_decline",
    "Collateral change": "H01 seed 99: duplicate booking",
    "Misread request": "H08 seed 42: request constraint violated: date",
    "Infeasible request accepted": "I03 seed 7: booked an infeasible request"
   },
   "MAS-matchB": {
-   "Missed re-plan": "D01 seed 7: A00441: doctor unavailable at this time; A00440: doctor unavailable at this time; A00439: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
+   "Missed re-plan": "D01 seed 7: A00439: doctor unavailable at this time; A00440: doctor unavailable at this time; A00441: doctor unavailable at this time; a1: request constraint violated: forbidden doctor-day; a2: request constraint violated: forbidden doctor-day; a3: request constraint violated: forbidden doctor-day",
    "False decline / no action": "H01 seed 42: false_decline",
    "Collateral change": "H07 seed 7: duplicate booking",
    "Misread request": "T01 seed 7: duplicate booking; request constraint violated: date"

@@ -49,7 +49,7 @@
     "tokens": 14428
    }
   },
-  "latency_s": 0.386
+  "latency_s": 0.402
  },
  "request": "P9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it.",
  "trace": [

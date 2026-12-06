@@ -7,8 +7,8 @@
   "success": 0,
   "outcome": "violation",
   "violations": [
-   "A00440: doctor unavailable at this time",
-   "A00439: doctor unavailable at this time"
+   "A00439: doctor unavailable at this time",
+   "A00440: doctor unavailable at this time"
   ],
   "n_violations": 2,
   "declined": false,
@@ -49,7 +49,7 @@
     "tokens": 8826
    }
   },
-  "latency_s": 0.365
+  "latency_s": 0.306
  },
  "request": "Staff notice: from now on Dr. Tariq Saleh (orthopedics) only works afternoons on Thursday. Move any of his Thursday morning appointments to the afternoon of the same day if possible, otherwise to the other orthopedic doctor on Thursday.",
  "trace": [

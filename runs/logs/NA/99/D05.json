@@ -29,7 +29,7 @@
   "rate_limit_wait_s": 0.0,
   "provider_errors": 0,
   "by_role": {},
-  "latency_s": 0.0118
+  "latency_s": 0.0126
  },
  "request": "P9215: please move my ENT appointment from Monday to the same day as my eye appointment, but not at the same time as it.",
  "trace": [

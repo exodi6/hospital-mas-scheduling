@@ -8,8 +8,8 @@
   "outcome": "violation",
   "violations": [
    "A00454: doctor unavailable at this time",
-   "A00456: doctor unavailable at this time",
    "A00455: doctor unavailable at this time",
+   "A00456: doctor unavailable at this time",
    "a1: request constraint violated: forbidden doctor-day",
    "a2: request constraint violated: forbidden doctor-day",
    "a3: request constraint violated: forbidden doctor-day"
@@ -53,7 +53,7 @@
     "tokens": 13484
    }
   },
-  "latency_s": 0.489
+  "latency_s": 0.352
  },
  "request": "Staff notice: Dr. Karim Nasser (neurology) called in sick for Wednesday 16 September. Please rebook all of his Wednesday patients, either with the other neurologist or with him on another day, keeping each patient as close to the original date and time of day as possible.",
  "trace": [

@@ -7,9 +7,9 @@
   "success": 0,
   "outcome": "violation",
   "violations": [
-   "A00441: doctor unavailable at this time",
-   "A00440: doctor unavailable at this time",
    "A00439: doctor unavailable at this time",
+   "A00440: doctor unavailable at this time",
+   "A00441: doctor unavailable at this time",
    "a1: request constraint violated: forbidden doctor-day",
    "a2: request constraint violated: forbidden doctor-day",
    "a3: request constraint violated: forbidden doctor-day"

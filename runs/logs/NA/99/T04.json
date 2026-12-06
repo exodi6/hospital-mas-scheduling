@@ -27,7 +27,7 @@
   "rate_limit_wait_s": 0.0,
   "provider_errors": 0,
   "by_role": {},
-  "latency_s": 0.004
+  "latency_s": 0.0041
  },
  "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
  "trace": [

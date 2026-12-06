@@ -40,7 +40,7 @@
     "tokens": 1913
    }
   },
-  "latency_s": 0.083
+  "latency_s": 0.039
  },
  "request": "P9006 - ENT appointment please, Friday at 11 am if possible, otherwise any time on Friday.",
  "trace": [

@@ -7,8 +7,8 @@
   "success": 0,
   "outcome": "violation",
   "violations": [
-   "A00440: doctor unavailable at this time",
-   "A00439: doctor unavailable at this time"
+   "A00439: doctor unavailable at this time",
+   "A00440: doctor unavailable at this time"
   ],
   "n_violations": 2,
   "declined": true,

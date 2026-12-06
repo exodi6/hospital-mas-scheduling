@@ -46,7 +46,7 @@
     "tokens": 10509
    }
   },
-  "latency_s": 0.394
+  "latency_s": 0.54
  },
  "request": "P9104. I want Dr. Mona Khalil from internal medicine on Thursday morning. If she is not available, another internal medicine doctor is fine, but it must be Thursday morning.",
  "trace": [

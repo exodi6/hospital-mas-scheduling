@@ -47,7 +47,7 @@
     "tokens": 7982
    }
   },
-  "latency_s": 0.029
+  "latency_s": 0.026
  },
  "request": "Staff notice: Dr. Walid Hakim (ENT) is unavailable on Saturday 19 September. Rebook his Saturday patients with another ENT doctor on Friday or Saturday, morning slots only.",
  "trace": [

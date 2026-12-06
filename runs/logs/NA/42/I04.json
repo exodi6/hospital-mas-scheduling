@@ -27,7 +27,7 @@
   "rate_limit_wait_s": 0.0,
   "provider_errors": 0,
   "by_role": {},
-  "latency_s": 0.0017
+  "latency_s": 0.0015
  },
  "request": "P9304. Dermatology with Dr. Lina Farouk only, and only on Saturday.",
  "trace": [

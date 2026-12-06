@@ -40,7 +40,7 @@
     "tokens": 2980
    }
   },
-  "latency_s": 0.055
+  "latency_s": 0.072
  },
  "request": "P9103: can I see a skin doctor the day after tomorrow? Before noon please.",
  "trace": [

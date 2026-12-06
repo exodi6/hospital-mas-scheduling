@@ -34,7 +34,7 @@
     "tokens": 7789
    }
   },
-  "latency_s": 0.074
+  "latency_s": 0.021
  },
  "request": "P9107: ophthalmology follow-up. Not with Dr. Rania Samir this time, I want a different doctor. Tuesday or Thursday, mornings only.",
  "trace": [

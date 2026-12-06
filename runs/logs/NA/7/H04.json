@@ -29,7 +29,7 @@
   "rate_limit_wait_s": 0.0,
   "provider_errors": 0,
   "by_role": {},
-  "latency_s": 0.006
+  "latency_s": 0.0056
  },
  "request": "P9104. I want Dr. Mona Khalil from internal medicine on Thursday morning. If she is not available, another internal medicine doctor is fine, but it must be Thursday morning.",
  "trace": [

@@ -36,7 +36,7 @@
     "tokens": 9386
    }
   },
-  "latency_s": 0.047
+  "latency_s": 0.069
  },
  "request": "Hi, this is patient P9001. I need a cardiology appointment on Tuesday morning, please.",
  "trace": [

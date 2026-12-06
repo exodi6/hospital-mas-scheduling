@@ -46,7 +46,7 @@
     "tokens": 2696
    }
   },
-  "latency_s": 0.157
+  "latency_s": 0.155
  },
  "request": "Hello, P9004. I need a pediatrics appointment for my son on Monday or Tuesday, in the afternoon.",
  "trace": [
