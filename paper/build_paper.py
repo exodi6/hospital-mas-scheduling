@@ -48,7 +48,7 @@ FILL = {
 def main():
     commit = sys.argv[sys.argv.index("--commit") + 1] if "--commit" in sys.argv else "see repository"
     meta = {"authors": "[Member~1 Name, ID], [Member~2 Name, ID], [Member~3 Name, ID]", "university": "[University]",
-            "contrib": "[Member~1]: [role]. [Member~2]: [role]. [Member~3]: [role]. Fill in paper/authors.json.", "repo": "https://github.com/exodi6/hospital-mas-scheduling"}
+            "contrib": "[Member~1]: [role]. [Member~2]: [role]. [Member~3]: [role]. Fill in paper/authors.json.", "repo": "https://github.com/looly110033-eng/hospital-mas-scheduling"}
     if (HERE / "authors.json").exists():
         meta.update(json.loads((HERE / "authors.json").read_text(encoding="utf-8")))
     OUT.mkdir(exist_ok=True)

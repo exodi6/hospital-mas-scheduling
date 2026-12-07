@@ -1,7 +1,7 @@
 """Synthetic hospital world: doctors, hourly slots and a seeded pre-booking load.
 
 The doctor/slot generator is ported from the team's M4/M5 notebook
-(notebooks/hospital_appointment_scheduling_M5.ipynb, Experiment 1): 10 specialties,
+(notebooks/Full_Project_M4_to_M8.ipynb Part 1, Experiment 1): 10 specialties,
 doctors assigned round-robin, 09:00-17:00 working day, 60-minute slots, six
 scheduling days starting Monday 14 September 2026. Two changes for this study:
 (1) doctors get synthetic display names so that free-text requests can refer to

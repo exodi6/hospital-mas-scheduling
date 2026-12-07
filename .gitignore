@@ -9,3 +9,6 @@ paper/*.blg
 paper/*.bbl
 paper/*.synctex.gz
 paper/build/
+.venv/
+notebooks/output/
+notebooks/shared_experiment_inputs/

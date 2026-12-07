@@ -1,0 +1,6 @@
+{
+  "authors": "Laila~Almarhabi~(2500095), Noof~Alharbi~(2600703), Ghala~Alharbi~(2600579)",
+  "university": "University of Jeddah",
+  "contrib": "\\textbf{Laila Almarhabi}: responsible for the system design, the scheduler tools, the single agent and the four-agent system, and the GitHub repository. \\textbf{Noof Alharbi}: responsible for the synthetic hospital, the golden set, the checker and the non-agentic baseline. \\textbf{Ghala Alharbi}: responsible for the experiments, the statistics, the error analysis and figures, and the related work. All authors are responsible for the report and the presentation.",
+  "repo": "https://github.com/looly110033-eng/hospital-mas-scheduling"
+}

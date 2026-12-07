@@ -1,6 +1,6 @@
 # Multi-Agent LLM Hospital Appointment Scheduling - a controlled comparison
 
-CPCS683 Multi-Agent Systems | Team 4 | Final project (M6–M8)
+University of Jeddah | CPCS683 Multi-Agent Systems | Team 4 | Final project (M6–M8)
 
 **Research question.** Does a four-agent LLM pipeline (Patient Matching -> Time-Slot -> Scheduling -> Reviewer)
 handle free-text hospital appointment requests and disruption events better than **(a)** a single LLM agent
@@ -32,6 +32,8 @@ checker**. The LLM agents call the deterministic scheduler as a tool (they never
 * **Component level:** the matching agent (model A) gets the specification fully right in 90.5% of booking runs
   (NA parser 92.9%, model B 40.5%); the single agent's self-check flagged 0 of its 5 failures, the reviewer 2 of 3.
 
+**All the code in one notebook (M4 to M8, with outputs):** [`notebooks/Full_Project_M4_to_M8.ipynb`](notebooks/Full_Project_M4_to_M8.ipynb)
+
 Report: [`paper/Team4_Final_Report.pdf`](paper/Team4_Final_Report.pdf) |
 Slides: [`paper/Team4_Final_Presentation.pptx`](paper/Team4_Final_Presentation.pptx)
 
@@ -43,7 +45,7 @@ Requirements: Python 3.10+ (tested on 3.13), Windows/macOS/Linux.
 Tested with openai 3.65, ortools 9.15, numpy 2.5, pandas 3.1, scipy 1.18, statsmodels 0.15, matplotlib 3.11, pytest 9.2.
 
 ```bash
-git clone https://github.com/exodi6/hospital-mas-scheduling.git
+git clone https://github.com/looly110033-eng/hospital-mas-scheduling.git
 cd hospital-mas-scheduling
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -103,7 +105,7 @@ Never commit `.env` (it is in `.gitignore`).
 | `results/` | `summary.json`, `all_runs.csv`, `success_per_case.csv`, `figs/` |
 | `paper/` | IEEE report source (`main.tex` + `sec_*.tex`, `references.bib`; `python paper/build_paper.py` builds it with Tectonic), the PDF, the slides (`build_slides.py` fills the course template) |
 | `runs/pilot_gemini/` | Stopped Gemini free-tier pilot (quota ran out); kept for transparency, not reported |
-| `notebooks/` | Our earlier M4/M5 rule-based baseline notebook (history) |
+| `notebooks/Full_Project_M4_to_M8.ipynb` | The full project in one notebook. Part 1: our M4/M5 rule-based baseline. Part 2: the final project (same code as `hms/` and `analyze.py`, 576 runs, results) |
 
 ## 3. Conditions
 
@@ -141,6 +143,6 @@ used to book real patients without human review. See the Responsible Use section
 
 | Member | Contribution |
 |---|---|
-| [Member 1] | [role] |
-| [Member 2] | [role] |
-| [Member 3] | [role] |
+| Laila Almarhabi | Responsible for the system design, the scheduler tools, the single agent and the four-agent system, and the GitHub repository |
+| Noof Alharbi | Responsible for the synthetic hospital, the golden set, the checker and the non-agentic baseline |
+| Ghala Alharbi | Responsible for the experiments, the statistics, the error analysis and figures, and the related work |
